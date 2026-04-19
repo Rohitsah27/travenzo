@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="zxx" dir="lrt">
+
+<head>
+    <script>
+        const setTheme = (theme) => {
+            theme ??= localStorage.theme || "light";
+            document.documentElement.dataset.theme = theme;
+            localStorage.theme = theme;
+        };
+        setTheme();
+    </script>
+    <meta logo="./images/logo (1).png">
+    <meta white-logo="./images/logo (1).png">
+
+    <meta charset="UTF-8">
+
+    <!-- Title -->
+    <title>travenzogo</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" sizes="20x20" href="./images/logo (1).png">
+
+    <!-- Bootstrap CSS (Use local if available) -->
+    <!-- Replace if hosted locally, e.g., /assets/css/bootstrap.min.css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/remixicon.css">
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/plugin.css">
+
+    <!-- Main Style -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/main-style.css">
+    <link rel="stylesheet" type="text/css" href="./assets/css/custom.css">
+
+    <!-- Font Awesome (Replace if hosted locally) -->
+    <!-- Example of replacing: <link rel="stylesheet" href="/assets/css/fontawesome.min.css"> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+</head>
+
+<body>
+
+    <div id="header"></div>
+
+    <main>
+        <!-- Hero area S t a r t-->
+        <section class="hero-padding-for-three video-overlay1 position-relative">
+            <!-- Video -->
+            <div class="hero-bg-video">
+                <video class="hero-slider-video video-cover"
+                    poster="https://www.way4travels.com/storage/708/01J9KBFQTWQFYZ8J9VC93N1ZZM.png" loop autoplay muted>
+                    <source src="https://videos.pexels.com/video-files/857267/857267-hd_1920_1080_24fps.mp4"
+                        type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <div class="container">
+                <div class="row align-items-center justify-content-center g-4">
+                    <div class="hero-caption-three position-relative text-center z-3">
+                        <h4 class="title wow fadeInUp" data-wow-delay="0.0s">
+                            Plan Your Stay & Ride with Travenzo.
+                        </h4>
+                        <p class="pera wow fadeInUp" data-wow-delay="0.1s">
+                            Where your bed is booked, and your ride waits on time.
+                            Skip the hassle — sleep well, ride smooth, repeat.
+                            With Travenzo, every journey begins effortlessly.
+                        </p>
+                    </div>
+                    <!-- <div class="hero-footer justify-content-center position-relative z-3 wow fadeInUp"
+                        data-wow-delay="0.3s">
+                        <div class="all-user">
+                            <div class="happy-user">
+                                <img src="/assets/images/hero/user-1.jpeg" alt="dartdigitalagency">
+                            </div>
+                            <div class="happy-user">
+                                <img src="/assets/images/hero/user-2.png" alt="dartdigitalagency">
+                            </div>
+                            <div class="happy-user">
+                                <img src="/assets/images/hero/user-3.png" alt="dartdigitalagency">
+                            </div>
+                            <div class="happy-user">
+                                <img src="/assets/images/hero/user-4.jpeg" alt="dartdigitalagency">
+                            </div>
+                            <div class="happy-user-count">
+                                <p class="user-count">5k+</p>
+                            </div>
+                            <p class="pera">Happy Customer</p>
+                            <span class="wave-emoji">
+                                <img src="https://www.way4travels.com/assets/images/icon/hand.png" alt="dartdigitalagency">
+                            </span>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+        </section>
+        <!--/ End-of Hero-->
+
+
+
+        <!-- Hotels Section Start -->
+
+        <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+            /* body {
+            font-family: 'Inter', sans-serif;
+        } */
+
+            .hotel-card {
+                transition: all 0.3s ease;
+                border-radius: 12px;
+                overflow: hidden;
+            }
+
+            .hotel-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            }
+
+            .filter-section {
+                scrollbar-width: thin;
+                scrollbar-color: #e5e7eb #f9fafb;
+            }
+
+            .filter-section::-webkit-scrollbar {
+                height: 6px;
+                width: 6px;
+            }
+
+            .filter-section::-webkit-scrollbar-track {
+                background: #f9fafb;
+            }
+
+            .filter-section::-webkit-scrollbar-thumb {
+                background-color: #e5e7eb;
+                border-radius: 20px;
+            }
+
+            .price-range::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                appearance: none;
+                width: 18px;
+                height: 18px;
+                border-radius: 50%;
+                background: #3b82f6;
+                cursor: pointer;
+            }
+
+            .price-range::-moz-range-thumb {
+                width: 18px;
+                height: 18px;
+                border-radius: 50%;
+                background: #3b82f6;
+                cursor: pointer;
+            }
+
+            .couple-tag {
+                background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+            }
+
+            .rating-tag {
+                background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+            }
+
+            .deal-tag {
+                background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+            }
+
+            .limited-tag {
+                background: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
+            }
+
+            /* .flex {
+                display: flex;
+                align-items: normal !important;
+            } */
+
+            .p-5 {
+                padding: 1.25rem !important;
+
+            }
+        </style>
+
+
+
+        <body class="bg-gray-50">
+            <div class="container mx-auto px-4 py-6 max-w-7xl">
+                <!-- Breadcrumbs -->
+                <nav class="flex mb-6" aria-label="Breadcrumb">
+                    <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                        <li class="inline-flex items-center">
+                            <a href="#"
+                                class="inline-flex items-center text-sm font-medium text-gray-700 hover:text-blue-600">
+                                <i class="fas fa-home mr-2"></i>
+                                Home
+                            </a>
+                        </li>
+                        <li>
+                            <div class="flex items-center">
+                                <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+                                <a href="#"
+                                    class="ml-1 text-sm font-medium text-gray-700 hover:text-blue-600 md:ml-2">Hotels in
+                                    India</a>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="flex items-center">
+                                <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+                                <a href="#"
+                                    class="ml-1 text-sm font-medium text-gray-700 hover:text-blue-600 md:ml-2">Hotels in
+                                    Uttar Pradesh</a>
+                            </div>
+                        </li>
+                        <li aria-current="page">
+                            <div class="flex items-center">
+                                <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+                                <span class="ml-1 text-sm font-medium text-blue-600 md:ml-2">Noida Hotels</span>
+                            </div>
+                        </li>
+                    </ol>
+                </nav>
+
+                <div class="flex flex-col lg:flex-row gap-6 mt-5" style="align-items: normal;">
+                    <!-- Filters Sidebar -->
+                    <div class="w-full lg:w-1/4 space-y-4">
+                        <!-- Map Search -->
+                        <div class="bg-white rounded-xl shadow-sm p-5">
+                            <div class="flex justify-between items-center mb-4">
+                                <h2 class="font-bold text-gray-800">EXPLORE ON MAP</h2>
+                                <!-- <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2 py-1 rounded-full">9</span> -->
+                            </div>
+                            <div class="relative">
+                                <input type="text" placeholder="Search for locality / hotel"
+                                    class="w-full border border-gray-200 rounded-lg p-3 pl-10 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                <!-- <i class="fas fa-search absolute left-3 top-3.5 text-gray-400"></i> -->
+                            </div>
+                        </div>
+
+                        <!-- Suggested Filters -->
+                        <div class="bg-white rounded-xl shadow-sm p-5">
+                            <h2 class="font-bold text-gray-800 mb-4">Suggested For You</h2>
+                            <ul class="space-y-3">
+                                <li class="flex items-center">
+                                    <input type="checkbox" id="early-bird"
+                                        class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500">
+                                    <label for="early-bird" class="ml-2 text-sm font-medium text-gray-700">Early Bird
+                                        Deals</label>
+                                </li>
+                                <li class="flex items-center">
+                                    <input type="checkbox" id="free-cancellation"
+                                        class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
+                                        checked>
+                                    <label for="free-cancellation" class="ml-2 text-sm font-medium text-gray-700">Free
+                                        Cancellation</label>
+                                </li>
+                                <li class="flex items-center">
+                                    <input type="checkbox" id="breakfast"
+                                        class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500">
+                                    <label for="breakfast" class="ml-2 text-sm font-medium text-gray-700">Breakfast
+                                        Included</label>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Price Filter -->
+                        <div class="bg-white rounded-xl shadow-sm p-5">
+                            <h2 class="font-bold text-gray-800 mb-4">Price per night</h2>
+                            <ul class="space-y-3">
+                                <li class="flex items-center">
+                                    <input type="checkbox" id="price1"
+                                        class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500">
+                                    <label for="price1" class="ml-2 text-sm font-medium text-gray-700">₹ 0 - ₹
+                                        2000</label>
+                                </li>
+                                <li class="flex items-center">
+                                    <input type="checkbox" id="price2"
+                                        class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500">
+                                    <label for="price2" class="ml-2 text-sm font-medium text-gray-700">₹ 2000 - ₹
+                                        4500</label>
+                                </li>
+                                <li class="flex items-center">
+                                    <input type="checkbox" id="price3"
+                                        class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
+                                        checked>
+                                    <label for="price3" class="ml-2 text-sm font-medium text-gray-700">₹ 4500 - ₹
+                                        8000</label>
+                                </li>
+                                <li class="flex items-center">
+                                    <input type="checkbox" id="price4"
+                                        class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500">
+                                    <label for="price4" class="ml-2 text-sm font-medium text-gray-700">₹ 8000 - ₹
+                                        11500</label>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Budget Range -->
+                        <div class="bg-white rounded-xl shadow-sm p-5">
+                            <h2 class="font-bold text-gray-800 mb-4">Your Budget</h2>
+                            <input type="range"
+                                class="w-full price-range h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+                                min="0" max="50000" step="1000">
+                            <div class="flex justify-between mt-3 text-sm text-gray-600">
+                                <span>₹0</span>
+                                <span>₹50,000</span>
+                            </div>
+                        </div>
+
+                        <!-- User Rating -->
+                        <div class="bg-white rounded-xl shadow-sm p-5">
+                            <h2 class="font-bold text-gray-800 mb-4">User Rating</h2>
+                            <ul class="space-y-3">
+                                <li class="flex items-center">
+                                    <input type="checkbox" id="excellent"
+                                        class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500">
+                                    <label for="excellent" class="ml-2 text-sm font-medium text-gray-700">Excellent:
+                                        4.2+</label>
+                                </li>
+                                <li class="flex items-center">
+                                    <input type="checkbox" id="very-good"
+                                        class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
+                                        checked>
+                                    <label for="very-good" class="ml-2 text-sm font-medium text-gray-700">Very Good:
+                                        3.5+</label>
+                                </li>
+                                <li class="flex items-center">
+                                    <input type="checkbox" id="good"
+                                        class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500">
+                                    <label for="good" class="ml-2 text-sm font-medium text-gray-700">Good: 3+</label>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Property Type -->
+                        <div class="bg-white rounded-xl shadow-sm p-5">
+                            <h2 class="font-bold text-gray-800 mb-4">Property Type</h2>
+                            <ul class="space-y-3">
+                                <li class="flex items-center">
+                                    <input type="checkbox" id="hotel"
+                                        class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
+                                        checked>
+                                    <label for="hotel" class="ml-2 text-sm font-medium text-gray-700">Hotel</label>
+                                </li>
+                                <li class="flex items-center">
+                                    <input type="checkbox" id="apartment"
+                                        class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500">
+                                    <label for="apartment"
+                                        class="ml-2 text-sm font-medium text-gray-700">Apartment</label>
+                                </li>
+                                <li class="flex items-center">
+                                    <input type="checkbox" id="homestay"
+                                        class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500">
+                                    <label for="homestay"
+                                        class="ml-2 text-sm font-medium text-gray-700">Homestay</label>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Hotel Listings -->
+                    <div class="w-full lg:w-3/4">
+                        <div class="bg-white rounded-xl shadow-sm p-5 mb-5">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+                                <h2 class="text-xl font-bold text-gray-800 mb-2 md:mb-0">Hotels in Noida</h2>
+                                <div class="flex items-center">
+                                    <span class="text-sm text-gray-500 mr-3">Sort by:</span>
+                                    <select
+                                        class="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                        <option>Recommended</option>
+                                        <option>Price (Low to High)</option>
+                                        <option>Price (High to Low)</option>
+                                        <option>Rating (High to Low)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hotels Container -->
+                        <div id="hotels-container" class="space-y-5">
+                            <!-- Hotels will be loaded here from Firebase -->
+                        </div>
+
+                        <!-- Pagination -->
+                        <div class="flex justify-center mt-8">
+                            <nav class="inline-flex rounded-md shadow-sm">
+                                <a href="#"
+                                    class="px-3 py-2 rounded-l-md border border-gray-300 bg-white text-gray-500 hover:bg-gray-50">
+                                    <i class="fas fa-chevron-left"></i>
+                                </a>
+                                <a href="#"
+                                    class="px-4 py-2 border-t border-b border-gray-300 bg-white text-blue-600 font-medium">1</a>
+                                <a href="#"
+                                    class="px-4 py-2 border-t border-b border-gray-300 bg-white text-gray-500 hover:bg-gray-50">2</a>
+                                <a href="#"
+                                    class="px-4 py-2 border border-gray-300 bg-white text-gray-500 hover:bg-gray-50 rounded-r-md">
+                                    <i class="fas fa-chevron-right"></i>
+                                </a>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                // Initialize Firebase
+                const firebaseConfig = {
+                    apiKey: "AIzaSyA77UnI7njc3Lyg2P2XUjMjYpCJEGQ0BgQ",
+                    authDomain: "travenzo.firebaseapp.com",
+                    projectId: "travenzo",
+                    storageBucket: "travenzo.appspot.com",
+                    messagingSenderId: "284571894827",
+                    appId: "1:284571894827:web:25457cc673c3659a97566e",
+                    measurementId: "G-JERJBMZ40P"
+                };
+
+                firebase.initializeApp(firebaseConfig);
+                const database = firebase.database();
+
+                // Fetch hotels data from Firebase
+                function fetchHotels() {
+                    const hotelsRef = database.ref('hotels');
+                    hotelsRef.once('value').then(snapshot => {
+                        const hotelsData = snapshot.val();
+                        renderHotels(hotelsData);
+                    }).catch(error => {
+                        console.error("Error fetching hotels:", error);
+                    });
+                }
+
+                // Render hotels to the page
+                function renderHotels(hotelsData) {
+                    const container = document.getElementById('hotels-container');
+                    container.innerHTML = '';
+
+                    if (!hotelsData) {
+                        container.innerHTML = '<p class="text-gray-500 text-center py-10">No hotels found</p>';
+                        return;
+                    }
+
+                    Object.keys(hotelsData).forEach(hotelId => {
+                        const hotel = hotelsData[hotelId];
+                        const basicInfo = hotel.basicInfo || {};
+                        const gallery = hotel.gallery || {};
+                        const rooms = hotel.rooms || [];
+                        const amenities = hotel.amenities || [];
+
+                        // ✅ Skip if essential data is missing
+                        if (!basicInfo.name || !basicInfo.location || !gallery.images || gallery.images.length === 0 || rooms.length === 0) {
+                            return;
+                        }
+
+                        // Get the first room for display
+                        const firstRoom = rooms[0];
+
+                        // Get the first 3 amenities for display
+                        const displayAmenities = amenities.slice(0, 3);
+
+                        const hotelCard = document.createElement('div');
+                        hotelCard.className = 'hotel-card bg-white shadow-sm';
+                        hotelCard.innerHTML = `
+            <div class="flex flex-col md:flex-row" style="align-items: normal;">
+                <div class="w-full md:w-1/3 bg-gradient-to-r from-blue-400 to-blue-500 relative">
+                    <div class="absolute top-3 left-3">
+                        <span class="text-white text-xs font-semibold px-2 py-1 rounded-full couple-tag">Couple Friendly</span>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent">
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-white mr-2"></i>
+                            <span class="text-white text-sm">${basicInfo.location}</span>
+                        </div>
+                    </div>
+                    <img src="${gallery.images[0].url}" alt="${basicInfo.name}" class="w-full h-full object-cover">
+                </div>
+                <div class="w-full md:w-2/3 p-5">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-gray-800">${basicInfo.name}</h3>
+                        <div class="flex items-center">
+                            <div class="flex mr-1">
+                                ${Array.from({ length: basicInfo.rating || 3 }).map(() =>
+                            '<i class="fas fa-star text-yellow-400 text-sm"></i>').join('')}
+                            </div>
+                            <span class="text-xs text-gray-500">${basicInfo.rating || 3} Star</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-600 text-sm mb-4">${basicInfo.description || ''}</p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        ${displayAmenities.map(amenity => `
+                            <span class="bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded flex items-center">
+                                <i class="fas ${amenity.icon || 'fa-check'} text-gray-500 mr-1"></i> ${amenity.name}
+                            </span>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="space-y-2 mb-3">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            <span class="text-sm text-gray-700">Free Cancellation till 24 hrs before check in</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                            <span class="text-sm text-gray-700">Book with $0 Payment</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+                        <div class="mb-4 md:mb-0">
+                            <div class="flex items-center mb-1">
+                                <span class="rating-tag text-white text-xs font-semibold px-2 py-1 rounded-full mr-2">Very Good</span>
+                                <span class="text-gray-500 text-xs">${basicInfo.reviewCount || 0} reviews</span>
+                            </div>
+                            <p class="text-2xl font-bold text-gray-800">₹ ${firstRoom.price.toLocaleString()}</p>
+                            <p class="text-gray-500 text-sm">+ ₹ ${firstRoom.taxes.toLocaleString()} taxes & fees per night</p>
+                        </div>
+                        <a href="hotels-single.html?id=${hotelId}" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition flex items-center justify-center">
+                            <span>View Details</span>
+                            <i class="fas fa-chevron-right ml-2 text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        `;
+                        container.appendChild(hotelCard);
+                    });
+                }
+
+                // Initialize the page
+                document.addEventListener('DOMContentLoaded', function () {
+                    fetchHotels();
+
+                    // Date selector functionality
+                    const dateButtons = document.querySelectorAll('.bg-white.border.border-gray-200');
+                    dateButtons.forEach(button => {
+                        button.addEventListener('click', function () {
+                            dateButtons.forEach(btn => {
+                                btn.classList.remove('bg-blue-600', 'text-white', 'border-blue-500');
+                                btn.classList.add('bg-white', 'border', 'border-gray-200');
+                            });
+                            this.classList.remove('bg-white', 'border', 'border-gray-200');
+                            this.classList.add('bg-blue-600', 'text-white', 'border-blue-500');
+                        });
+                    });
+
+                    // Price range display
+                    const priceRange = document.querySelector('.price-range');
+                    const minPrice = document.querySelector('.flex.justify-between.mt-3.text-sm.text-gray-600 span:first-child');
+                    const maxPrice = document.querySelector('.flex.justify-between.mt-3.text-sm.text-gray-600 span:last-child');
+
+                    priceRange.addEventListener('input', function () {
+                        const value = this.value;
+                        const max = this.max;
+                        const percentage = (value / max) * 100;
+                        this.style.background = `linear-gradient(to right, #3b82f6 0%, #3b82f6 ${percentage}%, #e5e7eb ${percentage}%, #e5e7eb 100%)`;
+                    });
+
+                    // Initialize range slider background
+                    priceRange.dispatchEvent(new Event('input'));
+                });
+            </script>
+        </body>
+
+
+
+
+    </main>
+
+
+
+
+
+
+
+
+
+    <div id="footer"></div>
+    <a href="https://wa.link/ef6qnj" target="_blank" rel="nofollow" class="whatsapp_link">
+        <!-- <i class="ri-whatsapp-line"></i> -->
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="tourType" aria-labelledby="tourTypeLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tourTypeLabel">Tour Type</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div>
+                <div class="row pt-5">
+                    <div class="col-md-4 mb-70">
+                        <a href="https://www.way4travels.com/type/adventure-tour" class="tour-type-link">
+                            <div class="card tour-type-card">
+                                <div class="card-header">
+                                    <div class="header-img">
+                                        <img src="https://www.way4travels.com/storage/142/01J7D97ACCD0WNCTFPSEAX9486.png"
+                                            alt="" width="40">
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    Adventure Tour
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-70">
+                        <a href="https://www.way4travels.com/type/honeymoon" class="tour-type-link">
+                            <div class="card tour-type-card">
+                                <div class="card-header">
+                                    <div class="header-img">
+                                        <img src="https://www.way4travels.com/storage/309/01J90WMZSZSZRJYFWDGFQ8K2S7.png"
+                                            alt="" width="40">
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    Honeymoon
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-70">
+                        <a href="https://www.way4travels.com/type/bali-honeymoon" class="tour-type-link">
+                            <div class="card tour-type-card">
+                                <div class="card-header">
+                                    <div class="header-img">
+                                        <img src="https://www.way4travels.com/storage/315/01J916Q7CFDXFKQTH4KN14WVZ3.png"
+                                            alt="" width="40">
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    Bali Honeymoon
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade request-quote-mod" id="requestQuoteModal" aria-hidden="true"
+        aria-labelledby="requestQuoteLabel" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content">
+                <div class="close-btn">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="row m-0">
+                        <div class="col-md-7 d-none d-md-block bg-modal">
+                            <img src="/assets/images/form-svg.svg" class="w-100" alt="Travel">
+                            <div class="pt-4 d-flex align-items-center flex-column">
+                                <h3>
+                                    Where do you want to go next?
+                                </h3>
+                                <h5>Make your move, full out your details now!</h5>
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="quote-card">
+                                <form class="contact-form" action="https://www.way4travels.com/enquiry" method="POST">
+                                    <input type="hidden" name="_token" value="ncnjK3GpUKsbLuFZ1Ap149vWu193fVipcO7CXxA9"
+                                        autocomplete="off">
+                                    <div class="row g-3">
+                                        <div class="col-sm-12">
+                                            <label for="" class="form-label">Your Name *</label>
+                                            <input class="custom-form" type="text" placeholder="Enter your name"
+                                                name="name">
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <label for="" class="form-label">Email Id *</label>
+                                            <input class="custom-form" type="text" placeholder="Enter your email id"
+                                                name="email">
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <label for="" class="form-label">Phone *</label>
+                                            <input class="custom-form" type="number"
+                                                placeholder="Enter your 10 digit number" name="phone">
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <label for="" class="form-label">Message</label>
+                                            <textarea class="custom-form-textarea" id="exampleFormControlTextarea1"
+                                                rows="2" placeholder="Write your message" name="message"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="mt-20">
+                                        <button type="submit" class="send-btn w-100">Submit</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Scroll Up  -->
+    <div class="progressParent" id="back-top">
+        <svg class="backCircle svg-inner" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"
+                style="transition: stroke-dashoffset 10ms linear; stroke-dasharray: 307.919, 307.919; stroke-dashoffset: 228.787;">
+            </path>
+        </svg>
+    </div>
+    <!-- Add an search-overlay element -->
+    <div class="search-overlay"></div>
+    <!-- jquery-->
+
+    <!-- Login Modal -->
+    <!-- <div class="modal fade" id="loginBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="loginBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form class="modal-content" action="https://www.way4travels.com/login" method="post">
+                <input type="hidden" name="_token" value="ncnjK3GpUKsbLuFZ1Ap149vWu193fVipcO7CXxA9" autocomplete="off">                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="loginBackdropLabel">Login</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body bg-white">
+                    <div class="position-relative contact-form mb-24">
+                        <label class="contact-label">Email </label>
+                        <input class="form-control contact-input" type="email" name="email" value="" placeholder="Enter Your Email">
+                    </div>
+
+                    <div class="contact-form mb-24">
+                        <div class="position-relative ">
+                            <div class="d-flex justify-content-between aligin-items-center">
+                                <label class="contact-label">Password</label>
+                                <a href="https://www.way4travels.com/forgot-password"><span class="text-primary text-15"> Forgot
+                                        password? </span></a>
+                            </div>
+                            <input type="password" class="form-control contact-input password-input"
+                                id="txtPasswordLogin" name="password" placeholder="Enter Password">
+                            <i class="toggle-password ri-eye-line"></i>
+                        </div>
+                    </div>
+                    <div class="login-footer">
+                        <div class="create-account">
+                            <p>
+                                Don’t have an account?
+                                <a href="https://www.way4travels.com/register">
+                                    <span class="text-primary">Register</span>
+                                </a>
+                            </p>
+                        </div>
+                        <a href="https://www.way4travels.com/auth/google"
+                            class="login-btn d-flex align-items-center justify-content-center gap-10">
+                            <img src="/assets/images/icon/google-icon.png" alt="img" class="m-0">
+                            <span> Login with Google</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </div>
+            </form>
+        </div>
+    </div> -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.js"
+        integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    <script src="https://www.way4travels.com/assets/js/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.co/gsap@3/dist/gsap.min.js"></script>
+    <!-- Plugin -->
+    <script src="https://www.way4travels.com/assets/js/plugin.js"></script>
+    <!-- Main js-->
+    <script src="https://www.way4travels.com/assets/js/main.js"></script>
+    <script src="https://www.way4travels.com/assets/js/gsap.js"></script>
+    <script src="https://www.way4travels.com/assets/js/custom.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+    <script>
+
+        // Dynamically load header.html into the #header div
+
+        fetch('header.html')
+
+            .then(response => response.text())
+
+            .then(data => {
+
+                document.getElementById('header').innerHTML = data;
+
+            })
+
+            .catch(error => console.error('Error loading header:', error));
+
+
+        fetch('footer.html')
+
+            .then(response => response.text())
+
+            .then(data => {
+
+                document.getElementById('footer').innerHTML = data;
+
+            })
+
+            .catch(error => console.error('Error loading header:', error));
+
+    </script>
+
+
+
+
+    <script>
+        $(document).ready(function () {
+            // Remove any existing submit event listeners to avoid duplicates
+            $('.contact-form').off('submit').on('submit', function (e) {
+                e.preventDefault();
+
+                // Disable further submissions immediately
+                if ($(this).data('submitted') === true) {
+                    return;  // Prevent duplicate submissions
+                }
+
+                let form = $(this);
+                let submitButton = form.find('button[type="submit"]');
+
+                // Disable the submit button and mark form as submitted
+                submitButton.prop('disabled', true).text('Submitting...');
+                form.data('submitted', true);
+
+                let formData = form.serialize();
+                $.ajax({
+                    url: form.attr('action'),
+                    type: 'POST',
+                    data: formData,
+                    success: function (response) {
+                        // Redirect to thank you page on success
+                        window.location.href = "https://way4travels.com/thankyou";
+                    },
+                    error: function (xhr) {
+                        let errors = xhr.responseJSON.errors;
+
+                        if (errors) {
+                            if (errors.name) {
+                                form.find('input[name="name"]').after(
+                                    '<span class="error-message text-danger">' + errors.name + '</span>');
+                            }
+                            if (errors.email) {
+                                form.find('input[name="email"]').after(
+                                    '<span class="error-message text-danger">' + errors.email + '</span>');
+                            }
+                            if (errors.phone) {
+                                form.find('input[name="phone"]').after(
+                                    '<span class="error-message text-danger">' + errors.phone + '</span>');
+                            }
+                            if (errors.message) {
+                                form.find('textarea[name="message"]').after(
+                                    '<span class="error-message text-danger">' + errors.message + '</span>');
+                            }
+                        }
+
+                        submitButton.prop('disabled', false).text('Submit');
+                        form.data('submitted', false);  // Reset submission state in case of error
+                    }
+                });
+            });
+
+        });
+    </script>
+</body>
+
+</html>

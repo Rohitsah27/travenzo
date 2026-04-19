@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+        const setTheme = (theme) => {
+            theme ??= localStorage.theme || "light";
+            document.documentElement.dataset.theme = theme;
+            localStorage.theme = theme;
+        };
+        setTheme();
+    </script>
+  <meta logo="./images/logo (1).png">
+    <meta white-logo="./images/logo (1).png">
+
+    <meta charset="UTF-8">
+
+    <!-- Title -->
+    <title>travenzogo</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+     <!-- Replace if hosted locally, e.g., /assets/css/bootstrap.min.css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+        <!-- Fonts & Icons -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/remixicon.css">
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/plugin.css">
+
+    <!-- Main Style -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/main-style.css">
+    <link rel="stylesheet" type="text/css" href="./assets/css/custom.css">
+
+    <!-- Font Awesome (Replace if hosted locally) -->
+    <!-- Example of replacing: <link rel="stylesheet" href="/assets/css/fontawesome.min.css"> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                  url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+    }
+    .hero .btn {
+      background-color: #4CAFAD;
+      border: none;
+    }
+    .hero .btn:hover {
+      background-color: #3a8f8f;
+    }
+    .price {
+      color: #10b981;
+      font-weight: 600;
+    }
+    .delete {
+      color: red;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+    .travel-img {
+      width: 70px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: .5rem;
+    }
+  </style>
+
+
+
+
+</head>
+<body>
+
+      <div id="header"></div>
+
+  <!-- Hero Section -->
+  <section class="hero text-center py-5 mb-5">
+  <div class="container">
+    <h2 class="display-5 fw-semibold mb-3" style="color: white;">Discover Your Next Adventure</h2>
+    <p class="lead mb-4" style="color: grey;">
+      Explore our exclusive travel packages and add your favorites to your 
+      wishlist for easy access later.
+    </p>
+    
+    <!-- Main Actions -->
+    <div class="d-flex justify-content-center gap-3">
+      <a href="#packages" class="btn btn-primary text-white px-4 py-2 rounded-pill shadow-sm">
+        Explore Packages
+      </a>
+    </div>
+
+  
+  </div>
+</section>
+
+
+  <!-- Packages Section -->
+  <section id="packages" class="container" style="height: 30rem;">
+
+
+
+    <div id="dynamicwishlist"></div>
+
+   
+
+
+ 
+
+
+    
+  </section>
+  
+
+  <div id="footer"></div>
+
+
+  <script src="https://code.jquery.com/jquery-3.7.1.js"
+        integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    <script src="https://www.way4travels.com/assets/js/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.co/gsap@3/dist/gsap.min.js"></script>
+    <!-- Plugin -->
+    <script src="https://www.way4travels.com/assets/js/plugin.js"></script>
+    <!-- Main js-->
+    <script src="https://www.way4travels.com/assets/js/main.js"></script>
+    <script src="https://www.way4travels.com/assets/js/gsap.js"></script>
+    <script src="https://www.way4travels.com/assets/js/custom.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+
+      <script>
+
+              // Firebase config
+            const firebaseConfig = {
+                apiKey: "AIzaSyA77UnI7njc3Lyg2P2XUjMjYpCJEGQ0BgQ",
+                authDomain: "travenzo.firebaseapp.com",
+                databaseURL: "https://travenzo-default-rtdb.firebaseio.com",
+                projectId: "travenzo",
+                storageBucket: "travenzo.appspot.com",
+                messagingSenderId: "284571894827",
+                appId: "1:284571894827:web:25457cc673c3659a97566e"
+            };
+
+            // Initialize Firebase
+            firebase.initializeApp(firebaseConfig);
+        function loadComponent(url, containerId, callback) {
+            fetch(url)
+                .then(response => response.text())
+                .then(html => {
+                    const container = document.getElementById(containerId);
+                    container.innerHTML = html;
+
+                    // Execute any inline scripts inside the loaded HTML
+                    const scripts = container.querySelectorAll('script');
+                    scripts.forEach(oldScript => {
+                        const newScript = document.createElement('script');
+                        if (oldScript.src) {
+                            newScript.src = oldScript.src;
+                        } else {
+                            newScript.textContent = oldScript.textContent;
+                        }
+                        document.body.appendChild(newScript);
+                    });
+
+                    // Run callback after component is injected
+                    if (callback) callback();
+                })
+                .catch(error => console.error(`Error loading ${url}:`, error));
+        }
+
+        // Load header and THEN initialize Firebase logic
+        loadComponent('header.html', 'header', () => {
+            // ✅ Firebase logic ONLY runs after header is loaded and #internationaltrip exists
+
+      
+            const db = firebase.database();
+            const todosRef = db.ref('packages');
+
+            const internationaltrip = document.getElementById('internationaltrip');
+            const indiantrip = document.getElementById('indiantrip');
+           
+            if (!internationaltrip || !indiantrip) {
+                console.error("#trip not found after header load.");
+                return;
+            }
+
+            // Load Todos from Firebase
+            todosRef.on('value', snapshot => {
+                internationaltrip.innerHTML = "";
+                indiantrip.innerHTML = "";
+                const data = snapshot.val();
+
+                if (data) {
+                    let hasInternationalTrip = false;
+                    let hasIndianTrip = false;
+
+                    Object.entries(data).forEach(([id, todo]) => {
+                        if (todo.tripTypeName === "international trip" && todo.status === "active") {
+                            hasInternationalTrip = true;
+
+                            const li = document.createElement('li');
+                            li.className = "flex justify-between items-center bg-gray-50 p-1 rounded";
+                            li.innerHTML = `<a href="tour.html?id=${encodeURIComponent(id)}">${todo.name}</a>`;
+                            internationaltrip.appendChild(li);
+
+                        } else if (todo.tripTypeName === "indian trip" && todo.status === "active") {
+                            hasIndianTrip = true;
+
+                            const li = document.createElement('li');
+                            li.className = "flex justify-between items-center bg-gray-50 p-1 rounded";
+                            li.innerHTML = `<a href="tour.html?id=${encodeURIComponent(id)}">${todo.name}</a>`;
+                            indiantrip.appendChild(li);
+                        }
+                    });
+
+                    if (!hasInternationalTrip) {
+                        internationaltrip.innerHTML = "<li class='text-center text-gray-400'>No international trips found!</li>";
+                    }
+
+                    if (!hasIndianTrip) {
+                        indiantrip.innerHTML = "<li class='text-center text-gray-400'>No indian trips found!</li>";
+                    }
+
+                } else {
+                    internationaltrip.innerHTML = "<li class='text-center text-gray-400'>No tasks yet!</li>";
+                    indiantrip.innerHTML = "<li class='text-center text-gray-400'>No tasks yet!</li>";
+                }
+            });
+
+
+           
+
+        });
+
+        // Load footer (no Firebase logic needed here)
+        loadComponent('footer.html', 'footer');
+    </script>
+
+
+
+<script>
+    // Function to check authentication status
+function checkAuthStatus() {
+    const sessionId = getCookie('sessionId');
+    
+    if (sessionId) {
+        // Check if session is valid in Firebase
+        firebase.database().ref('activeSessions/' + sessionId).once('value')
+            .then((snapshot) => {
+                if (snapshot.exists()) {
+                    const sessionData = snapshot.val();
+                    // showUserInfo(sessionData.email);
+
+                      const wishlistdata = firebase.database().ref("wishlist");
+                      const packagedata = firebase.database().ref("packages");
+
+wishlistdata.on('value', snapshot => {
+    // Clear previous wishlist display
+    const dynamicwishlist = document.getElementById('dynamicwishlist');
+    dynamicwishlist.innerHTML = "";
+
+    // Collect package IDs from wishlist for the logged-in user
+    const userWishlistPackageIds = [];
+    snapshot.forEach(childSnapshot => {
+        const item = childSnapshot.val();
+        if (item.userEmail === sessionData.email) {
+            userWishlistPackageIds.push(item.packageId);
+        }
+    });
+
+    // If user has wishlist items, fetch package details
+    if (userWishlistPackageIds.length > 0) {
+        packagedata.once('value').then(packageSnapshot => {
+            userWishlistPackageIds.forEach(packageId => {
+                const packageData = packageSnapshot.child(packageId).val();
+                if (packageData) {
+                    // Render package card
+                    const card = document.createElement('div');
+                    card.className = "d-flex justify-content-between align-items-center border-bottom bg-white p-3 rounded shadow-sm mb-3";
+                    card.innerHTML = `
+<a href="tour.html?id=${encodeURIComponent(packageId)}" class="d-flex justify-content-between align-items-center w-100 text-decoration-none text-dark">
+                        <div class="d-flex align-items-center gap-3">
+                            <img src="${packageData.thumbnailUrl || 'https://via.placeholder.com/70x50'}" alt="${packageData.name}" class="travel-img">
+                            <div>
+                                <h5 class="mb-1 fw-bold">${packageData.name}</h5>
+                                <small class="text-muted">${packageData.duration || ''} • ${packageData.people || ''}</small>
+                            </div>
+                        </div>
+                        </a>
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="price">${packageData.cost ? '$' + packageData.cost : ''}</span>
+                            <span class="delete" data-id="${packageId}" onclick="deleteWishlistItem('${packageId}', this)">&times;</span>
+                        </div>
+
+                    `;
+                    dynamicwishlist.appendChild(card);
+                }
+            });
+        });
+    } else {
+        dynamicwishlist.innerHTML = "<div class='text-center text-muted py-4'>No wishlist packages found for your account.</div>";
+    }
+});
+                    // Update last active timestamp
+                    firebase.database().ref('activeSessions/' + sessionId).update({
+                        lastActive: firebase.database.ServerValue.TIMESTAMP
+                    });
+                } else {
+                  console.log('Session not found or expired.');
+                }
+            })
+            .catch((error) => {
+                console.error('Error checking session:', error);
+              
+            });
+    } else {
+        console.log('No session cookie found.');
+    }
+}
+
+
+
+
+//      const wishlistdata = firebase.database().ref("wishlist");
+
+//    wishlistdata.on('value', snapshot => {
+//     let count = 0;
+//     snapshot.forEach(childSnapshot => {
+//         const item = childSnapshot.val();
+//         console.log(item.userEmail);
+//     });
+  
+//    });
+
+    
+    // wishlistdata.on("value", (snapshot) => {
+    //   let count = 0;
+    //   snapshot.forEach((childSnapshot) => {
+    //     const item = childSnapshot.val();
+    //     if (item.userEmail === email) {
+    //       console.log(item.userEmail);
+    //     }
+    //   });
+   
+    // });
+// };
+
+
+function deleteWishlistItem(packageId, el) {
+    const sessionId = getCookie('sessionId');
+    if (!sessionId) {
+        Swal.fire('Error', 'You must be logged in to delete wishlist items.', 'error');
+        return;
+    }
+    // Get user email from session
+    firebase.database().ref('activeSessions/' + sessionId).once('value')
+        .then(snapshot => {
+            if (!snapshot.exists()) {
+                Swal.fire('Error', 'Session expired. Please log in again.', 'error');
+                return;
+            }
+            const userEmail = snapshot.val().email;
+            // Find wishlist item for this user and package
+            firebase.database().ref('wishlist').orderByChild('userEmail').equalTo(userEmail).once('value')
+                .then(wishlistSnap => {
+                    let foundKey = null;
+                    wishlistSnap.forEach(child => {
+                        if (child.val().packageId === packageId) {
+                            foundKey = child.key;
+                        }
+                    });
+                    if (foundKey) {
+                        firebase.database().ref('wishlist/' + foundKey).remove()
+                            .then(() => {
+                                // Remove card from DOM
+                                if (el && el.closest('.d-flex')) {
+                                    el.closest('.d-flex').remove();
+                                }
+                                Swal.fire('Deleted!', 'Package removed from wishlist.', 'success');
+                            })
+                            .catch(() => {
+                                Swal.fire('Error', 'Could not delete wishlist item.', 'error');
+                            });
+                    } else {
+                        Swal.fire('Error', 'Wishlist item not found.', 'error');
+                    }
+                });
+        });
+}
+
+// Function to get cookie value
+function getCookie(name) {
+    const nameEQ = name + "=";
+    const ca = document.cookie.split(';');
+    for(let i = 0; i < ca.length; i++) {
+        let c = ca[i];
+        while (c.charAt(0) === ' ') c = c.substring(1);
+        if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length);
+    }
+    return null;
+}
+
+checkAuthStatus();
+</script>
+
+</body>
+</html>

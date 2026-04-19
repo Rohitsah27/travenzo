@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+        <!-- Include auth check -->
+    <script src="auth-check.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans overflow-hidden">
+    <!-- Sidebar will be inserted here by JavaScript -->
+    
+    <!-- Main Content -->
+    <div class="flex-1 md:ml-64 flex flex-col h-screen overflow-hidden">
+      
+
+        <!-- Rest of your index.html content remains the same -->
+        <!-- ... -->
+
+         <!-- Scrollable Main Content Area -->
+     
+                <!-- Welcome Banner -->
+              <main class="flex-1 overflow-y-auto p-6 custom-scrollbar">
+  <!-- Welcome Banner -->
+  
+
+   <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 bg-white p-6 rounded-lg">
+            <div>
+              <h2 class="text-2xl font-bold text-gray-800">YouTube Videos Management</h2>
+              <p class="text-gray-600">Manage your YouTube videos collection</p>
+            </div>
+            <button id="addVideoBtn"
+              class="px-4 py-2 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 transition flex items-center mt-4 md:mt-0">
+              <i class="fas fa-plus mr-2"></i> Add Video
+            </button>
+          </div>
+
+  <!-- Search and Filter Section -->
+  <div class="bg-white rounded-xl p-4 mb-6 shadow-sm">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="relative flex-1">
+        <input type="text" id="searchInput" placeholder="Search videos..." class="w-full pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
+        <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+      </div>
+      <div class="flex gap-3">
+        <select id="statusFilter" class="px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
+          <option value="">All Status</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+        <select id="categoryFilter" class="px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
+          <option value="">All Categories</option>
+          <option value="Influencer">Influencer</option>
+          <option value="Volunteer">Volunteer</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Videos Table -->
+  <div class="bg-white rounded-xl overflow-hidden shadow-sm">
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-gray-50">
+          <tr>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">URL</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Category</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+          </tr>
+        </thead>
+        <!-- Add this inside the table, after thead and before tbody -->
+<tr id="loadingRow" class="hidden">
+  <td colspan="5" class="px-6 py-4 text-center">
+    <div class="flex justify-center items-center">
+      <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-500"></div>
+      <span class="ml-3 text-gray-600"></span>
+    </div>
+  </td>
+</tr>
+        <tbody id="videosTableBody" class="bg-white divide-y divide-gray-200">
+          <!-- Videos will be loaded here -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="px-6 py-4 flex items-center justify-between border-t border-gray-200">
+      <div class="flex-1 flex justify-between sm:hidden">
+        <button id="prevPageMobile" class="relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">Previous</button>
+        <button id="nextPageMobile" class="ml-3 relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">Next</button>
+      </div>
+      <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+        <div>
+          <p class="text-sm text-gray-700">
+            Showing <span id="startItem" class="font-medium">1</span> to <span id="endItem" class="font-medium">5</span> of <span id="totalItems" class="font-medium">0</span> results
+          </p>
+        </div>
+        <div>
+          <nav class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px" aria-label="Pagination">
+            <button id="prevPage" class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+              <span class="sr-only">Previous</span>
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <div id="pageNumbers" class="flex">
+              <!-- Page numbers will be added here -->
+            </div>
+            <button id="nextPage" class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+              <span class="sr-only">Next</span>
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Video Modal -->
+  <div id="videoModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+    <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+      <div class="fixed inset-0 transition-opacity" aria-hidden="true">
+        <div class="absolute inset-0 bg-gray-500 opacity-75"></div>
+      </div>
+      <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+      <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+        <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+          <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4" id="modalTitle">Add New Video</h3>
+          <form id="videoForm">
+            <input type="hidden" id="videoId">
+            <div class="mb-4">
+              <label for="videoName" class="block text-sm font-medium text-gray-700 mb-1">Video Name</label>
+              <input type="text" id="videoName" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500" required>
+            </div>
+            <div class="mb-4">
+              <label for="videoUrl" class="block text-sm font-medium text-gray-700 mb-1">YouTube URL</label>
+              <input type="url" id="videoUrl" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500" required>
+              <p class="mt-1 text-sm text-gray-500">Example: https://www.youtube.com/watch?v=VIDEO_ID</p>
+            </div>
+            <div class="mb-4">
+              <label for="videoStatus" class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+              <select id="videoStatus" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500" required>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+            <div class="mb-4">
+              <label for="videoCategory" class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+              <select id="videoCategory" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500" required>
+                <option value="Influencer">Influencer</option>
+                <option value="Volunteer">Volunteer</option>
+              </select>
+            </div>
+          </form>
+        </div>
+        <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+          <button type="button" id="saveVideoBtn" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-primary-600 text-base font-medium text-white hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 sm:ml-3 sm:w-auto sm:text-sm">Save</button>
+          <button type="button" id="cancelVideoBtn" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+    <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+      <div class="fixed inset-0 transition-opacity" aria-hidden="true">
+        <div class="absolute inset-0 bg-gray-500 opacity-75"></div>
+      </div>
+      <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+      <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+        <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+          <div class="sm:flex sm:items-start">
+            <div class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-red-100 sm:mx-0 sm:h-10 sm:w-10">
+              <i class="fas fa-exclamation-triangle text-red-600"></i>
+            </div>
+            <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
+              <h3 class="text-lg leading-6 font-medium text-gray-900" id="confirmTitle">Delete Video</h3>
+              <div class="mt-2">
+                <p class="text-sm text-gray-500" id="confirmMessage">Are you sure you want to delete this video? This action cannot be undone.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+          <button type="button" id="confirmYesBtn" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:ml-3 sm:w-auto sm:text-sm">Delete</button>
+          <button type="button" id="confirmNoBtn" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+          
+    </div>
+
+    <!-- Include the sidebar JavaScript -->
+    <script src="components/sidebar.js"></script>
+      <script src="components/header.js"></script>
+
+
+      <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    
+    <script>
+        // Initialize Firebase
+const firebaseConfig = {
+  apiKey: "AIzaSyA77UnI7njc3Lyg2P2XUjMjYpCJEGQ0BgQ",
+  authDomain: "travenzo.firebaseapp.com",
+  databaseURL: "https://travenzo-default-rtdb.firebaseio.com",
+  projectId: "travenzo",
+  storageBucket: "travenzo.appspot.com",
+  messagingSenderId: "284571894827",
+  appId: "1:284571894827:web:25457cc673c3659a97566e",
+  measurementId: "G-JERJBMZ40P"
+};
+
+// Initialize Firebase
+firebase.initializeApp(firebaseConfig);
+const database = firebase.database();
+const videosRef = database.ref('youtubeVideos');
+
+// DOM Elements
+const loadingRow = document.getElementById('loadingRow');
+const videosTableBody = document.getElementById('videosTableBody');
+const searchInput = document.getElementById('searchInput');
+const statusFilter = document.getElementById('statusFilter');
+const categoryFilter = document.getElementById('categoryFilter');
+const addVideoBtn = document.getElementById('addVideoBtn');
+const videoModal = document.getElementById('videoModal');
+const confirmModal = document.getElementById('confirmModal');
+const videoForm = document.getElementById('videoForm');
+const saveVideoBtn = document.getElementById('saveVideoBtn');
+const cancelVideoBtn = document.getElementById('cancelVideoBtn');
+const confirmYesBtn = document.getElementById('confirmYesBtn');
+const confirmNoBtn = document.getElementById('confirmNoBtn');
+const prevPage = document.getElementById('prevPage');
+const nextPage = document.getElementById('nextPage');
+const prevPageMobile = document.getElementById('prevPageMobile');
+const nextPageMobile = document.getElementById('nextPageMobile');
+const pageNumbers = document.getElementById('pageNumbers');
+const startItem = document.getElementById('startItem');
+const endItem = document.getElementById('endItem');
+const totalItems = document.getElementById('totalItems');
+
+// Global variables
+let videos = [];
+let filteredVideos = [];
+let currentPage = 1;
+const itemsPerPage = 5;
+let videoToDelete = null;
+let isEditMode = false;
+
+// Event Listeners
+document.addEventListener('DOMContentLoaded', loadVideos);
+addVideoBtn.addEventListener('click', showAddModal);
+cancelVideoBtn.addEventListener('click', hideModal);
+confirmNoBtn.addEventListener('click', hideConfirmModal);
+saveVideoBtn.addEventListener('click', saveVideo);
+searchInput.addEventListener('input', filterVideos);
+statusFilter.addEventListener('change', filterVideos);
+categoryFilter.addEventListener('change', filterVideos);
+prevPage.addEventListener('click', goToPrevPage);
+nextPage.addEventListener('click', goToNextPage);
+prevPageMobile.addEventListener('click', goToPrevPage);
+nextPageMobile.addEventListener('click', goToNextPage);
+
+// Update the loadVideos function
+function loadVideos() {
+  showLoader();
+  videosRef.on('value', (snapshot) => {
+    videos = [];
+    snapshot.forEach((childSnapshot) => {
+      const video = childSnapshot.val();
+      video.id = childSnapshot.key;
+      videos.push(video);
+    });
+    hideLoader();
+    filterVideos();
+  }, (error) => {
+    hideLoader();
+    console.error("Error loading videos:", error);
+    alert("Error loading videos. Please try again.");
+  });
+}
+
+// Add these helper functions
+function showLoader() {
+  loadingRow.classList.remove('hidden');
+  videosTableBody.innerHTML = '';
+}
+
+function hideLoader() {
+  loadingRow.classList.add('hidden');
+}
+
+// Filter videos based on search and filters
+function filterVideos() {
+  const searchTerm = searchInput.value.toLowerCase();
+  const statusFilterValue = statusFilter.value;
+  const categoryFilterValue = categoryFilter.value;
+  
+  filteredVideos = videos.filter(video => {
+    const matchesSearch = video.name.toLowerCase().includes(searchTerm) || 
+                         video.url.toLowerCase().includes(searchTerm);
+    const matchesStatus = statusFilterValue ? video.status === statusFilterValue : true;
+    const matchesCategory = categoryFilterValue ? video.category === categoryFilterValue : true;
+    
+    return matchesSearch && matchesStatus && matchesCategory;
+  });
+  
+  totalItems.textContent = filteredVideos.length;
+  currentPage = 1;
+  renderTable();
+  renderPagination();
+}
+
+// Render videos table
+function renderTable() {
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = Math.min(startIndex + itemsPerPage, filteredVideos.length);
+  const paginatedVideos = filteredVideos.slice(startIndex, endIndex);
+  
+  videosTableBody.innerHTML = '';
+  
+  if (paginatedVideos.length === 0) {
+    videosTableBody.innerHTML = `
+      <tr>
+        <td colspan="5" class="px-6 py-4 text-center text-gray-500">No videos found</td>
+      </tr>
+    `;
+    return;
+  }
+  
+  startItem.textContent = startIndex + 1;
+  endItem.textContent = endIndex;
+  
+  paginatedVideos.forEach(video => {
+    const row = document.createElement('tr');
+    row.className = 'hover:bg-gray-50';
+    row.innerHTML = `
+      <td class="px-6 py-4 whitespace-nowrap">
+        <div class="text-sm font-medium text-gray-900">${video.name}</div>
+      </td>
+      <td class="px-6 py-4 whitespace-nowrap">
+        <div class="text-sm text-gray-500">
+          <a href="${video.url}" target="_blank" class="text-primary-600 hover:text-primary-800">${video.url}</a>
+        </div>
+      </td>
+      <td class="px-6 py-4 whitespace-nowrap">
+        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${video.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+          ${video.status.charAt(0).toUpperCase() + video.status.slice(1)}
+        </span>
+      </td>
+      <td class="px-6 py-4 whitespace-nowrap">
+        <div class="text-sm text-gray-500">${video.category}</div>
+      </td>
+      <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+        <button class="text-primary-600 hover:text-primary-900 mr-3 edit-btn" data-id="${video.id}">Edit</button>
+        <button class="text-red-600 hover:text-red-900 delete-btn" data-id="${video.id}">Delete</button>
+      </td>
+    `;
+    videosTableBody.appendChild(row);
+  });
+  
+  // Add event listeners to edit and delete buttons
+  document.querySelectorAll('.edit-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const videoId = e.target.getAttribute('data-id');
+      editVideo(videoId);
+    });
+  });
+  
+  document.querySelectorAll('.delete-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const videoId = e.target.getAttribute('data-id');
+      showConfirmModal(videoId);
+    });
+  });
+}
+
+// Render pagination
+function renderPagination() {
+  pageNumbers.innerHTML = '';
+  const totalPages = Math.ceil(filteredVideos.length / itemsPerPage);
+  
+  if (totalPages <= 1) return;
+  
+  // Previous button state
+  prevPage.disabled = currentPage === 1;
+  prevPageMobile.disabled = currentPage === 1;
+  
+  // Next button state
+  nextPage.disabled = currentPage === totalPages;
+  nextPageMobile.disabled = currentPage === totalPages;
+  
+  // Page numbers
+  for (let i = 1; i <= totalPages; i++) {
+    const pageBtn = document.createElement('button');
+    pageBtn.className = `relative inline-flex items-center px-4 py-2 border text-sm font-medium ${currentPage === i ? 'bg-primary-50 border-primary-500 text-primary-600 z-10' : 'bg-white border-gray-300 text-gray-500 hover:bg-gray-50'}`;
+    pageBtn.textContent = i;
+    pageBtn.addEventListener('click', () => {
+      currentPage = i;
+      renderTable();
+      renderPagination();
+    });
+    pageNumbers.appendChild(pageBtn);
+  }
+}
+
+// Pagination functions
+function goToPrevPage() {
+  if (currentPage > 1) {
+    currentPage--;
+    renderTable();
+    renderPagination();
+  }
+}
+
+function goToNextPage() {
+  const totalPages = Math.ceil(filteredVideos.length / itemsPerPage);
+  if (currentPage < totalPages) {
+    currentPage++;
+    renderTable();
+    renderPagination();
+  }
+}
+
+// Modal functions
+function showAddModal() {
+  isEditMode = false;
+  document.getElementById('modalTitle').textContent = 'Add New Video';
+  document.getElementById('videoId').value = '';
+  document.getElementById('videoName').value = '';
+  document.getElementById('videoUrl').value = '';
+  document.getElementById('videoStatus').value = 'active';
+  document.getElementById('videoCategory').value = 'Influencer';
+  videoModal.classList.remove('hidden');
+}
+
+function showEditModal(video) {
+  isEditMode = true;
+  document.getElementById('modalTitle').textContent = 'Edit Video';
+  document.getElementById('videoId').value = video.id;
+  document.getElementById('videoName').value = video.name;
+  document.getElementById('videoUrl').value = video.url;
+  document.getElementById('videoStatus').value = video.status;
+  document.getElementById('videoCategory').value = video.category;
+  videoModal.classList.remove('hidden');
+}
+
+function hideModal() {
+  videoModal.classList.add('hidden');
+}
+
+function showConfirmModal(videoId) {
+  videoToDelete = videoId;
+  confirmModal.classList.remove('hidden');
+  
+  // Add event listener for confirm button
+  confirmYesBtn.addEventListener('click', deleteVideo, { once: true });
+}
+
+function hideConfirmModal() {
+  confirmModal.classList.add('hidden');
+  videoToDelete = null;
+}
+
+// CRUD Operations
+function editVideo(videoId) {
+  const video = videos.find(v => v.id === videoId);
+  if (video) {
+    showEditModal(video);
+  }
+}
+
+// Update the saveVideo function to show loader during save
+function saveVideo() {
+  const videoId = document.getElementById('videoId').value;
+  const name = document.getElementById('videoName').value.trim();
+  const url = document.getElementById('videoUrl').value.trim();
+  const status = document.getElementById('videoStatus').value;
+  const category = document.getElementById('videoCategory').value;
+  
+  if (!name || !url) {
+    alert('Please fill in all required fields');
+    return;
+  }
+  
+  const videoData = {
+    name,
+    url,
+    status,
+    category
+  };
+  
+  // Show saving indicator
+  saveVideoBtn.innerHTML = '<i class="fas fa-spinner animate-spin mr-2"></i> Saving...';
+  saveVideoBtn.disabled = true;
+  
+  if (isEditMode) {
+    videosRef.child(videoId).update(videoData)
+      .then(() => {
+        hideModal();
+      })
+      .catch(error => {
+        console.error('Error updating video:', error);
+        alert('Error updating video. Please try again.');
+      })
+      .finally(() => {
+        saveVideoBtn.innerHTML = 'Save';
+        saveVideoBtn.disabled = false;
+      });
+  } else {
+    videosRef.push(videoData)
+      .then(() => {
+        hideModal();
+      })
+      .catch(error => {
+        console.error('Error adding video:', error);
+        alert('Error adding video. Please try again.');
+      })
+      .finally(() => {
+        saveVideoBtn.innerHTML = 'Save';
+        saveVideoBtn.disabled = false;
+      });
+  }
+}
+
+// Update the deleteVideo function to show loader during deletion
+function deleteVideo() {
+  if (videoToDelete) {
+    // Show deleting indicator
+    confirmYesBtn.innerHTML = '<i class="fas fa-spinner animate-spin mr-2"></i> Deleting...';
+    confirmYesBtn.disabled = true;
+    
+    videosRef.child(videoToDelete).remove()
+      .then(() => {
+        hideConfirmModal();
+      })
+      .catch(error => {
+        console.error('Error deleting video:', error);
+        alert('Error deleting video. Please try again.');
+      })
+      .finally(() => {
+        confirmYesBtn.innerHTML = 'Delete';
+        confirmYesBtn.disabled = false;
+      });
+  }
+}
+    </script>
+
+
+
+
+
+
+</body>
+</html>

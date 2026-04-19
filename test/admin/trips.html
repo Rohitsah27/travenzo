@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+        <!-- Include auth check -->
+    <script src="auth-check.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+
+        /* For WYSIWYG editors */
+        .ck-editor__editable {
+            min-height: 150px;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #d1d5db !important;
+            border-radius: 0.375rem !important;
+        }
+
+        /* For date chips */
+        .remove-date {
+            transition: all 0.2s;
+        }
+
+        .remove-date:hover {
+            transform: scale(1.1);
+        }
+
+        /* For gallery images */
+        .remove-gallery-image {
+            opacity: 0;
+            transition: all 0.2s;
+        }
+
+        .relative:hover .remove-gallery-image {
+            opacity: 1;
+        }
+
+        /* Package details modal */
+        .package-details-modal {
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        /* Loader styles */
+        .loader {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top: 4px solid #0ea5e9;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+    <!-- CKEditor for WYSIWYG editors -->
+    <script src="https://cdn.ckeditor.com/ckeditor5/35.3.2/classic/ckeditor.js"></script>
+    <!-- Cloudinary Upload Widget -->
+    <script src="https://upload-widget.cloudinary.com/global/all.js" type="text/javascript"></script>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+</head>
+<body class="bg-gray-100 font-sans overflow-hidden">
+
+    <!-- Main Content -->
+    <div class="flex-1 md:ml-64 flex flex-col h-screen overflow-hidden">
+        <!-- Scrollable Main Content Area -->
+        <main class="flex-1 overflow-y-auto p-6 custom-scrollbar">
+            <!-- Packages Management Section -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 bg-white p-6 rounded-lg">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-800">Travel Packages</h2>
+                    <p class="text-gray-600">Manage all travel packages</p>
+                </div>
+                <button id="addPackageBtn" class="px-4 py-2 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 transition flex items-center mt-4 md:mt-0">
+                    <i class="fas fa-plus mr-2"></i> Add Package
+                </button>
+            </div>
+
+            <!-- Combined Search and Filter Section -->
+            <div id="filterContainer" class="mb-6 bg-white p-4 rounded-lg shadow-sm border border-gray-100">
+                <!-- Will be populated by JavaScript -->
+            </div>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="bg-white rounded-lg shadow-sm p-8 text-center hidden">
+                <div class="loader"></div>
+                <p class="mt-4 text-gray-600">Loading packages...</p>
+            </div>
+
+            <!-- Packages Table -->
+            <div id="packagesTableWrapper" class="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 mb-6 hidden">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Package</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Trip Type</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Duration</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200" id="packagesTableBody">
+                            <!-- Packages will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Pagination will be inserted here by JavaScript -->
+            <div id="paginationContainer"></div>
+
+            <!-- Add/Edit Package Modal -->
+            <div id="packageModal" class="fixed z-50 inset-0 overflow-y-auto hidden">
+                <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+                    <div class="fixed inset-0 transition-opacity" aria-hidden="true">
+                        <div class="absolute inset-0 bg-gray-500 opacity-75"></div>
+                    </div>
+                    <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+                    <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-4xl sm:w-full">
+                        <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                            <div class="sm:flex sm:items-start">
+                                <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
+                                    <div class="flex justify-between">
+                                              <h3 class="text-lg leading-6 font-medium text-gray-900" id="packageModalTitle">
+                                        Add Package
+                                    </h3>
+                                     <button id="closeModal" class="text-gray-400 hover:text-gray-500">
+              <i class="fas fa-times"></i>
+            </button>
+
+                                    </div>
+                              
+                                    <div class="mt-4">
+                                        <form id="packageForm">
+                                            <input type="hidden" id="packageId">
+                                            
+                                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                                <div>
+                                                    <label for="packageTripType" class="block text-sm font-medium text-gray-700">Trip Type*</label>
+                                                    <select id="packageTripType" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary-500 focus:border-primary-500">
+                                                        <option value="">Select Trip Type</option>
+                                                        <!-- Trip types will be loaded here -->
+                                                    </select>
+                                                </div>
+                                                <div>
+                                                    <label for="packageName" class="block text-sm font-medium text-gray-700">Package Name*</label>
+                                                    <input type="text" id="packageName" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary-500 focus:border-primary-500">
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                                <div>
+                                                    <label for="packagePlace" class="block text-sm font-medium text-gray-700">Place*</label>
+                                                    <input type="text" id="packagePlace" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary-500 focus:border-primary-500">
+                                                </div>
+                                                <div>
+                                                    <label for="packageDuration" class="block text-sm font-medium text-gray-700">Duration (e.g., 5D/4N)*</label>
+                                                    <input type="text" id="packageDuration" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary-500 focus:border-primary-500">
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                                <div>
+                                                    <label for="packagePersons" class="block text-sm font-medium text-gray-700">Persons*</label>
+                                                    <input type="text" id="packagePersons" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary-500 focus:border-primary-500">
+                                                </div>
+                                                <div>
+                                                    <label for="packageCost" class="block text-sm font-medium text-gray-700">Cost*</label>
+                                                    <input type="number" id="packageCost" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary-500 focus:border-primary-500">
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="mb-6">
+                                                <label for="packageTitle" class="block text-sm font-medium text-gray-700">Title*</label>
+                                                <input type="text" id="packageTitle" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary-500 focus:border-primary-500">
+                                            </div>
+                                            
+                                            <div class="mb-6">
+                                                <label class="block text-sm font-medium text-gray-700">Status*</label>
+                                                <div class="mt-2 flex space-x-4">
+                                                    <div class="flex items-center">
+                                                        <input id="packageStatusActive" name="packageStatus" type="radio" value="active" checked class="focus:ring-primary-500 h-4 w-4 text-primary-600 border-gray-300">
+                                                        <label for="packageStatusActive" class="ml-2 block text-sm text-gray-700">Active</label>
+                                                    </div>
+                                                    <div class="flex items-center">
+                                                        <input id="packageStatusInactive" name="packageStatus" type="radio" value="inactive" class="focus:ring-primary-500 h-4 w-4 text-primary-600 border-gray-300">
+                                                        <label for="packageStatusInactive" class="ml-2 block text-sm text-gray-700">Inactive</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="mb-6">
+                                                <label for="packageDates" class="block text-sm font-medium text-gray-700">Available Dates*</label>
+                                                <div class="mt-2 flex items-center">
+                                                    <input type="date" id="singleDateInput" class="border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary-500 focus:border-primary-500">
+                                                    <button type="button" id="addDateBtn" class="ml-2 px-3 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300">
+                                                        Add Date
+                                                    </button>
+                                                </div>
+                                                <div id="selectedDatesContainer" class="mt-2 flex flex-wrap gap-2">
+                                                    <!-- Selected dates will appear here -->
+                                                </div>
+                                                <input type="hidden" id="packageDates" name="packageDates">
+                                            </div>
+                                            
+                                            <div class="mb-6">
+                                                <label for="packageThumbnail" class="block text-sm font-medium text-gray-700">Thumbnail Image*</label>
+                                                <button type="button" id="uploadThumbnailBtn" class="mt-1 px-4 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700">
+                                                    <i class="fas fa-cloud-upload-alt mr-2"></i>Upload Thumbnail
+                                                </button>
+                                                <div id="thumbnailPreview" class="mt-2 w-32 h-32 border rounded-md overflow-hidden hidden">
+                                                    <img id="thumbnailPreviewImg" class="w-full h-full object-cover">
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="mb-6">
+                                                <label for="packageGallery" class="block text-sm font-medium text-gray-700">Gallery Images</label>
+                                                <button type="button" id="uploadGalleryBtn" class="mt-1 px-4 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700">
+                                                    <i class="fas fa-cloud-upload-alt mr-2"></i>Upload Gallery Images
+                                                </button>
+                                                <div id="galleryPreview" class="mt-2 flex flex-wrap gap-2">
+                                                    <!-- Gallery images will appear here -->
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="mb-6">
+                                                <label for="packageDescription" class="block text-sm font-medium text-gray-700">Description*</label>
+                                                <div id="packageDescription" class="mt-1"></div>
+                                            </div>
+                                            
+                                            <div class="mb-6">
+                                                <label for="packageInclusions" class="block text-sm font-medium text-gray-700">Inclusions</label>
+                                                <div id="packageInclusions" class="mt-1"></div>
+                                            </div>
+                                            
+                                            <div class="mb-6">
+                                                <label for="packageExclusions" class="block text-sm font-medium text-gray-700">Exclusions</label>
+                                                <div id="packageExclusions" class="mt-1"></div>
+                                            </div>
+                                            
+                                            <div class="mb-6">
+                                                <label for="packageFAQ" class="block text-sm font-medium text-gray-700">FAQ</label>
+                                                <div id="faqContainer">
+                                                    <div class="faq-item mb-4 border rounded-lg p-4">
+                                                        <div class="flex justify-between items-center mb-2">
+                                                            <input type="text" placeholder="Question" class="faq-question w-full border-b border-gray-300 py-2 px-3 focus:outline-none focus:border-primary-500">
+                                                            <button type="button" class="remove-faq ml-2 text-red-500 hover:text-red-700">
+                                                                <i class="fas fa-times"></i>
+                                                            </button>
+                                                        </div>
+                                                        <div class="faq-answer mt-2"></div>
+                                                    </div>
+                                                </div>
+                                                <button type="button" id="addFaqBtn" class="mt-2 px-3 py-1 bg-gray-200 text-gray-700 rounded-md text-sm hover:bg-gray-300">
+                                                    <i class="fas fa-plus mr-1"></i> Add FAQ
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                            <button type="button" id="savePackageBtn" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-primary-600 text-base font-medium text-white hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 sm:ml-3 sm:w-auto sm:text-sm">
+                                Save
+                            </button>
+                            <button type="button" id="cancelPackageModalBtn" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delete Confirmation Modal -->
+            <div id="deletePackageModal" class="fixed z-50 inset-0 overflow-y-auto hidden">
+                <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+                    <div class="fixed inset-0 transition-opacity" aria-hidden="true">
+                        <div class="absolute inset-0 bg-gray-500 opacity-75"></div>
+                    </div>
+                    <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+                    <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+                        <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                            <div class="sm:flex sm:items-start">
+                                <div class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-red-100 sm:mx-0 sm:h-10 sm:w-10">
+                                    <i class="fas fa-exclamation text-red-600"></i>
+                                </div>
+                                <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
+                                    <h3 class="text-lg leading-6 font-medium text-gray-900">Delete Package</h3>
+                                    <div class="mt-2">
+                                        <p class="text-sm text-gray-500">Are you sure you want to delete this package? This action cannot be undone.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                            <button type="button" id="confirmPackageDeleteBtn" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:ml-3 sm:w-auto sm:text-sm">
+                                Delete
+                            </button>
+                            <button type="button" id="cancelPackageDeleteBtn" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Package Details Modal -->
+            <div id="packageDetailsModal" class="fixed z-50 inset-0 overflow-y-auto hidden">
+                <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+                    <div class="fixed inset-0 transition-opacity" aria-hidden="true">
+                        <div class="absolute inset-0 bg-gray-500 opacity-75"></div>
+                    </div>
+                    <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+                    <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-4xl sm:w-full">
+                        <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4 package-details-modal">
+                            <div class="sm:flex sm:items-start">
+                                <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
+                                    <h3 class="text-lg leading-6 font-medium text-gray-900" id="packageDetailsTitle">
+                                        Package Details
+                                    </h3>
+                                    <div class="mt-4" id="packageDetailsContent">
+                                        <!-- Package details will be loaded here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                            <button type="button" id="closePackageDetailsBtn" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">
+                                Close
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+     <!-- Include the sidebar JavaScript -->
+    <script src="components/sidebar.js"></script>
+      <script src="components/header.js"></script>
+
+<script>
+    // Initialize Firebase
+    const firebaseConfig = {
+        apiKey: "AIzaSyA77UnI7njc3Lyg2P2XUjMjYpCJEGQ0BgQ",
+        authDomain: "travenzo.firebaseapp.com",
+        projectId: "travenzo",
+        storageBucket: "travenzo.appspot.com",
+        messagingSenderId: "284571894827",
+        appId: "1:284571894827:web:25457cc673c3659a97566e",
+        measurementId: "G-JERJBMZ40P"
+    };
+
+    if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+    }
+
+    const database = firebase.database();
+    const packagesRef = database.ref('packages');
+    const tripTypesRef = database.ref('tripTypes');
+
+    // Global variables
+    let allPackages = [];
+    let filteredPackages = [];
+    let currentPage = 1;
+    const packagesPerPage = 10;
+    let uniqueTripTypes = [];
+    let uniqueDurations = [];
+    let costRanges = [
+        { label: "Any Price", min: 0, max: Infinity },
+        { label: "Under ₹10,000", min: 0, max: 9999 },
+        { label: "₹10,000 - ₹25,000", min: 10000, max: 25000 },
+        { label: "₹25,000 - ₹50,000", min: 25001, max: 50000 },
+        { label: "Over ₹50,000", min: 50001, max: Infinity }
+    ];
+    let isInitialized = false;
+
+    // DOM elements
+    const addPackageBtn = document.getElementById('addPackageBtn');
+    const packageModal = document.getElementById('packageModal');
+    const packageModalTitle = document.getElementById('packageModalTitle');
+    const packageForm = document.getElementById('packageForm');
+    const packageIdInput = document.getElementById('packageId');
+    const packageTripTypeSelect = document.getElementById('packageTripType');
+    const savePackageBtn = document.getElementById('savePackageBtn');
+    const cancelPackageModalBtn = document.getElementById('cancelPackageModalBtn');
+    const closeModal = document.getElementById('closeModal');
+    const packagesTableBody = document.getElementById('packagesTableBody');
+    const deletePackageModal = document.getElementById('deletePackageModal');
+    const confirmPackageDeleteBtn = document.getElementById('confirmPackageDeleteBtn');
+    const cancelPackageDeleteBtn = document.getElementById('cancelPackageDeleteBtn');
+    const addFaqBtn = document.getElementById('addFaqBtn');
+    const faqContainer = document.getElementById('faqContainer');
+    const addDateBtn = document.getElementById('addDateBtn');
+    const singleDateInput = document.getElementById('singleDateInput');
+    const selectedDatesContainer = document.getElementById('selectedDatesContainer');
+    const packageDatesInput = document.getElementById('packageDates');
+    const uploadThumbnailBtn = document.getElementById('uploadThumbnailBtn');
+    const thumbnailPreview = document.getElementById('thumbnailPreview');
+    const thumbnailPreviewImg = document.getElementById('thumbnailPreviewImg');
+    const uploadGalleryBtn = document.getElementById('uploadGalleryBtn');
+    const galleryPreview = document.getElementById('galleryPreview');
+    const packageDetailsModal = document.getElementById('packageDetailsModal');
+    const packageDetailsTitle = document.getElementById('packageDetailsTitle');
+    const packageDetailsContent = document.getElementById('packageDetailsContent');
+    const closePackageDetailsBtn = document.getElementById('closePackageDetailsBtn');
+    const loadingState = document.getElementById('loadingState');
+    const packagesTableWrapper = document.getElementById('packagesTableWrapper');
+
+    let currentPackageId = null;
+    let selectedDates = [];
+    let currentThumbnailUrl = null;
+    let currentGalleryUrls = [];
+    let packageDescriptionEditor, packageInclusionsEditor, packageExclusionsEditor;
+    let faqEditors = [];
+
+    // Initialize Cloudinary widgets
+    const thumbnailWidget = cloudinary.createUploadWidget({
+        cloudName: 'dy3igpput',
+        uploadPreset: 'travenzo_preset',
+        multiple: false,
+        cropping: true,
+        croppingAspectRatio: 1,
+        showSkipCropButton: false,
+        sources: ['local', 'url', 'camera'],
+        resourceType: 'image'
+    }, (error, result) => {
+        if (!error && result && result.event === "success") {
+            currentThumbnailUrl = result.info.secure_url;
+            thumbnailPreviewImg.src = currentThumbnailUrl;
+            thumbnailPreview.classList.remove('hidden');
+        }
+    });
+
+    const galleryWidget = cloudinary.createUploadWidget({
+        cloudName: 'dy3igpput',
+        uploadPreset: 'travenzo_preset',
+        multiple: true,
+        cropping: false,
+        sources: ['local', 'url', 'camera'],
+        resourceType: 'image'
+    }, (error, result) => {
+        if (!error && result && result.event === "success") {
+            if (!currentGalleryUrls) currentGalleryUrls = [];
+            currentGalleryUrls.push(result.info.secure_url);
+            
+            const imgContainer = document.createElement('div');
+            imgContainer.className = 'relative w-24 h-24 border rounded-md overflow-hidden';
+            imgContainer.innerHTML = `
+                <img src="${result.info.secure_url}" class="w-full h-full object-cover">
+                <button type="button" class="absolute top-0 right-0 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center transform translate-x-1/2 -translate-y-1/2 remove-gallery-image" data-url="${result.info.secure_url}">
+                    <i class="fas fa-times text-xs"></i>
+                </button>
+            `;
+            galleryPreview.appendChild(imgContainer);
+            
+            // Add event listener to remove button
+            imgContainer.querySelector('.remove-gallery-image').addEventListener('click', removeGalleryImage);
+        }
+    });
+
+    // Main initialization
+    document.addEventListener('DOMContentLoaded', () => {
+        if (isInitialized) return;
+        isInitialized = true;
+        
+        // Show loading state
+        loadingState.classList.remove('hidden');
+        packagesTableWrapper.classList.add('hidden');
+        
+        initializeEditors();
+        loadPackages();
+        loadTripTypes();
+        setupEventListeners();
+    });
+
+    // Initialize WYSIWYG editors
+    async function initializeEditors() {
+        try {
+            // Initialize description editor
+            packageDescriptionEditor = await ClassicEditor.create(document.querySelector('#packageDescription'), {
+                toolbar: ['heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', 'blockQuote', 'insertTable', 'undo', 'redo']
+            });
+            
+            // Initialize inclusions editor
+            packageInclusionsEditor = await ClassicEditor.create(document.querySelector('#packageInclusions'), {
+                toolbar: ['bulletedList', 'numberedList', '|', 'bold', 'italic', 'undo', 'redo']
+            });
+            
+            // Initialize exclusions editor
+            packageExclusionsEditor = await ClassicEditor.create(document.querySelector('#packageExclusions'), {
+                toolbar: ['bulletedList', 'numberedList', '|', 'bold', 'italic', 'undo', 'redo']
+            });
+            
+            console.log('All editors initialized successfully');
+        } catch (error) {
+            console.error('Error initializing editors:', error);
+        }
+    }
+
+    // Initialize FAQ answer editors
+    function initializeFaqEditors() {
+        document.querySelectorAll('.faq-answer').forEach((faqAnswer, index) => {
+            ClassicEditor.create(faqAnswer, {
+                toolbar: ['bold', 'italic', 'link', 'bulletedList', 'numberedList', 'undo', 'redo']
+            }).then(editor => {
+                if (!faqEditors[index]) faqEditors[index] = editor;
+            }).catch(error => {
+                console.error('Error initializing FAQ editor:', error);
+            });
+        });
+    }
+
+    // Load all packages from Firebase
+    function loadPackages() {
+        packagesRef.on('value', (snapshot) => {
+            allPackages = [];
+            const packages = snapshot.val();
+            
+            if (packages) {
+                Object.entries(packages).forEach(([id, pkg]) => {
+                    allPackages.push({
+                        id,
+                        ...pkg
+                    });
+                });
+                
+                // Get unique values for filters
+                uniqueTripTypes = [...new Set(allPackages.map(pkg => pkg.tripTypeName).filter(Boolean))];
+                uniqueDurations = [...new Set(allPackages.map(pkg => pkg.duration).filter(Boolean))];
+                
+                // Initialize the combined filter
+                initializeCombinedFilter();
+                
+                // Apply initial filters and render
+                applyFilters();
+                
+                // Hide loading state and show table
+                loadingState.classList.add('hidden');
+                packagesTableWrapper.classList.remove('hidden');
+            } else {
+                renderNoPackagesMessage();
+                loadingState.classList.add('hidden');
+                packagesTableWrapper.classList.remove('hidden');
+            }
+        }, (error) => {
+            console.error('Error loading packages:', error);
+            loadingState.innerHTML = `
+                <div class="text-center">
+                    <i class="fas fa-exclamation-triangle text-red-500 text-4xl mb-4"></i>
+                    <p class="text-red-500">Failed to load packages. Please try again.</p>
+                    <button onclick="window.location.reload()" class="mt-4 px-4 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700">
+                        <i class="fas fa-sync-alt mr-2"></i> Reload
+                    </button>
+                </div>
+            `;
+        });
+    }
+
+    // Initialize the search and filter UI with date filter
+    function initializeCombinedFilter() {
+        const filterHtml = `
+            <div class="flex flex-col md:flex-row md:items-center md:space-x-4 space-y-4 md:space-y-0">
+                <!-- Search Input -->
+                <div class="flex-1">
+                    <label for="packageSearch" class="sr-only">Search packages</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-search text-gray-400"></i>
+                        </div>
+                        <input type="text" id="packageSearch" placeholder="Search packages..." 
+                            class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500">
+                    </div>
+                </div>
+                
+                <!-- Filter Dropdown -->
+                <div class="relative">
+                    <button id="filterDropdownButton" class="inline-flex justify-center w-full px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500">
+                        <i class="fas fa-filter mr-2"></i>
+                        Filters
+                        <i class="fas fa-chevron-down ml-2"></i>
+                    </button>
+                    
+                    <!-- Dropdown menu -->
+                    <div id="filterDropdownMenu" class="hidden absolute right-0 mt-2 w-72 md:w-96 bg-white rounded-md shadow-lg z-10 border border-gray-200 p-4">
+                        <div class="space-y-4">
+                            <!-- Trip Type Filter -->
+                            <div>
+                                <label for="tripTypeFilter" class="block text-sm font-medium text-gray-700 mb-1">Trip Type</label>
+                                <select id="tripTypeFilter" class="w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary-500 focus:border-primary-500">
+                                    <option value="">All Trip Types</option>
+                                    ${uniqueTripTypes.map(type => `<option value="${type}">${type}</option>`).join('')}
+                                </select>
+                            </div>
+                            
+                            <!-- Duration Filter -->
+                            <div>
+                                <label for="durationFilter" class="block text-sm font-medium text-gray-700 mb-1">Duration</label>
+                                <select id="durationFilter" class="w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary-500 focus:border-primary-500">
+                                    <option value="">All Durations</option>
+                                    ${uniqueDurations.map(duration => `<option value="${duration}">${duration}</option>`).join('')}
+                                </select>
+                            </div>
+                            
+                            <!-- Price Range Filter -->
+                            <div>
+                                <label for="priceFilter" class="block text-sm font-medium text-gray-700 mb-1">Price Range</label>
+                                <select id="priceFilter" class="w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary-500 focus:border-primary-500">
+                                    ${costRanges.map(range => `<option value="${range.min}-${range.max}">${range.label}</option>`).join('')}
+                                </select>
+                            </div>
+                            
+                            <!-- Date Range Filter -->
+                            <div>
+                                <label for="dateFilter" class="block text-sm font-medium text-gray-700 mb-1">Date Range</label>
+                                <div class="flex space-x-2">
+                                    <input type="date" id="dateFromFilter" class="w-1/2 border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary-500 focus:border-primary-500">
+                                    <input type="date" id="dateToFilter" class="w-1/2 border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary-500 focus:border-primary-500">
+                                </div>
+                            </div>
+                            
+                            <!-- Active Filters Display -->
+                            <div id="activeFilters" class="flex flex-wrap gap-2 pt-2 border-t border-gray-200"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Clear Filters Button -->
+                <button id="clearFiltersBtn" class="hidden px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500">
+                    Clear All
+                </button>
+            </div>
+        `;
+        
+        document.getElementById('filterContainer').innerHTML = filterHtml;
+        
+        // Set up filter event listeners
+        document.getElementById('packageSearch').addEventListener('input', applyFilters);
+        document.getElementById('tripTypeFilter').addEventListener('change', applyFilters);
+        document.getElementById('durationFilter').addEventListener('change', applyFilters);
+        document.getElementById('priceFilter').addEventListener('change', applyFilters);
+        document.getElementById('dateFromFilter').addEventListener('change', applyFilters);
+        document.getElementById('dateToFilter').addEventListener('change', applyFilters);
+        document.getElementById('clearFiltersBtn').addEventListener('click', clearAllFilters);
+        
+        // Toggle filter dropdown
+        document.getElementById('filterDropdownButton').addEventListener('click', function() {
+            const menu = document.getElementById('filterDropdownMenu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('filterDropdownMenu');
+            const button = document.getElementById('filterDropdownButton');
+            
+            if (!dropdown.contains(event.target) && !button.contains(event.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
+    }
+
+    // Apply all current filters including date range
+    function applyFilters() {
+        const searchTerm = document.getElementById('packageSearch').value.toLowerCase();
+        const tripTypeFilter = document.getElementById('tripTypeFilter').value;
+        const durationFilter = document.getElementById('durationFilter').value;
+        const priceFilter = document.getElementById('priceFilter').value;
+        const dateFromFilter = document.getElementById('dateFromFilter').value;
+        const dateToFilter = document.getElementById('dateToFilter').value;
+        
+        filteredPackages = allPackages.filter(pkg => {
+            // Search filter
+            const matchesSearch = 
+                !searchTerm ||
+                pkg.name?.toLowerCase().includes(searchTerm) ||
+                pkg.place?.toLowerCase().includes(searchTerm) ||
+                pkg.title?.toLowerCase().includes(searchTerm) ||
+                pkg.description?.toLowerCase().includes(searchTerm);
+            
+            // Trip type filter
+            const matchesTripType = !tripTypeFilter || pkg.tripTypeName === tripTypeFilter;
+            
+            // Duration filter
+            const matchesDuration = !durationFilter || pkg.duration === durationFilter;
+            
+            // Price filter
+            let matchesPrice = true;
+            if (priceFilter && priceFilter !== "0-Infinity") {
+                const [min, max] = priceFilter.split('-').map(Number);
+                matchesPrice = pkg.cost >= min && pkg.cost <= max;
+            }
+            
+            // Date range filter
+            let matchesDate = true;
+            if (dateFromFilter || dateToFilter) {
+                if (!pkg.dates || pkg.dates.length === 0) {
+                    matchesDate = false;
+                } else {
+                    const packageDates = pkg.dates.split(',');
+                    const fromDate = dateFromFilter ? new Date(dateFromFilter) : null;
+                    const toDate = dateToFilter ? new Date(dateToFilter) : null;
+                    
+                    // Check if any of the package dates falls within the range
+                    matchesDate = packageDates.some(dateStr => {
+                        const packageDate = new Date(dateStr);
+                        
+                        if (fromDate && toDate) {
+                            return packageDate >= fromDate && packageDate <= toDate;
+                        } else if (fromDate) {
+                            return packageDate >= fromDate;
+                        } else if (toDate) {
+                            return packageDate <= toDate;
+                        }
+                        return true;
+                    });
+                }
+            }
+            
+            return matchesSearch && matchesTripType && matchesDuration && matchesPrice && matchesDate;
+        });
+        
+        updateActiveFiltersDisplay();
+        currentPage = 1;
+        renderPackages();
+    }
+
+    // Show which filters are currently active including date range
+    function updateActiveFiltersDisplay() {
+        const activeFiltersContainer = document.getElementById('activeFilters');
+        const clearFiltersBtn = document.getElementById('clearFiltersBtn');
+        activeFiltersContainer.innerHTML = '';
+        
+        const searchTerm = document.getElementById('packageSearch').value;
+        const tripTypeFilter = document.getElementById('tripTypeFilter').value;
+        const durationFilter = document.getElementById('durationFilter').value;
+        const priceFilter = document.getElementById('priceFilter').value;
+        const dateFromFilter = document.getElementById('dateFromFilter').value;
+        const dateToFilter = document.getElementById('dateToFilter').value;
+        
+        const activeFilters = [];
+        
+        if (searchTerm) {
+            activeFilters.push({
+                type: 'search',
+                label: `Search: "${searchTerm}"`,
+                clear: () => document.getElementById('packageSearch').value = ''
+            });
+        }
+        
+        if (tripTypeFilter) {
+            const selectedOption = document.querySelector('#tripTypeFilter option:checked');
+            activeFilters.push({
+                type: 'tripType',
+                label: `Type: ${selectedOption.textContent}`,
+                clear: () => document.getElementById('tripTypeFilter').value = ''
+            });
+        }
+        
+        if (durationFilter) {
+            const selectedOption = document.querySelector('#durationFilter option:checked');
+            activeFilters.push({
+                type: 'duration',
+                label: `Duration: ${selectedOption.textContent}`,
+                clear: () => document.getElementById('durationFilter').value = ''
+            });
+        }
+        
+        if (priceFilter && priceFilter !== "0-Infinity") {
+            const selectedOption = document.querySelector('#priceFilter option:checked');
+            activeFilters.push({
+                type: 'price',
+                label: `Price: ${selectedOption.textContent}`,
+                clear: () => document.getElementById('priceFilter').value = '0-Infinity'
+            });
+        }
+        
+        if (dateFromFilter || dateToFilter) {
+            let dateLabel = 'Dates: ';
+            if (dateFromFilter && dateToFilter) {
+                dateLabel += `${formatDateForDisplay(dateFromFilter)} to ${formatDateForDisplay(dateToFilter)}`;
+            } else if (dateFromFilter) {
+                dateLabel += `After ${formatDateForDisplay(dateFromFilter)}`;
+            } else {
+                dateLabel += `Before ${formatDateForDisplay(dateToFilter)}`;
+            }
+            
+            activeFilters.push({
+                type: 'date',
+                label: dateLabel,
+                clear: () => {
+                    document.getElementById('dateFromFilter').value = '';
+                    document.getElementById('dateToFilter').value = '';
+                }
+            });
+        }
+        
+        if (activeFilters.length > 0) {
+            activeFilters.forEach(filter => {
+                const filterChip = document.createElement('div');
+                filterChip.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-primary-100 text-primary-800';
+                filterChip.innerHTML = `
+                    ${filter.label}
+                    <button type="button" class="ml-1 text-primary-500 hover:text-primary-700" data-filter-type="${filter.type}">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                activeFiltersContainer.appendChild(filterChip);
+                
+                filterChip.querySelector('button').addEventListener('click', () => {
+                    filter.clear();
+                    applyFilters();
+                });
+            });
+            
+            clearFiltersBtn.classList.remove('hidden');
+        } else {
+            clearFiltersBtn.classList.add('hidden');
+        }
+    }
+
+    // Clear all filters including date filters
+    function clearAllFilters() {
+        document.getElementById('packageSearch').value = '';
+        document.getElementById('tripTypeFilter').value = '';
+        document.getElementById('durationFilter').value = '';
+        document.getElementById('priceFilter').value = '0-Infinity';
+        document.getElementById('dateFromFilter').value = '';
+        document.getElementById('dateToFilter').value = '';
+        applyFilters();
+    }
+
+    // Render packages in the table
+    function renderPackages() {
+        const packagesTableBody = document.getElementById('packagesTableBody');
+        packagesTableBody.innerHTML = '';
+        
+        if (filteredPackages.length === 0) {
+            packagesTableBody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="px-6 py-4 text-center text-sm text-gray-500">
+                        No packages match your filters.
+                    </td>
+                </tr>
+            `;
+            renderPagination();
+            return;
+        }
+        
+        const totalPages = Math.ceil(filteredPackages.length / packagesPerPage);
+        const startIndex = (currentPage - 1) * packagesPerPage;
+        const endIndex = Math.min(startIndex + packagesPerPage, filteredPackages.length);
+        const paginatedPackages = filteredPackages.slice(startIndex, endIndex);
+        
+        paginatedPackages.forEach(pkg => {
+            const row = document.createElement('tr');
+            row.className = 'hover:bg-gray-50';
+            
+            const statusClass = pkg.status === 'active' ? 
+                'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800';
+            const statusText = pkg.status === 'active' ? 'Active' : 'Inactive';
+            
+            row.innerHTML = `
+                <td class="px-6 py-4 whitespace-nowrap">
+                    <div class="flex items-center">
+                        ${pkg.thumbnailUrl ? 
+                            `<img src="${pkg.thumbnailUrl}" alt="${pkg.name}" class="w-10 h-10 rounded-full object-cover mr-3">` : 
+                            '<div class="w-10 h-10 rounded-full bg-gray-200 mr-3 flex items-center justify-center"><i class="fas fa-image text-gray-400"></i></div>'
+                        }
+                        <div>
+                            <div class="text-sm font-medium text-gray-900">${pkg.name}</div>
+                            <div class="text-sm text-gray-500">${pkg.place}</div>
+                        </div>
+                    </div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                    <div class="text-sm text-gray-900">${pkg.tripTypeName || 'N/A'}</div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                    <div class="text-sm text-gray-900">${pkg.duration}</div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                    <div class="text-sm text-gray-900">₹${pkg.cost?.toLocaleString() || '0'}</div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${statusClass}">
+                        ${statusText}
+                    </span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                    <button class="text-primary-600 hover:text-primary-900 mr-3 view-package" data-id="${pkg.id}">
+                        <i class="fas fa-eye mr-1"></i> View
+                    </button>
+                    <button class="text-primary-600 hover:text-primary-900 mr-3 edit-package" data-id="${pkg.id}">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="text-red-600 hover:text-red-900 delete-package" data-id="${pkg.id}">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+            `;
+            packagesTableBody.appendChild(row);
+        });
+        
+        renderPagination();
+        setupTableEventListeners();
+    }
+
+    // Render pagination controls
+    function renderPagination() {
+        const paginationContainer = document.getElementById('paginationContainer');
+        const totalPages = Math.ceil(filteredPackages.length / packagesPerPage);
+        
+        if (totalPages <= 1) {
+            paginationContainer.innerHTML = '';
+            return;
+        }
+        
+        const paginationHtml = `
+            <div class="flex items-center justify-between px-4 py-3 bg-white border-t border-gray-200 sm:px-6 rounded-b-lg">
+                <div class="flex-1 flex justify-between sm:hidden">
+                    <button onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''} 
+                        class="relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md ${currentPage === 1 ? 'bg-gray-100 text-gray-400' : 'bg-white text-gray-700 hover:bg-gray-50'}">
+                        Previous
+                    </button>
+                    <button onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''} 
+                        class="ml-3 relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md ${currentPage === totalPages ? 'bg-gray-100 text-gray-400' : 'bg-white text-gray-700 hover:bg-gray-50'}">
+                        Next
+                    </button>
+                </div>
+                <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+                    <div>
+                        <p class="text-sm text-gray-700">
+                            Showing <span class="font-medium">${(currentPage - 1) * packagesPerPage + 1}</span> to 
+                            <span class="font-medium">${Math.min(currentPage * packagesPerPage, filteredPackages.length)}</span> of 
+                            <span class="font-medium">${filteredPackages.length}</span> results
+                        </p>
+                    </div>
+                    <div>
+                        <nav class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px" aria-label="Pagination">
+                            <button onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''} 
+                                class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium ${currentPage === 1 ? 'text-gray-300' : 'text-gray-500 hover:bg-gray-50'}">
+                                <span class="sr-only">Previous</span>
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            
+                            ${Array.from({ length: totalPages }, (_, i) => i + 1).map(page => `
+                                <button onclick="changePage(${page})" 
+                                    class="relative inline-flex items-center px-4 py-2 border text-sm font-medium ${currentPage === page ? 'z-10 bg-primary-50 border-primary-500 text-primary-600' : 'bg-white border-gray-300 text-gray-500 hover:bg-gray-50'}">
+                                    ${page}
+                                </button>
+                            `).join('')}
+                            
+                            <button onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''} 
+                                class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium ${currentPage === totalPages ? 'text-gray-300' : 'text-gray-500 hover:bg-gray-50'}">
+                                <span class="sr-only">Next</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        paginationContainer.innerHTML = paginationHtml;
+    }
+
+    // Change to a specific page
+    function changePage(newPage) {
+        const totalPages = Math.ceil(filteredPackages.length / packagesPerPage);
+        
+        if (newPage >= 1 && newPage <= totalPages) {
+            currentPage = newPage;
+            renderPackages();
+            document.getElementById('packagesTableWrapper').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    // Load trip types for the package form
+    // Load trip types for the package form (including inactive ones)
+function loadTripTypes() {
+    tripTypesRef.on('value', (snapshot) => {
+        const tripTypeSelect = document.getElementById('packageTripType');
+        tripTypeSelect.innerHTML = '<option value="">Select Trip Type</option>';
+        const tripTypes = snapshot.val();
+        
+        if (tripTypes) {
+            Object.entries(tripTypes).forEach(([id, tripType]) => {
+                const option = document.createElement('option');
+                option.value = id;
+                option.textContent = tripType.name;
+                if (tripType.status !== 'active') {
+                    option.textContent += ' (Inactive)';
+                }
+                tripTypeSelect.appendChild(option);
+            });
+        }
+    });
+}
+
+    // Set up event listeners for table actions
+    function setupTableEventListeners() {
+        document.querySelectorAll('.view-package').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const packageId = e.currentTarget.getAttribute('data-id');
+                viewPackageDetails(packageId);
+            });
+        });
+        
+        document.querySelectorAll('.edit-package').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const packageId = e.currentTarget.getAttribute('data-id');
+                openEditPackageModal(packageId);
+            });
+        });
+        
+        document.querySelectorAll('.delete-package').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const packageId = e.currentTarget.getAttribute('data-id');
+                openDeletePackageModal(packageId);
+            });
+        });
+    }
+
+    // Set up initial event listeners
+    function setupEventListeners() {
+        document.getElementById('addPackageBtn').addEventListener('click', openAddPackageModal);
+        savePackageBtn.addEventListener('click', savePackage);
+        cancelPackageModalBtn.addEventListener('click', closePackageModal);
+        closeModal.addEventListener('click', closePackageModal);
+        confirmPackageDeleteBtn.addEventListener('click', confirmPackageDelete);
+        cancelPackageDeleteBtn.addEventListener('click', closeDeletePackageModal);
+        addFaqBtn.addEventListener('click', addFaqItem);
+        addDateBtn.addEventListener('click', addDate);
+        uploadThumbnailBtn.addEventListener('click', () => thumbnailWidget.open());
+        uploadGalleryBtn.addEventListener('click', () => galleryWidget.open());
+        closePackageDetailsBtn.addEventListener('click', () => packageDetailsModal.classList.add('hidden'));
+    }
+
+    // Show "no packages" message
+    function renderNoPackagesMessage() {
+        document.getElementById('packagesTableBody').innerHTML = `
+            <tr>
+                <td colspan="6" class="px-6 py-4 text-center text-sm text-gray-500">
+                    No packages found. Add your first package!
+                </td>
+            </tr>
+        `;
+    }
+
+    // Open add package modal
+    function openAddPackageModal() {
+        packageModalTitle.textContent = 'Add Package';
+        packageIdInput.value = '';
+        packageForm.reset();
+        document.getElementById('packageStatusActive').checked = true;
+        
+        // Reset editors
+        if (packageDescriptionEditor) packageDescriptionEditor.setData('');
+        if (packageInclusionsEditor) packageInclusionsEditor.setData('');
+        if (packageExclusionsEditor) packageExclusionsEditor.setData('');
+        
+        selectedDates = [];
+        selectedDatesContainer.innerHTML = '';
+        packageDatesInput.value = '';
+        thumbnailPreview.classList.add('hidden');
+        galleryPreview.innerHTML = '';
+        currentThumbnailUrl = null;
+        currentGalleryUrls = [];
+        faqEditors = [];
+        
+        // Reset FAQ
+        faqContainer.innerHTML = `
+            <div class="faq-item mb-4 border rounded-lg p-4">
+                <div class="flex justify-between items-center mb-2">
+                    <input type="text" placeholder="Question" class="faq-question w-full border-b border-gray-300 py-2 px-3 focus:outline-none focus:border-primary-500">
+                    <button type="button" class="remove-faq ml-2 text-red-500 hover:text-red-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="faq-answer mt-2"></div>
+            </div>
+        `;
+        initializeFaqEditors();
+        
+        packageModal.classList.remove('hidden');
+    }
+
+    // Open edit package modal
+    // Open edit package modal
+function openEditPackageModal(packageId) {
+    packagesRef.child(packageId).once('value', (snapshot) => {
+        const pkg = snapshot.val();
+        if (pkg) {
+            packageModalTitle.textContent = 'Edit Package';
+            packageIdInput.value = packageId;
+            document.getElementById('packageName').value = pkg.name || '';
+            document.getElementById('packagePlace').value = pkg.place || '';
+            document.getElementById('packageDuration').value = pkg.duration || '';
+            document.getElementById('packagePersons').value = pkg.persons || '';
+            document.getElementById('packageCost').value = pkg.cost || '';
+            document.getElementById('packageTitle').value = pkg.title || '';
+            document.getElementById(`packageStatus${pkg.status?.charAt(0).toUpperCase() + pkg.status?.slice(1)}`).checked = true;
+            
+            // Set trip type - first load all trip types
+            tripTypesRef.once('value', (tripTypesSnapshot) => {
+                const tripTypes = tripTypesSnapshot.val();
+                const tripTypeSelect = document.getElementById('packageTripType');
+                
+                // Clear existing options
+                tripTypeSelect.innerHTML = '<option value="">Select Trip Type</option>';
+                
+                // Add all trip types (active and inactive)
+                if (tripTypes) {
+                    Object.entries(tripTypes).forEach(([id, tripType]) => {
+                        const option = document.createElement('option');
+                        option.value = id;
+                        option.textContent = tripType.name;
+                        if (tripType.status !== 'active') {
+                            option.textContent += ' (Inactive)';
+                        }
+                        tripTypeSelect.appendChild(option);
+                    });
+                    
+                    // Set the current trip type (even if it's inactive)
+                    if (pkg.tripTypeId) {
+                        // If the trip type doesn't exist in the dropdown (was deleted), add it
+                        if (!tripTypes[pkg.tripTypeId]) {
+                            const option = document.createElement('option');
+                            option.value = pkg.tripTypeId;
+                            option.textContent = pkg.tripTypeName + ' (Deleted)';
+                            tripTypeSelect.appendChild(option);
+                        }
+                        tripTypeSelect.value = pkg.tripTypeId;
+                    }
+                }
+            });
+            
+            // Set editors content
+            if (packageDescriptionEditor) packageDescriptionEditor.setData(pkg.description || '');
+            if (packageInclusionsEditor) packageInclusionsEditor.setData(pkg.inclusions || '');
+            if (packageExclusionsEditor) packageExclusionsEditor.setData(pkg.exclusions || '');
+            
+            // Set dates
+            selectedDates = pkg.dates ? pkg.dates.split(',') : [];
+            selectedDatesContainer.innerHTML = '';
+            selectedDates.forEach(date => {
+                addDateToUI(date);
+            });
+            packageDatesInput.value = selectedDates.join(',');
+            
+            // Set thumbnail preview
+            if (pkg.thumbnailUrl) {
+                currentThumbnailUrl = pkg.thumbnailUrl;
+                thumbnailPreviewImg.src = pkg.thumbnailUrl;
+                thumbnailPreview.classList.remove('hidden');
+            } else {
+                thumbnailPreview.classList.add('hidden');
+            }
+            
+            // Set gallery preview
+            galleryPreview.innerHTML = '';
+            currentGalleryUrls = pkg.galleryUrls || [];
+            if (pkg.galleryUrls && pkg.galleryUrls.length > 0) {
+                pkg.galleryUrls.forEach(url => {
+                    const imgContainer = document.createElement('div');
+                    imgContainer.className = 'relative w-24 h-24 border rounded-md overflow-hidden';
+                    imgContainer.innerHTML = `
+                        <img src="${url}" class="w-full h-full object-cover">
+                        <button type="button" class="absolute top-0 right-0 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center transform translate-x-1/2 -translate-y-1/2 remove-gallery-image" data-url="${url}">
+                            <i class="fas fa-times text-xs"></i>
+                        </button>
+                    `;
+                    galleryPreview.appendChild(imgContainer);
+                });
+            }
+            
+            // Set FAQ
+            faqContainer.innerHTML = '';
+            faqEditors = [];
+            
+            if (pkg.faq && pkg.faq.length > 0) {
+                pkg.faq.forEach((faqItem, index) => {
+                    const faqDiv = document.createElement('div');
+                    faqDiv.className = 'faq-item mb-4 border rounded-lg p-4';
+                    faqDiv.innerHTML = `
+                        <div class="flex justify-between items-center mb-2">
+                            <input type="text" placeholder="Question" value="${faqItem.question || ''}" class="faq-question w-full border-b border-gray-300 py-2 px-3 focus:outline-none focus:border-primary-500">
+                            <button type="button" class="remove-faq ml-2 text-red-500 hover:text-red-700">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="faq-answer mt-2"></div>
+                    `;
+                    faqContainer.appendChild(faqDiv);
+                    
+                    // Initialize editor for this FAQ answer
+                    ClassicEditor
+                        .create(faqDiv.querySelector('.faq-answer'), {
+                            toolbar: ['bold', 'italic', 'link', 'bulletedList', 'numberedList', 'undo', 'redo']
+                        })
+                        .then(editor => {
+                            faqEditors[index] = editor;
+                            editor.setData(faqItem.answer || '');
+                        })
+                        .catch(error => {
+                            console.error('Error initializing FAQ editor:', error);
+                        });
+                });
+            } else {
+                // Add one empty FAQ item
+                const faqDiv = document.createElement('div');
+                faqDiv.className = 'faq-item mb-4 border rounded-lg p-4';
+                faqDiv.innerHTML = `
+                    <div class="flex justify-between items-center mb-2">
+                        <input type="text" placeholder="Question" class="faq-question w-full border-b border-gray-300 py-2 px-3 focus:outline-none focus:border-primary-500">
+                        <button type="button" class="remove-faq ml-2 text-red-500 hover:text-red-700">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="faq-answer mt-2"></div>
+                `;
+                faqContainer.appendChild(faqDiv);
+                
+                // Initialize editor for this FAQ answer
+                ClassicEditor
+                    .create(faqDiv.querySelector('.faq-answer'), {
+                        toolbar: ['bold', 'italic', 'link', 'bulletedList', 'numberedList', 'undo', 'redo']
+                    })
+                    .then(editor => {
+                        faqEditors[0] = editor;
+                    })
+                    .catch(error => {
+                        console.error('Error initializing FAQ editor:', error);
+                    });
+            }
+            
+            // Add event listeners to remove FAQ buttons
+            document.querySelectorAll('.remove-faq').forEach(btn => {
+                btn.addEventListener('click', removeFaqItem);
+            });
+            
+            // Add event listeners to remove gallery image buttons
+            document.querySelectorAll('.remove-gallery-image').forEach(btn => {
+                btn.addEventListener('click', removeGalleryImage);
+            });
+            
+            packageModal.classList.remove('hidden');
+        }
+    });
+}
+
+    // Close package modal
+    function closePackageModal() {
+        packageModal.classList.add('hidden');
+    }
+
+    // Open delete confirmation modal
+    function openDeletePackageModal(packageId) {
+        currentPackageId = packageId;
+        deletePackageModal.classList.remove('hidden');
+    }
+
+    // Close delete confirmation modal
+    function closeDeletePackageModal() {
+        currentPackageId = null;
+        deletePackageModal.classList.add('hidden');
+    }
+
+    // Add FAQ item
+    function addFaqItem() {
+        const faqCount = document.querySelectorAll('.faq-item').length;
+        const faqDiv = document.createElement('div');
+        faqDiv.className = 'faq-item mb-4 border rounded-lg p-4';
+        faqDiv.innerHTML = `
+            <div class="flex justify-between items-center mb-2">
+                <input type="text" placeholder="Question" class="faq-question w-full border-b border-gray-300 py-2 px-3 focus:outline-none focus:border-primary-500">
+                <button type="button" class="remove-faq ml-2 text-red-500 hover:text-red-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="faq-answer mt-2"></div>
+        `;
+        faqContainer.appendChild(faqDiv);
+        
+        // Initialize editor for this FAQ answer
+        ClassicEditor
+            .create(faqDiv.querySelector('.faq-answer'), {
+                toolbar: ['bold', 'italic', 'link', 'bulletedList', 'numberedList', 'undo', 'redo']
+            })
+            .then(editor => {
+                faqEditors[faqCount] = editor;
+            })
+            .catch(error => {
+                console.error('Error initializing FAQ editor:', error);
+            });
+        
+        // Add event listener to remove button
+        faqDiv.querySelector('.remove-faq').addEventListener('click', removeFaqItem);
+    }
+
+    // Remove FAQ item
+    function removeFaqItem(e) {
+        const faqItem = e.currentTarget.closest('.faq-item');
+        const index = Array.from(faqContainer.children).indexOf(faqItem);
+        
+        // Remove the corresponding editor
+        if (faqEditors[index]) {
+            faqEditors[index].destroy().then(() => {
+                faqEditors.splice(index, 1);
+                faqItem.remove();
+            });
+        } else {
+            faqItem.remove();
+        }
+    }
+
+    // Add date to package
+    function addDate() {
+        const dateValue = singleDateInput.value;
+        if (dateValue && !selectedDates.includes(dateValue)) {
+            selectedDates.push(dateValue);
+            addDateToUI(dateValue);
+            packageDatesInput.value = selectedDates.join(',');
+            singleDateInput.value = '';
+        }
+    }
+
+    // Add date to UI
+    function addDateToUI(date) {
+        const dateDiv = document.createElement('div');
+        dateDiv.className = 'flex items-center bg-gray-100 rounded-full px-3 py-1 text-sm';
+        dateDiv.innerHTML = `
+            <span>${formatDateForDisplay(date)}</span>
+            <button type="button" class="ml-2 text-gray-500 hover:text-gray-700 remove-date" data-date="${date}">
+                <i class="fas fa-times"></i>
+            </button>
+        `;
+        selectedDatesContainer.appendChild(dateDiv);
+        
+        // Add event listener to remove button
+        dateDiv.querySelector('.remove-date').addEventListener('click', removeDate);
+    }
+
+    // Remove date from package
+    function removeDate(e) {
+        const dateToRemove = e.currentTarget.getAttribute('data-date');
+        selectedDates = selectedDates.filter(date => date !== dateToRemove);
+        packageDatesInput.value = selectedDates.join(',');
+        e.currentTarget.parentElement.remove();
+    }
+
+    // Format date for display
+    function formatDateForDisplay(dateString) {
+        const date = new Date(dateString);
+        return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    // Remove gallery image
+    function removeGalleryImage(e) {
+        const urlToRemove = e.currentTarget.getAttribute('data-url');
+        if (currentGalleryUrls) {
+            currentGalleryUrls = currentGalleryUrls.filter(url => url !== urlToRemove);
+        }
+        e.currentTarget.parentElement.remove();
+    }
+
+    // View package details
+    function viewPackageDetails(packageId) {
+        packagesRef.child(packageId).once('value', (snapshot) => {
+            const pkg = snapshot.val();
+            if (pkg) {
+                packageDetailsTitle.textContent = pkg.name;
+                
+                // Format dates for display
+                let formattedDates = 'No dates available';
+                if (pkg.dates) {
+                    const dateArray = pkg.dates.split(',');
+                    formattedDates = dateArray.map(date => {
+                        const d = new Date(date);
+                        return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+                    }).join('<br>');
+                }
+                
+                // Format gallery images
+                let galleryHtml = 'No gallery images';
+                if (pkg.galleryUrls && pkg.galleryUrls.length > 0) {
+                    galleryHtml = `<div class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-2">` +
+                        pkg.galleryUrls.map(url => 
+                            `<img src="${url}" class="w-full h-32 object-cover rounded-md">`
+                        ).join('') +
+                        `</div>`;
+                }
+                
+                // Format FAQ
+                let faqHtml = 'No FAQs';
+                if (pkg.faq && pkg.faq.length > 0) {
+                    faqHtml = `<div class="space-y-4 mt-2">` +
+                        pkg.faq.map(item => `
+                            <div class="border rounded-lg p-4">
+                                <h4 class="font-medium text-gray-900">${item.question || 'No question'}</h4>
+                                <div class="mt-2 text-gray-600">${item.answer || 'No answer'}</div>
+                            </div>
+                        `).join('') +
+                        `</div>`;
+                }
+                
+                packageDetailsContent.innerHTML = `
+                    <div class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-500">Trip Type</h4>
+                                <p class="mt-1 text-sm text-gray-900">${pkg.tripTypeName || 'N/A'}</p>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-500">Place</h4>
+                                <p class="mt-1 text-sm text-gray-900">${pkg.place || 'N/A'}</p>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-500">Duration</h4>
+                                <p class="mt-1 text-sm text-gray-900">${pkg.duration || 'N/A'}</p>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-500">Persons</h4>
+                                <p class="mt-1 text-sm text-gray-900">${pkg.persons || 'N/A'}</p>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-500">Cost</h4>
+                                <p class="mt-1 text-sm text-gray-900">₹${pkg.cost?.toLocaleString() || '0'}</p>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-500">Status</h4>
+                                <p class="mt-1 text-sm text-gray-900">${pkg.status === 'active' ? 'Active' : 'Inactive'}</p>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500">Available Dates</h4>
+                            <div class="mt-1 text-sm text-gray-900">${formattedDates}</div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500">Thumbnail Image</h4>
+                            <div class="mt-2">
+                                ${pkg.thumbnailUrl ? 
+                                    `<img src="${pkg.thumbnailUrl}" class="w-32 h-32 object-cover rounded-md">` : 
+                                    'No thumbnail image'
+                                }
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500">Gallery Images</h4>
+                            <div class="mt-1">${galleryHtml}</div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500">Title</h4>
+                            <p class="mt-1 text-sm text-gray-900">${pkg.title || 'N/A'}</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500">Description</h4>
+                            <div class="mt-1 text-sm text-gray-900">${pkg.description || 'No description'}</div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500">Inclusions</h4>
+                            <div class="mt-1 text-sm text-gray-900">${pkg.inclusions || 'No inclusions'}</div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500">Exclusions</h4>
+                            <div class="mt-1 text-sm text-gray-900">${pkg.exclusions || 'No exclusions'}</div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500">FAQ</h4>
+                            <div class="mt-1">${faqHtml}</div>
+                        </div>
+                    </div>
+                `;
+                
+                packageDetailsModal.classList.remove('hidden');
+            }
+        });
+    }
+
+    // Save package
+    async function savePackage() {
+        try {
+            console.log("Starting package save process...");
+            
+            // Validate required fields
+            const requiredFields = [
+                'packageName', 'packagePlace', 'packageDuration', 
+                'packagePersons', 'packageCost', 'packageTitle'
+            ];
+            
+            for (const fieldId of requiredFields) {
+                const value = document.getElementById(fieldId).value.trim();
+                if (!value) {
+                    throw new Error(`Please fill in ${fieldId.replace('package', '')}`);
+                }
+            }
+            
+            if (!packageTripTypeSelect.value) {
+                throw new Error("Please select a trip type");
+            }
+            
+            if (selectedDates.length === 0) {
+                throw new Error("Please add at least one available date");
+            }
+            
+            if (!currentThumbnailUrl) {
+                throw new Error("Please upload a thumbnail image");
+            }
+            
+            console.log("Validation passed, preparing data...");
+            
+            // Get trip type name
+            const tripTypeName = packageTripTypeSelect.options[packageTripTypeSelect.selectedIndex].text;
+            
+            // Get editor content
+            const description = packageDescriptionEditor.getData();
+            const inclusions = packageInclusionsEditor.getData();
+            const exclusions = packageExclusionsEditor.getData();
+            
+            // Get FAQ data
+            const faq = [];
+            document.querySelectorAll('.faq-item').forEach((faqItem, index) => {
+                const question = faqItem.querySelector('.faq-question').value.trim();
+                let answer = '';
+                
+                if (faqEditors[index]) {
+                    answer = faqEditors[index].getData();
+                }
+                
+                if (question || answer) {
+                    faq.push({ question, answer });
+                }
+            });
+            
+            // Prepare package data
+            const packageData = {
+                name: document.getElementById('packageName').value.trim(),
+                tripTypeId: packageTripTypeSelect.value,
+                tripTypeName: tripTypeName,
+                place: document.getElementById('packagePlace').value.trim(),
+                duration: document.getElementById('packageDuration').value.trim(),
+                persons: document.getElementById('packagePersons').value.trim(),
+                cost: parseFloat(document.getElementById('packageCost').value),
+                title: document.getElementById('packageTitle').value.trim(),
+                description: description,
+                inclusions: inclusions,
+                exclusions: exclusions,
+                faq: faq,
+                dates: packageDatesInput.value,
+                status: document.querySelector('input[name="packageStatus"]:checked').value,
+                thumbnailUrl: currentThumbnailUrl,
+                galleryUrls: currentGalleryUrls || [],
+                updatedAt: firebase.database.ServerValue.TIMESTAMP
+            };
+            
+            // For new packages, add createdAt
+            if (!packageIdInput.value) {
+                packageData.createdAt = firebase.database.ServerValue.TIMESTAMP;
+            }
+            
+            console.log("Package data prepared:", packageData);
+            
+            // Save to database
+            console.log("Saving to database...");
+            if (packageIdInput.value) {
+                await packagesRef.child(packageIdInput.value).update(packageData);
+                console.log("Package updated successfully");
+            } else {
+                await packagesRef.push(packageData);
+                console.log("New package created successfully");
+            }
+            
+            closePackageModal();
+        } catch (error) {
+            console.error('Error saving package:', error);
+            alert(`Error: ${error.message}`);
+        }
+    }
+
+    // Confirm package deletion
+    function confirmPackageDelete() {
+        if (currentPackageId) {
+            packagesRef.child(currentPackageId).remove()
+                .then(() => {
+                    closeDeletePackageModal();
+                })
+                .catch(error => {
+                    console.error('Error deleting package:', error);
+                    alert('Failed to delete package');
+                    closeDeletePackageModal();
+                });
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divine Odisha Weekend Escape</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --saffron: #FF9933;
+            --ocean-blue: #0077B6;
+            --temple-white: #F8F9FA;
+            --dark-text: #333333;
+            --light-text: #666666;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark-text);
+            background-color: var(--temple-white);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1593696140826-c58b021acf8b?ixlib=rb-4.0.3') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-bottom: 60px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        /* Quick Info Strip */
+        .info-strip {
+            background-color: var(--saffron);
+            color: white;
+            padding: 15px 0;
+            margin-bottom: 40px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+        
+        .info-item {
+            padding: 10px;
+        }
+        
+        .info-item i {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        /* Highlights Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--ocean-blue);
+            display: inline-block;
+            background-color: var(--temple-white);
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--saffron);
+            z-index: 0;
+        }
+        
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+        
+        .highlight-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .highlight-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .highlight-img {
+            height: 180px;
+            background-color: var(--ocean-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .highlight-content {
+            padding: 20px;
+        }
+        
+        .highlight-content h3 {
+            color: var(--ocean-blue);
+            margin-bottom: 10px;
+        }
+        
+        /* Itinerary Section */
+        .itinerary {
+            margin-bottom: 60px;
+        }
+        
+        .day-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .day-header {
+            background-color: var(--ocean-blue);
+            color: white;
+            padding: 20px;
+        }
+        
+        .day-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .day-content {
+            padding: 20px;
+        }
+        
+        .activity {
+            display: flex;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .activity:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--saffron);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .activity-content h4 {
+            color: var(--ocean-blue);
+            margin-bottom: 5px;
+        }
+        
+        /* Why Travel With Us */
+        .benefits {
+            background-color: var(--ocean-blue);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 60px;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .benefit-card {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .benefit-card i {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--saffron);
+        }
+        
+        /* Testimonials */
+        .testimonial {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow);
+            position: relative;
+        }
+        
+        .testimonial::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 5rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--saffron);
+            opacity: 0.2;
+        }
+        
+        .testimonial p {
+            font-size: 1.3rem;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--ocean-blue);
+        }
+        
+        /* Booking Section */
+        .booking {
+            background-color: var(--saffron);
+            padding: 60px 0;
+            text-align: center;
+            color: white;
+        }
+        
+        .booking h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .booking p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--ocean-blue);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 2px solid var(--ocean-blue);
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: var(--ocean-blue);
+        }
+        
+        .urgency-banner {
+            background-color: #d9534f;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 30px auto;
+            max-width: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--dark-text);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .footer-contact {
+            margin-top: 20px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Divine Odisha Weekend Escape</h1>
+            <p>Explore the Sacred Sites of Odisha in 3 Days</p>
+            <p>Duration: 3 Days / 2 Nights | Starting Point: Puri, Odisha</p>
+        </div>
+    </section>
+    
+    <!-- Quick Info Strip -->
+    <section class="info-strip">
+        <div class="container">
+            <div class="info-grid">
+                <div class="info-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>Date</h3>
+                    <p>July to September</p>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-tag"></i>
+                    <h3>Price</h3>
+                    <p>Starting from ₹6,000 P.P</p>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Inclusions</h3>
+                    <p>Accommodation, Meals, Transport, Guide, Entry Fees</p>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>Booking</h3>
+                    <p>+91 98765 43210</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <div class="container">
+        <!-- Highlights Section -->
+        <section class="highlights">
+            <div class="section-title">
+                <h2>Sacred Highlights</h2>
+            </div>
+            
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <div class="highlight-img" style="background-color: #8B4513;">
+                        <i class="fas fa-temple"></i>
+                    </div>
+                    <div class="highlight-content">
+                        <h3>Jagannath Temple, Puri</h3>
+                        <p>A revered Hindu temple dedicated to Lord Jagannath, known for its annual Rath Yatra.</p>
+                    </div>
+                </div>
+                
+                <div class="highlight-card">
+                    <div class="highlight-img" style="background-color: #CD853F;">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div class="highlight-content">
+                        <h3>Konark Sun Temple</h3>
+                        <p>13th-century UNESCO World Heritage Site with intricate stone carvings and chariot structure.</p>
+                    </div>
+                </div>
+                
+                <div class="highlight-card">
+                    <div class="highlight-img" style="background-color: #20B2AA;">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <div class="highlight-content">
+                        <h3>Chandrabhaga Beach</h3>
+                        <p>India's first Blue Flag certified beach known for cleanliness and environmental standards.</p>
+                    </div>
+                </div>
+                
+                <div class="highlight-card">
+                    <div class="highlight-img" style="background-color: #4682B4;">
+                        <i class="fas fa-water"></i>
+                    </div>
+                    <div class="highlight-content">
+                        <h3>Chilika Lake</h3>
+                        <p>Serene spot to witness Irrawaddy dolphins and the confluence of lake and ocean.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Itinerary Section -->
+        <section class="itinerary">
+            <div class="section-title">
+                <h2>Spiritual Itinerary</h2>
+            </div>
+            
+            <!-- Day 1 -->
+            <div class="day-card">
+                <div class="day-header">
+                    <h3>Day 1: Spiritual Vibes in Puri</h3>
+                </div>
+                <div class="day-content">
+                    <div class="activity">
+                        <div class="activity-icon">
+                            <i class="fas fa-temple"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Jagannath Temple</h4>
+                            <p>Start your spiritual journey with darshan at this iconic shrine.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="activity">
+                        <div class="activity-icon">
+                            <i class="fas fa-temple"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Siddha Mahavir Temple</h4>
+                            <p>Nearby Hanuman shrine known for its powerful five-faced idol.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="activity">
+                        <div class="activity-icon">
+                            <i class="fas fa-archway"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Atharanala Bridge</h4>
+                            <p>Explore this historic 18 arched gateway, a stone marvel and photogenic spot.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="activity">
+                        <div class="activity-icon">
+                            <i class="fas fa-umbrella-beach"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Puri Sea Beach</h4>
+                            <p>Unwind with a sunset stroll along the golden stretch.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Day 2 -->
+            <div class="day-card">
+                <div class="day-header">
+                    <h3>Day 2: Konark + Coastal Charm + Shakti</h3>
+                </div>
+                <div class="day-content">
+                    <div class="activity">
+                        <div class="activity-icon">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Sunrise at Konark Sun Temple</h4>
+                            <p>Witness the chariot-of-the-Sun at dawn (UNESCO World Heritage site).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="activity">
+                        <div class="activity-icon">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Chandrabhaga Beach</h4>
+                            <p>India's first Blue Flag certified beach, perfect for a serene morning.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="activity">
+                        <div class="activity-icon">
+                            <i class="fas fa-paw"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Balukhand–Konark Wildlife Sanctuary</h4>
+                            <p>Spot deer, birds, and maybe olive ridley turtles.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="activity">
+                        <div class="activity-icon">
+                            <i class="fas fa-female"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Maa Mangala Temple, Kakatpur</h4>
+                            <p>A revered Shakti Pitha near Konark, adding a divine feminine touch.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="activity">
+                        <div class="activity-icon">
+                            <i class="fas fa-water"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Satapada, Chilika Lake</h4>
+                            <p>Afternoon boat ride to spot playful Irrawaddy dolphins and birdlife.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Day 3 -->
+            <div class="day-card">
+                <div class="day-header">
+                    <h3>Day 3: Bhubaneswar - The Temple City</h3>
+                </div>
+                <div class="day-content">
+                    <div class="activity">
+                        <div class="activity-icon">
+                            <i class="fas fa-temple"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Alarnath Temple</h4>
+                            <p>Revered during Jagannath's Anavasara period.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="activity">
+                        <div class="activity-icon">
+                            <i class="fas fa-temple"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Sakhigopal & Kheerachora Gopinatha Temples</h4>
+                            <p>Divine legends and delicious offerings await.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="activity">
+                        <div class="activity-icon">
+                            <i class="fas fa-archway"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Lingaraj • Mukteswara • Rajarani • Ananta Vasudeva Temples</h4>
+                            <p>Marvel at the finest examples of Kalinga architecture.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="activity">
+                        <div class="activity-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Optional Sites</h4>
+                            <p>Baitala Temple, Odisha Museums, Khandagiri & Udayagiri Jain caves.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Why Travel With Us -->
+    <section class="benefits">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: white;">Why Travel With Us?</h2>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Local Guides</h3>
+                    <p>With deep cultural knowledge to enrich your experience</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <i class="fas fa-bed"></i>
+                    <h3>Comfortable Stays</h3>
+                    <p>In Puri & Bhubaneswar for a relaxing pilgrimage</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Eco-Friendly Experiences</h3>
+                    <p>Responsible dolphin cruise & wildlife visits</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Flexible Schedule</h3>
+                    <p>Crowd-aware morning starts for a peaceful experience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonial -->
+    <div class="container">
+        <section class="testimonial">
+            <p>"Spotting a pod of dolphins at sunset on Chilika was magical! This pilgrimage connected me to Odisha's spiritual heritage in ways I never imagined."</p>
+            <p class="testimonial-author">- Priya Sharma, Mumbai</p>
+        </section>
+    </div>
+    
+    <!-- Booking Section -->
+    <section class="booking">
+        <div class="container">
+            <h2>Ready for Your Spiritual Journey?</h2>
+            <p>Customized packages available: luxury, family-friendly, eco-tourism. Add-ons include cycle tours, artisan-village visits, cultural dinners, and wildlife drives.</p>
+            
+            <div class="urgency-banner">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div>
+                    <h3>Limited Availability!</h3>
+                    <p>Only 20 seats left | Offer valid till Saaavan | Price increases to ₹12,499 after this batch</p>
+                </div>
+            </div>
+            
+            <a href="#" class="btn">Book Now</a>
+            <p style="margin-top: 20px; font-size: 1rem;">DM 'TRAVEL' to unlock 10% off!</p>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <h3>Divine Odisha Tours</h3>
+            <div class="footer-contact">
+                <p>Contact: +91 98765 43210 | info@divineodishatours.com</p>
+                <p>Keywords: Puri Tour Package 2025, Budget Puri Trip, Puri Temple Tour</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Simple animation for day cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const dayCards = document.querySelectorAll('.day-card');
+            
+            dayCards.forEach((card, index) => {
+                // Delay each card's appearance
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'all 0.5s ease';
+                    
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 300);
+                }, index * 200);
+            });
+            
+            // Highlight card hover effect enhancement
+            const highlightCards = document.querySelectorAll('.highlight-card');
+            highlightCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.querySelector('.highlight-img').style.transform = 'scale(1.05)';
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.querySelector('.highlight-img').style.transform = 'scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

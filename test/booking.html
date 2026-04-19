@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="zxx" dir="lrt">
+
+<head>
+    <script>
+        const setTheme = (theme) => {
+            theme ??= localStorage.theme || "light";
+            document.documentElement.dataset.theme = theme;
+            localStorage.theme = theme;
+        };
+        setTheme();
+    </script>
+    <meta logo="./images/logo (1).png">
+    <meta white-logo="./images/logo (1).png">
+
+    <meta charset="UTF-8">
+
+    <!-- Title -->
+    <title>travenzogo</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" sizes="20x20" href="./images/logo (1).png">
+
+    <!-- Bootstrap CSS (Use local if available) -->
+    <!-- Replace if hosted locally, e.g., /assets/css/bootstrap.min.css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/remixicon.css">
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/plugin.css">
+
+    <!-- Main Style -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/main-style.css">
+    <link rel="stylesheet" type="text/css" href="./assets/css/custom.css">
+
+    <!-- Font Awesome (Replace if hosted locally) -->
+    <!-- Example of replacing: <link rel="stylesheet" href="/assets/css/fontawesome.min.css"> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+</head>
+
+<body>
+
+
+    <div id="header"></div>
+
+    <main>
+
+        <!-- Hero area S t a r t-->
+        <section class="flight-sjdeiof position-relative flight-bg py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="plan-section-three plan-shadow">
+                            <div class="choose-plan-nav">
+                                <!-- Tab Navigation -->
+                                <ul class="nav nav-tabs" id="bookingTab" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active" id="flight-tab" data-bs-toggle="tab"
+                                            data-bs-target="#flight" type="button" role="tab" aria-controls="flight"
+                                            aria-selected="true">
+                                            <i class="fas fa-plane me-2"></i> Flights
+                                        </button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="hotel-tab" data-bs-toggle="tab"
+                                            data-bs-target="#hotel" type="button" role="tab" aria-controls="hotel"
+                                            aria-selected="false">
+                                            <i class="fas fa-hotel me-2"></i> Hotels
+                                        </button>
+                                    </li>
+                                    <!-- <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="cab-tab" data-bs-toggle="tab" data-bs-target="#cab"
+                                            type="button" role="tab" aria-controls="cab" aria-selected="false">
+                                            <i class="fas fa-car me-2"></i> Cabs
+                                        </button>
+                                    </li> -->
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="tour-tab" data-bs-toggle="tab"
+                                            data-bs-target="#tour" type="button" role="tab" aria-controls="tour"
+                                            aria-selected="false">
+                                            <i class="fas fa-umbrella-beach me-2"></i> Tours
+                                        </button>
+                                    </li>
+                                </ul>
+
+                                <!-- Tab Search Contents -->
+                                <div class="tab-content" id="bookingTabContent">
+                                    <!-- Flight Tab -->
+                                    <div class="tab-pane fade show active" id="flight" role="tabpanel"
+                                        aria-labelledby="flight-tab">
+                                       
+                                        <div class="row g-4 justify-content-end">
+                                            <div class="col-xl-5 col-lg-12">
+                                                <div class="destination-flex">
+                                                    <div class="select-dropdown-section">
+                                                        <div class="d-flex gap-10 align-items-center">
+                                                            <div class="destination-dropdown-two">
+                                                                <i class="fas fa-plane-departure me-2"></i>
+                                                                <strong>FROM</strong>
+                                                            </div>
+                                                        </div>
+                                                        <select class="form-select destination-select" id="from-airport"
+                                                            onchange="dynflights()">
+                                                            <option value="DEL">Indira Gandhi International Airport
+                                                                (DEL)</option>
+                                                            <option value="BOM">Chhatrapati Shivaji Maharaj
+                                                                International Airport (BOM)</option>
+                                                            <option value="BLR">Kempegowda International Airport (BLR)
+                                                            </option>
+                                                            <option value="CCU">Netaji Subhas Chandra Bose International
+                                                                Airport (CCU)</option>
+                                                            <option value="MAA">Chennai International Airport (MAA)
+                                                            </option>
+                                                            <option value="HYD">Rajiv Gandhi International Airport (HYD)
+                                                            </option>
+                                                            <option value="AMD">Sardar Vallabhbhai Patel International
+                                                                Airport (AMD)</option>
+                                                            <option value="GOI">Goa International Airport (GOI)</option>
+                                                            <option value="COK">Cochin International Airport (COK)
+                                                            </option>
+                                                            <option value="TRV">Thiruvananthapuram International Airport
+                                                                (TRV)</option>
+                                                            <option value="CCJ">Calicut International Airport (CCJ)
+                                                            </option>
+                                                            <option value="ATQ">Sri Guru Ram Dass Jee International
+                                                                Airport (ATQ)</option>
+                                                            <option value="LKO">Chaudhary Charan Singh International
+                                                                Airport (LKO)</option>
+                                                            <option value="VTZ">Visakhapatnam International Airport
+                                                                (VTZ)</option>
+                                                            <option value="CNN">Kannur International Airport (CNN)
+                                                            </option>
+                                                            <option value="STV">Surat International Airport (STV)
+                                                            </option>
+                                                            <option value="PNQ">Pune International Airport (PNQ)
+                                                            </option>
+                                                            <option value="IXM">Madurai International Airport (IXM)
+                                                            </option>
+                                                            <option value="IXE">Mangalore International Airport (IXE)
+                                                            </option>
+                                                            <option value="CJB">Coimbatore International Airport (CJB)
+                                                            </option>
+                                                            <option value="KUF">Kushinagar International Airport (KUV)
+                                                            </option>
+                                                            <option value="IXZ">Veer Savarkar International Airport
+                                                                (IXZ)</option>
+                                                            <option value="SXR">Sheikh ul-Alam International Airport
+                                                                (SXR)</option>
+
+                                                        </select>
+                                                    </div>
+                                                    <div class="select-dropdown-section">
+                                                        <div class="d-flex gap-10 align-items-center">
+                                                            <div class="destination-dropdown-three">
+                                                                <i class="fas fa-plane-arrival me-2"></i>
+                                                                <strong>TO</strong>
+                                                            </div>
+                                                        </div>
+                                                        <select class="form-select destination-select" id="to-airport"
+                                                            onchange="dynflights()">
+                                                            <option value="DEL">Indira Gandhi International Airport
+                                                                (DEL)</option>
+                                                            <option value="BOM">Chhatrapati Shivaji Maharaj
+                                                                International Airport (BOM)</option>
+                                                            <option value="BLR">Kempegowda International Airport (BLR)
+                                                            </option>
+                                                            <option value="CCU">Netaji Subhas Chandra Bose International
+                                                                Airport (CCU)</option>
+                                                            <option value="MAA">Chennai International Airport (MAA)
+                                                            </option>
+                                                            <option value="HYD">Rajiv Gandhi International Airport (HYD)
+                                                            </option>
+                                                            <option value="AMD">Sardar Vallabhbhai Patel International
+                                                                Airport (AMD)</option>
+                                                            <option value="GOI">Goa International Airport (GOI)</option>
+                                                            <option value="COK">Cochin International Airport (COK)
+                                                            </option>
+                                                            <option value="TRV">Thiruvananthapuram International Airport
+                                                                (TRV)</option>
+                                                            <option value="CCJ">Calicut International Airport (CCJ)
+                                                            </option>
+                                                            <option value="ATQ">Sri Guru Ram Dass Jee International
+                                                                Airport (ATQ)</option>
+                                                            <option value="LKO">Chaudhary Charan Singh International
+                                                                Airport (LKO)</option>
+                                                            <option value="VTZ">Visakhapatnam International Airport
+                                                                (VTZ)</option>
+                                                            <option value="CNN">Kannur International Airport (CNN)
+                                                            </option>
+                                                            <option value="STV">Surat International Airport (STV)
+                                                            </option>
+                                                            <option value="PNQ">Pune International Airport (PNQ)
+                                                            </option>
+                                                            <option value="IXM">Madurai International Airport (IXM)
+                                                            </option>
+                                                            <option value="IXE">Mangalore International Airport (IXE)
+                                                            </option>
+                                                            <option value="CJB">Coimbatore International Airport (CJB)
+                                                            </option>
+                                                            <option value="KUF">Kushinagar International Airport (KUV)
+                                                            </option>
+                                                            <option value="IXZ">Veer Savarkar International Airport
+                                                                (IXZ)</option>
+                                                            <option value="SXR">Sheikh ul-Alam International Airport
+                                                                (SXR)</option>
+
+                                                        </select>
+                                                    </div>
+                                                    <div class="swap-icon" id="swap-airports">
+                                                        <i class="fas fa-exchange-alt"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-5 col-lg-12">
+                                                <div class="destination-flex">
+                                                    <div class="dropdown-section">
+                                                        <div class="d-flex gap-10 align-items-center">
+                                                            <div class="custom-date-three">
+                                                                <i class="fas fa-calendar-alt me-2"></i>
+                                                                <input type="date" class="date-picker"
+                                                                    id="departure-date">
+                                                                <!-- <h4 class="month-title month-result">Departure Time</h4> -->
+                                                                <div class="year-title year-result">
+                                                                    Departure Time
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="dropdown-section return-date-section">
+                                                        <div class="d-flex gap-10 align-items-center">
+                                                            <div class="custom-date-three">
+                                                                <i class="fas fa-calendar-alt me-2"></i>
+                                                                <input type="date" class="date-picker" id="return-date">
+                                                                <!-- <h4 class="month-title text-right month-result-two">
+                                                                    Arrival Time
+                                                                </h4> -->
+                                                                <div class="year-title text-right year-result-two">
+                                                                    Arrival Time
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="swap-icon">
+                                                        <i class="fas fa-calendar-week"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-2 col-lg-3">
+                                                <div class="sign-btn text-right">
+                                                    <a href="javascript:" class="btn-secondary-lg w-100 text-center">
+                                                        <i class="fas fa-search mr-10"></i> Book Now
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="flex gap-4">
+
+                                            <!-- flights data -->
+
+                                            <div style="width:100%; max-width:495px;">
+                                                <label for="flight"
+                                                    style="display:block; color:#374151; font-weight:600; margin-bottom:8px;">Select
+                                                    Flight</label>
+                                                <div style="position:relative;">
+                                                    <button id="dropdownButton"
+                                                        style="width:100%; padding:12px; border:1px solid #d1d5db; border-radius:8px; display:flex; justify-content:space-between; align-items:center; background:#fff; box-shadow:0 2px 4px rgba(0,0,0,0.1); cursor:pointer;">
+                                                        <span style="color:#374151;">Select a flight...</span>
+                                                        <svg style="width:20px; height:20px; color:#6b7280;" fill="none"
+                                                            stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                                stroke-width="2" d="M19 9l-7 7-7-7" />
+                                                        </svg>
+                                                    </button>
+
+                                                    <!-- Dropdown -->
+                                                    <div id="dropdownMenu"
+                                                        style="position:absolute; z-index:10; margin-top:8px; width:100%; background:#fff; border:1px solid #d1d5db; border-radius:8px; box-shadow:0 4px 6px rgba(0,0,0,0.1); display:none; max-height:320px; overflow:auto;">
+                                                        <!-- dynamically flight content will come here -->
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- flights data -->
+
+
+                                            <div class="row mt-3">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label><i class="fas fa-users me-2"></i>Passengers</label>
+                                                        <select class="form-select" id="passengers">
+                                                            <option value="1">1 Passenger</option>
+                                                            <option value="2">2 Passengers</option>
+                                                            <option value="3">3 Passengers</option>
+                                                            <option value="4">4 Passengers</option>
+                                                            <option value="5">5+ Passengers</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label><i class="fas fa-chair me-2"></i>Class</label>
+                                                        <select class="form-select" id="flight-class">
+                                                            <option value="economy">Economy</option>
+                                                            <option value="premium-economy">Premium Economy</option>
+                                                            <option value="business">Business</option>
+                                                            <option value="first">First Class</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <!-- <div class="col-md-6">
+                                                                                        <div class="price-preview">
+                                                                                            <div class="estimated-price">
+                                                                                                <i class="fas fa-tag me-2"></i>
+                                                                                                <span>Estimated Price:</span>
+                                                                                                <span class="price-amount">₹8,500</span>
+                                                                                                <span class="price-note">(incl. taxes & fees)</span>
+                                                                                            </div>
+                                                                                        </div>
+                                                </div> -->
+                                            </div>
+
+
+                                        </div>
+
+
+                                        <!-- flights data -->
+
+
+
+
+                                    </div>
+
+                                    <!-- Hotel Tab -->
+                                    <div class="tab-pane fade" id="hotel" role="tabpanel" aria-labelledby="hotel-tab">
+                                        <div class="row g-4">
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label><i class="fas fa-map-marker-alt me-2"></i>State / Union
+                                                        Territory</label>
+                                                    <select class="form-select" id="hotel-state"
+                                                        onchange="updateCities()">
+                                                        <option value="">Select State / UT</option>
+                                                        <!-- All states and UTs -->
+                                                        <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                                        <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                                                        <option value="Assam">Assam</option>
+                                                        <option value="Bihar">Bihar</option>
+                                                        <option value="Chhattisgarh">Chhattisgarh</option>
+                                                        <option value="Goa">Goa</option>
+                                                        <option value="Gujarat">Gujarat</option>
+                                                        <option value="Haryana">Haryana</option>
+                                                        <option value="Himachal Pradesh">Himachal Pradesh</option>
+                                                        <option value="Jharkhand">Jharkhand</option>
+                                                        <option value="Karnataka">Karnataka</option>
+                                                        <option value="Kerala">Kerala</option>
+                                                        <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                                        <option value="Maharashtra">Maharashtra</option>
+                                                        <option value="Manipur">Manipur</option>
+                                                        <option value="Meghalaya">Meghalaya</option>
+                                                        <option value="Mizoram">Mizoram</option>
+                                                        <option value="Nagaland">Nagaland</option>
+                                                        <option value="Odisha">Odisha</option>
+                                                        <option value="Punjab">Punjab</option>
+                                                        <option value="Rajasthan">Rajasthan</option>
+                                                        <option value="Sikkim">Sikkim</option>
+                                                        <option value="Tamil Nadu">Tamil Nadu</option>
+                                                        <option value="Telangana">Telangana</option>
+                                                        <option value="Tripura">Tripura</option>
+                                                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                                        <option value="Uttarakhand">Uttarakhand</option>
+                                                        <option value="West Bengal">West Bengal</option>
+                                                        <option value="Andaman and Nicobar Islands">Andaman & Nicobar
+                                                        </option>
+                                                        <option value="Chandigarh">Chandigarh</option>
+                                                        <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra &
+                                                            Nagar Haveli & Diu</option>
+                                                        <option value="NCT of Delhi">Delhi (NCT)</option>
+                                                        <option value="Jammu and Kashmir">Jammu & Kashmir</option>
+                                                        <option value="Ladakh">Ladakh</option>
+                                                        <option value="Lakshadweep">Lakshadweep</option>
+                                                        <option value="Puducherry">Puducherry</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label><i class="fas fa-map-marker-alt me-2"></i>City</label>
+                                                    <select class="form-select" id="hotel-destination"
+                                                        onchange="logCity()">
+                                                        <option value="">Select City</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label><i class="fas fa-calendar-alt me-2"></i>Check-in</label>
+                                                    <input type="date" class="form-control" id="checkin-date">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label><i class="fas fa-calendar-alt me-2"></i>Check-out</label>
+                                                    <input type="date" class="form-control" id="checkout-date">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label><i class="fas fa-star me-2"></i>Star Rating</label>
+                                                    <select class="form-select" id="hotel-rating">
+                                                        <option value="any">Any</option>
+                                                        <option value="5">5 Star</option>
+                                                        <option value="4">4 Star</option>
+                                                        <option value="3">3 Star</option>
+                                                        <option value="2">2 Star</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label><i class="fas fa-users me-2"></i>Guests</label>
+                                                    <select class="form-select" id="hotel-guests">
+                                                        <option value="1">1 Guest</option>
+                                                        <option value="2">2 Guests</option>
+                                                        <option value="3">3 Guests</option>
+                                                        <option value="4">4 Guests</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label><i class="fas fa-door-open me-2"></i>Rooms</label>
+                                                    <select class="form-select" id="hotel-rooms">
+                                                        <option value="1">1 Room</option>
+                                                        <option value="2">2 Rooms</option>
+                                                        <option value="3">3 Rooms</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <!-- hotel dropdown yahan -->
+                                           <!-- hotel dropdown yahan -->
+<div class="col-md-3">
+    <div class="form-group relative">
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+            <i class="fas fa-hotel mr-2"></i>Select Hotel
+        </label>
+        <div class="relative">
+            <input type="text"
+                class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 text-sm"
+                id="hotel-search" placeholder="Search hotels..."
+                autocomplete="off" style="width: 300px;">
+
+            <!-- Scrollable hotel list -->
+            <div id="dynamichotel"
+                style="position: absolute; width: 300px; background-color: white; max-height: 250px; overflow-y: auto; border: 1px solid #ddd; border-radius: 5px; z-index: 999;">
+            </div>
+        </div>
+        <input type="hidden" id="selected-hotel" name="selected-hotel">
+    </div>
+</div>
+
+                                                   
+                                            <!-- hotel dropdown -->
+
+                                            <div class="col-md-3">
+                                                <div class="sign-btn">
+                                                   <a href="javascript:void(0)" 
+   onclick="saveHotelBooking()" 
+   class="btn-secondary-lg w-100 text-center mt-4">
+   <i class="fas fa-search me-2"></i> Book Hotel
+</a>
+                                                </div>
+                                            </div>
+                                            <!-- <div class="col-md-12 mt-3">
+                                                <div class="price-preview">
+                                                    <div class="estimated-price">
+                                                        <i class="fas fa-tag me-2"></i>
+                                                        <span>Average Price:</span>
+                                                        <span class="price-amount">₹4,200/night</span>
+                                                        <span class="price-note">(for 4-star hotels in this area)</span>
+                                                    </div>
+                                                </div>
+                                            </div> -->
+                                        </div>
+                                    </div>
+                                    <!-- hotel tab -->
+
+                                    <!-- Cab Tab -->
+                                    <div class="tab-pane fade" id="cab" role="tabpanel" aria-labelledby="cab-tab">
+                                        <div class="row g-4">
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label><i class="fas fa-map-marker-alt me-2"></i>Pickup
+                                                        Location</label>
+                                                    <input type="text" class="form-control" id="pickup-location"
+                                                        placeholder="Airport, Hotel, etc.">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label><i class="fas fa-flag me-2"></i>Drop Location</label>
+                                                    <input type="text" class="form-control" id="drop-location"
+                                                        placeholder="Destination">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label><i class="fas fa-calendar-alt me-2"></i>Pickup Date</label>
+                                                    <input type="date" class="form-control" id="cab-date">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label><i class="fas fa-clock me-2"></i>Time</label>
+                                                    <input type="time" class="form-control" id="cab-time">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label><i class="fas fa-car me-2"></i>Cab Type</label>
+                                                    <select class="form-select" id="cab-type">
+                                                        <option value="hatchback">Hatchback</option>
+                                                        <option value="sedan">Sedan</option>
+                                                        <option value="suv">SUV</option>
+                                                        <option value="luxury">Luxury</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label><i class="fas fa-users me-2"></i>Passengers</label>
+                                                    <select class="form-select" id="cab-passengers">
+                                                        <option value="2">2 Passengers</option>
+                                                        <option value="3">3 Passengers</option>
+                                                        <option value="4">4 Passengers</option>
+                                                        <option value="5">5 Passengers</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="sign-btn">
+                                                    <a href="javascript:"
+                                                        class="btn-secondary-lg w-100 text-center mt-4">
+                                                        <i class="fas fa-search me-2"></i> Find Cabs
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="price-preview mt-4">
+                                                    <div class="estimated-price">
+                                                        <i class="fas fa-tag me-2"></i>
+                                                        <span>Starting from:</span>
+                                                        <span class="price-amount">₹1,200</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Tour Tab -->
+                                    <div class="tab-pane fade" id="tour" role="tabpanel" aria-labelledby="tour-tab">
+                                        <div class="row g-4">
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label><i class="fas fa-map-marked-alt me-2"></i>Trip Type</label>
+                                                    <select class="form-select" id="tourdestinationtriptype" onchange="logTourType()">
+                                                        <option value="null">select trip type...</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label><i class="fas fa-map-marked-alt me-2"></i>Tour
+                                                        Destination</label>
+                                                    <select class="form-select" id="tourdestination">
+                                                        <option value="null">select destination...</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label><i class="fas fa-calendar-alt me-2"></i>Start Date</label>
+                                                    <input type="date" class="form-control" id="tour-start-date">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label><i class="fas fa-calendar-alt me-2"></i>End Date</label>
+                                                    <input type="date" class="form-control" id="tour-end-date">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label><i class="fas fa-users me-2"></i>Adults</label>
+                                                    <select class="form-select" id="tour-adults">
+                                                        <option value="1">1 Adult</option>
+                                                        <option value="2">2 Adults</option>
+                                                        <option value="3">3 Adults</option>
+                                                        <option value="4">4 Adults</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label><i class="fas fa-child me-2"></i>Children</label>
+                                                    <select class="form-select" id="tour-children">
+                                                        <option value="0">0 Children</option>
+                                                        <option value="1">1 Child</option>
+                                                        <option value="2">2 Children</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label><i class="fas fa-bed me-2"></i>Accommodation</label>
+                                                    <select class="form-select" id="tour-accommodation">
+                                                        <option value="3star">3 Star Hotels</option>
+                                                        <option value="4star">4 Star Hotels</option>
+                                                        <option value="5star">5 Star Hotels</option>
+                                                        <option value="resort">Luxury Resorts</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label><i class="fas fa-utensils me-2"></i>Meal Plan</label>
+                                                    <select class="form-select" id="tour-meal-plan">
+                                                        <option value="breakfast">Breakfast Only</option>
+                                                        <option value="half-board">Half Board</option>
+                                                        <option value="full-board">Full Board</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="sign-btn">
+                                                    <a href="javascript:"
+                                                        class="btn-secondary-lg w-100 text-center mt-4" id="booktourbtn">
+                                                        <i class="fas fa-search me-2"></i> Book Tour
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- / End-of Search Contents -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--/ End-of Hero-->
+
+        <!-- Font Awesome CSS -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+            integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+            crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+        <!-- jQuery for interactive elements -->
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script>
+            $(document).ready(function () {
+                // Airport swap functionality
+                $('#swap-airports').click(function () {
+                    var from = $('#from-airport').val();
+                    var to = $('#to-airport').val();
+                    $('#from-airport').val(to);
+                    $('#to-airport').val(from);
+                });
+
+                // Dynamic pricing based on selections
+                function updateFlightPrice() {
+                    var from = $('#from-airport').val();
+                    var to = $('#to-airport').val();
+                    var passengers = $('#passengers').val();
+                    var flightClass = $('#flight-class').val();
+
+                    // Simple pricing logic (in real app, this would call an API)
+                    var basePrice = 5000;
+                    if (from === 'DEL' && to === 'BOM') basePrice = 6500;
+                    if (from === 'DEL' && to === 'BLR') basePrice = 8500;
+                    if (from === 'DEL' && to === 'MAA') basePrice = 7500;
+
+                    // Class multiplier
+                    var classMultiplier = 1;
+                    if (flightClass === 'premium-economy') classMultiplier = 1.5;
+                    if (flightClass === 'business') classMultiplier = 2.5;
+                    if (flightClass === 'first') classMultiplier = 4;
+
+                    // Calculate final price
+                    var totalPrice = basePrice * classMultiplier * passengers;
+
+                    // Update display
+                    $('.price-amount').text('₹' + totalPrice.toLocaleString('en-IN'));
+                }
+
+                // Update price when any selection changes
+                $('#from-airport, #to-airport, #passengers, #flight-class').change(updateFlightPrice);
+
+                // Initialize price
+                updateFlightPrice();
+            });
+        </script>
+
+
+
+
+    </main>
+
+
+
+    <!-- <section class="package-area section-padding2">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-7 col-lg-7">
+                    <div class="section-title mx-auto text-center">
+                        <h4 class="title" id="dynamictitle">
+                        </h4>
+                    </div>
+                </div>
+            </div>
+          
+            <div class="tab-content" id="pills-tabContent">
+                <div class="tab-pane fade  show active" id="commny-trip-0" role="tabpanel"
+                    aria-labelledby="commny-trip-tab">
+                    <div class="row g-4" id="dynamichotel">
+                        
+                      
+                   // yahan     
+                       
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+
+
+
+
+    <section>
+        <div class="section-hsosje">
+            <!-- <div class="gaxKaO">
+                <img alt="" src=""
+                    style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent; ">
+            </div> -->
+            <!-- <div class="dbnAnN">
+                <img alt="" src="cta-banner-phn.jpg"
+                    style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent;">
+            </div> -->
+            <div class="sc-62cb8aa3-1 fkRjzg rounded-2xl" style="border-radius: 100px;">
+                <div style="width: 100%;">
+                    <div class="gbcnKf">Didn’t find what you were looking for?</div>
+                    <div class="gDCPMA">Connect with our experts! Get the best itineraries and offers!</div>
+                </div>
+                <a href="contact.html" class="fezNqc"
+                    style="background-color: white; color: #4CAFAD;">Connect Now</a>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer"></div>
+
+    </div>
+
+
+
+    <a href="https://wa.link/ef6qnj" target="_blank" rel="nofollow" class="whatsapp_link">
+        <!-- <i class="ri-whatsapp-line"></i> -->
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="tourType" aria-labelledby="tourTypeLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tourTypeLabel">Tour Type</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div>
+                <div class="row pt-5">
+                    <div class="col-md-4 mb-70">
+                        <a href="https://www.way4travels.com/type/adventure-tour" class="tour-type-link">
+                            <div class="card tour-type-card">
+                                <div class="card-header">
+                                    <div class="header-img">
+                                        <img src="https://www.way4travels.com/storage/142/01J7D97ACCD0WNCTFPSEAX9486.png"
+                                            alt="" width="40">
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    Adventure Tour
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-70">
+                        <a href="https://www.way4travels.com/type/honeymoon" class="tour-type-link">
+                            <div class="card tour-type-card">
+                                <div class="card-header">
+                                    <div class="header-img">
+                                        <img src="https://www.way4travels.com/storage/309/01J90WMZSZSZRJYFWDGFQ8K2S7.png"
+                                            alt="" width="40">
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    Honeymoon
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-70">
+                        <a href="https://www.way4travels.com/type/bali-honeymoon" class="tour-type-link">
+                            <div class="card tour-type-card">
+                                <div class="card-header">
+                                    <div class="header-img">
+                                        <img src="https://www.way4travels.com/storage/315/01J916Q7CFDXFKQTH4KN14WVZ3.png"
+                                            alt="" width="40">
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    Bali Honeymoon
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+
+
+    <!-- Scroll Up  -->
+    <div class="progressParent" id="back-top">
+        <svg class="backCircle svg-inner" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"
+                style="transition: stroke-dashoffset 10ms linear; stroke-dasharray: 307.919, 307.919; stroke-dashoffset: 228.787;">
+            </path>
+        </svg>
+    </div>
+    <!-- Add an search-overlay element -->
+    <div class="search-overlay"></div>
+    <!-- jquery-->
+
+    <!-- Login Modal -->
+    <!-- <div class="modal fade" id="loginBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="loginBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form class="modal-content" action="https://www.way4travels.com/login" method="post">
+                <input type="hidden" name="_token" value="ncnjK3GpUKsbLuFZ1Ap149vWu193fVipcO7CXxA9" autocomplete="off">                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="loginBackdropLabel">Login</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body bg-white">
+                    <div class="position-relative contact-form mb-24">
+                        <label class="contact-label">Email </label>
+                        <input class="form-control contact-input" type="email" name="email" value="" placeholder="Enter Your Email">
+                    </div>
+
+                    <div class="contact-form mb-24">
+                        <div class="position-relative ">
+                            <div class="d-flex justify-content-between aligin-items-center">
+                                <label class="contact-label">Password</label>
+                                <a href="https://www.way4travels.com/forgot-password"><span class="text-primary text-15"> Forgot
+                                        password? </span></a>
+                            </div>
+                            <input type="password" class="form-control contact-input password-input"
+                                id="txtPasswordLogin" name="password" placeholder="Enter Password">
+                            <i class="toggle-password ri-eye-line"></i>
+                        </div>
+                    </div>
+                    <div class="login-footer">
+                        <div class="create-account">
+                            <p>
+                                Don’t have an account?
+                                <a href="https://www.way4travels.com/register">
+                                    <span class="text-primary">Register</span>
+                                </a>
+                            </p>
+                        </div>
+                        <a href="https://www.way4travels.com/auth/google"
+                            class="login-btn d-flex align-items-center justify-content-center gap-10">
+                            <img src="/assets/images/icon/google-icon.png" alt="img" class="m-0">
+                            <span> Login with Google</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </div>
+            </form>
+        </div>
+    </div> -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.js"
+        integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    <script src="https://www.way4travels.com/assets/js/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.co/gsap@3/dist/gsap.min.js"></script>
+    <!-- Plugin -->
+    <script src="https://www.way4travels.com/assets/js/plugin.js"></script>
+    <!-- Main js-->
+    <!-- <script src="https://www.way4travels.com/assets/js/main.js"></script>
+    <script src="https://www.way4travels.com/assets/js/gsap.js"></script>
+    <script src="https://www.way4travels.com/assets/js/custom.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> -->
+
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+
+
+      <!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+ <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+
+
+
+
+    <script>
+
+        // Firebase config
+        const firebaseConfig = {
+            apiKey: "AIzaSyA77UnI7njc3Lyg2P2XUjMjYpCJEGQ0BgQ",
+            authDomain: "travenzo.firebaseapp.com",
+            databaseURL: "https://travenzo-default-rtdb.firebaseio.com",
+            projectId: "travenzo",
+            storageBucket: "travenzo.appspot.com",
+            messagingSenderId: "284571894827",
+            appId: "1:284571894827:web:25457cc673c3659a97566e"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+        const todosRef = db.ref('packages');
+        const hotelRef = db.ref('hotels');
+        const flightsRef = db.ref('flights');
+        const tripTypesRef = db.ref('tripTypes');
+
+
+        // Function to check if user is logged in (based on your session system)
+function isUserLoggedIn() {
+    const sessionId = getCookie('sessionId');
+    return sessionId !== null;
+}
+
+// Function to get user email from session
+function getUserEmail() {
+    return new Promise((resolve) => {
+        const sessionId = getCookie('sessionId');
+        
+        if (sessionId) {
+            // Check if session is valid in Firebase
+            firebase.database().ref('activeSessions/' + sessionId).once('value')
+                .then((snapshot) => {
+                    if (snapshot.exists()) {
+                        const sessionData = snapshot.val();
+                        resolve(sessionData.email);
+                    } else {
+                        resolve(null);
+                    }
+                })
+                .catch((error) => {
+                    console.error('Error checking session:', error);
+                    resolve(null);
+                });
+        } else {
+            resolve(null);
+        }
+    });
+}
+
+
+
+        const cityOptions = {
+            "Andhra Pradesh": ["Hyderabad", "Visakhapatnam", "Vijayawada", "Guntur", "Tirupati", "Kadapa", "Anantapur", "Eluru", "Srikakulam"],
+            "Arunachal Pradesh": ["Itanagar", "Pasighat", "Tawang"],
+            "Assam": ["Guwahati", "Dibrugarh", "Tezpur", "Silchar", "Sivasagar"],
+            "Bihar": ["Patna", "Gaya", "Darbhanga", "Bhagalpur", "Bihar Sharif", "Bodh Gaya", "Muzaffarpur"],
+            "Chhattisgarh": ["Raipur", "Bilaspur", "Durg", "Bhilai", "Ambikapur", "Rajnandgaon"],
+            "Goa": ["Panaji", "Madgaon", "Vasco-da-Gama", "Mapusa", "Margao"],
+            "Gujarat": ["Ahmedabad", "Surat", "Rajkot", "Vadodara", "Bhuj", "Bhavnagar", "Junagadh", "Gandhinagar"],
+            "Haryana": ["Chandigarh", "Faridabad", "Gurgaon", "Hisar", "Panipat", "Sonipat"],
+            "Himachal Pradesh": ["Shimla", "Dharamshala", "Mandi", "Kullu", "Chamba", "Una", "Bilaspur"],
+            "Jharkhand": ["Ranchi", "Jamshedpur", "Bokaro", "Dhanbad", "Hazaribagh", "Deoghar"],
+            "Karnataka": ["Bengaluru", "Mysore", "Mangalore", "Hubli-Dharwad", "Belgaum", "Davangere"],
+            "Kerala": ["Thiruvananthapuram", "Kochi", "Kozhikode", "Thrissur", "Malappuram", "Kollam", "Kannur"],
+            "Madhya Pradesh": ["Bhopal", "Indore", "Gwalior", "Jabalpur", "Ujjain", "Sagar"],
+            "Maharashtra": ["Mumbai", "Pune", "Nagpur", "Nashik", "Aurangabad", "Solapur"],
+            "Manipur": ["Imphal", "Bishnupur", "Ukhrul", "Tamenglong", "Chandel"],
+            "Meghalaya": ["Shillong", "Cherrapunji", "Tura", "Jowai", "Baghmara"],
+            "Mizoram": ["Aizawl", "Lunglei", "Serchhip", "Champhai", "Mamit"],
+            "Nagaland": ["Kohima", "Mokokchung", "Zunheboto", "Tuensang", "Phek"],
+            "Odisha": ["Bhubaneswar", "Cuttack", "Rourkela", "Brahmapur", "Puri", "Sambalpur"],
+            "Punjab": ["Chandigarh", "Amritsar", "Jalandhar", "Ludhiana", "Patiala"],
+            "Rajasthan": ["Jaipur", "Jodhpur", "Udaipur", "Bikaner", "Ajmer"],
+            "Sikkim": ["Gangtok", "Namchi", "Mangan", "Gyalshing"],
+            "Tamil Nadu": ["Chennai", "Coimbatore", "Madurai", "Tiruchirappalli", "Erode", "Vellore"],
+            "Telangana": ["Hyderabad", "Warangal", "Nizamabad", "Karimnagar", "Khammam"],
+            "Tripura": ["Agartala", "Amarpur", "Kumarghat", "Udaipur", "Gakulnagar"],
+            "Uttar Pradesh": ["Lucknow", "Kanpur", "Varanasi", "Agra", "Allahabad", "Noida"],
+            "Uttarakhand": ["Dehradun", "Haridwar", "Rishikesh", "Roorkee", "Haldwani"],
+            "West Bengal": ["Kolkata", "Asansol", "Siliguri", "Howrah", "Durgapur", "Darjeeling"],
+            "Andaman and Nicobar Islands": ["Port Blair"],
+            "Chandigarh": ["Chandigarh"],
+            "Dadra and Nagar Haveli and Daman and Diu": ["Daman", "Diu", "Silvassa"],
+            "NCT of Delhi": ["New Delhi", "Delhi"],
+            "Jammu and Kashmir": ["Srinagar", "Jammu", "Anantnag", "Baramula", "Rajouri"],
+            "Ladakh": ["Leh", "Kargil"],
+            "Lakshadweep": ["Kavaratti"],
+            "Puducherry": ["Puducherry", "Auroville"]
+        };
+
+        function updateCities() {
+            const state = document.getElementById("hotel-state").value;
+            const citySelect = document.getElementById("hotel-destination");
+            const options = cityOptions[state] || [];
+            citySelect.innerHTML = '<option value="">Select City</option>';
+            options.forEach(c => {
+                const opt = document.createElement("option");
+                opt.value = c;
+                opt.text = c;
+                citySelect.appendChild(opt);
+
+            });
+        }
+
+       function logCity() {
+        const city = document.getElementById("hotel-destination").value;
+        const dynamichotel = document.getElementById("dynamichotel");
+
+        hotelRef.on('value', snapshot => {
+            dynamichotel.innerHTML = "";
+            const data = snapshot.val();
+
+            if (data) {
+                let hashotel = false;
+
+                Object.entries(data).forEach(([id, todo]) => {
+                    if (todo.location.city === city) {
+                        hashotel = true;
+
+                        const box = document.createElement('div');
+                        box.className =
+                            'hotel-item p-2 hover:bg-gray-100 cursor-pointer transition-colors border-b border-gray-200 last:border-b-0';
+
+                        box.innerHTML = `
+                            <div class="flex items-start gap-3">
+                                <div style="width: 50px; height: 50px; border-radius: 5px; overflow: hidden;">
+                                    <img src="${todo.imageUrl}" alt="hotel image" 
+                                         style="width: 100%; height: 100%; object-fit: cover; border-radius: 5px;">
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h6 class="text-sm font-semibold text-gray-900 truncate">${todo.hotelName}</h6>
+                                    <p class="text-xs text-gray-500">${todo.location.city}, ${todo.location.state}</p>
+                                    <div class="mt-1 flex items-center">
+                                        <span class="text-yellow-500 text-xs" style="color: gold;">
+                                            ${'★'.repeat(Math.floor(todo.starRating))}${'☆'.repeat(5 - Math.floor(todo.starRating))}
+                                        </span>
+                                        &nbsp;<span class="text-xs text-gray-500 ml-1">${todo.starRating} rating</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+
+                        // 👇 On click -> put hotel name in input + hidden field
+                        box.addEventListener("click", () => {
+                            document.getElementById("hotel-search").value = todo.hotelName;
+                            document.getElementById("selected-hotel").value = todo.hotelName;
+                            dynamichotel.innerHTML = ""; // hide dropdown after select
+                        });
+
+                        dynamichotel.appendChild(box);
+                    }
+                });
+
+                if (!hashotel) {
+                    dynamichotel.innerHTML = "<div class='p-2 text-center text-gray-400'>No hotel found!</div>";
+                }
+
+            } else {
+                dynamichotel.innerHTML = "<div class='p-2 text-center text-gray-400'>No hotels yet!</div>";
+                console.log("not found ");
+            }
+        });
+    }
+
+
+
+
+        const dynflights = () => {
+            const fromairport = document.getElementById("from-airport").value;
+            const toairport = document.getElementById("to-airport").value;
+            const dropdownMenu = document.getElementById("dropdownMenu");
+
+            flightsRef.on("value", snapshot => {
+                dropdownMenu.innerHTML = "";
+                const data = snapshot.val();
+
+                if (data) {
+                    let hasflight = false;
+
+                    Object.entries(data).forEach(([id, flight]) => {
+                        if (flight.departureAirport === fromairport && flight.arrivalAirport === toairport) {
+                            hasflight = true;
+
+
+
+                            function getAirportName(code) {
+                                let place = "";
+                                switch (code) {
+                                    case "DEL": place = "Delhi (DEL)"; break;
+                                    case "BOM": place = "Mumbai (BOM)"; break;
+                                    case "BLR": place = "Bengaluru (BLR)"; break;
+                                    case "CCU": place = "Kolkata (CCU)"; break;
+                                    case "MAA": place = "Chennai (MAA)"; break;
+                                    case "HYD": place = "Hyderabad (HYD)"; break;
+                                    case "AMD": place = "Ahmedabad (AMD)"; break;
+                                    case "GOI": place = "Goa (GOI)"; break;
+                                    case "COK": place = "Cochin (COK)"; break;
+                                    case "TRV": place = "Thiruvananthapuram (TRV)"; break;
+                                    case "CCJ": place = "Calicut (CCJ)"; break;
+                                    case "ATQ": place = "Amritsar (ATQ)"; break;
+                                    case "LKO": place = "Lucknow (LKO)"; break;
+                                    case "VTZ": place = "Visakhapatnam (VTZ)"; break;
+                                    case "CNN": place = "Kannur (CNN)"; break;
+                                    case "STV": place = "Surat (STV)"; break;
+                                    case "PNQ": place = "Pune (PNQ)"; break;
+                                    case "IXM": place = "Madurai (IXM)"; break;
+                                    case "IXE": place = "Mangalore (IXE)"; break;
+                                    case "CJB": place = "Coimbatore (CJB)"; break;
+                                    case "KUF": place = "Kushinagar (KUF)"; break;
+                                    case "IXZ": place = "Port Blair (IXZ)"; break;
+                                    case "SXR": place = "Srinagar (SXR)"; break;
+                                    default: place = "Unknown Airport";
+                                }
+                                return place;
+                            }
+
+
+                            const fromPlace = getAirportName(fromairport);
+                            const toPlace = getAirportName(toairport);
+
+
+
+                            ////-------------------------time---------------------
+                            // Example arrivalTime from Firebase
+                            let departuretime = flight.departureTime;
+                            let arrivaltime = flight.arrivalTime;
+
+                            // Convert to Date object
+                            let date = new Date(departuretime);
+                            let date2 = new Date(arrivaltime);
+
+                            // Format to 12-hour time with AM/PM
+                            let departtime = date.toLocaleTimeString([], {
+                                hour: '2-digit',
+                                minute: '2-digit',
+                                hour12: true
+                            });
+
+                            let arrivetime = date2.toLocaleTimeString([], {
+                                hour: '2-digit',
+                                minute: '2-digit',
+                                hour12: true
+                            });
+
+
+                            ////-------------------------time---------------------
+
+
+
+                            console.log(flight.airline);
+
+                            const box = document.createElement('div');
+                            box.className = "";
+
+                            box.innerHTML = `<div id="dyflight" data-id="dyflightname" style="padding:12px; display:flex; align-items:center; gap:12px; cursor:pointer;"
+                    onmouseover="this.style.background='#f3f4f6'"
+                    onmouseout="this.style.background='white'">
+                    <img src="${flight.imageUrl}"
+                        alt="flight"
+                        style="width:48px; height:48px; object-fit:contain;">
+                    <div style="flex:1;">
+                        <p style="font-weight:600; color:#1f2937; margin:0;">
+                        ${flight.flightNumber}
+                            - ${flight.airline}</p>
+                        <p style="font-size:14px; color:#4b5563; margin:2px 0;">
+                        ${fromPlace} ➝ ${toPlace}</p>
+                        <p style="font-size:14px; color:#4b5563; margin:0;">
+                            Departure: ${departtime} | Arrival: ${arrivetime}</p>
+                    </div>
+                    <p style="font-weight:700; color:#4f46e5; margin:0;">
+                        ${new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(flight.price)}
+                    </p>
+                </div>`;
+
+                            // ✅ add click event for selection
+                            box.querySelector("#dyflight").addEventListener("click", () => {
+                                dropdownButton.querySelector("span").textContent = `${flight.flightNumber} - ${flight.airline}`;
+                                dropdownMenu.style.display = "none"; // close dropdown
+                            });
+
+                            dropdownMenu.appendChild(box);
+
+                        }
+                    });
+
+                    if (!hasflight) {
+                        dropdownMenu.innerHTML = "<div class='text-center text-gray-400'>No flight found!</div>";
+                        console.log("not found");
+                    }
+
+                } else {
+
+                }
+
+
+
+            });
+
+            // yahan 
+        }
+
+
+
+
+
+        // yahan
+    </script>
+
+
+
+<script>
+
+  // Function to save booking
+async  function bookTour() {
+    const tripType = document.getElementById("tourdestinationtriptype").value;
+    const destination = document.getElementById("tourdestination").value;
+    const startDate = document.getElementById("tour-start-date").value;
+    const endDate = document.getElementById("tour-end-date").value;
+    const adults = document.getElementById("tour-adults").value;
+    const children = document.getElementById("tour-children").value;
+    const accommodation = document.getElementById("tour-accommodation").value;
+    const mealPlan = document.getElementById("tour-meal-plan").value;
+
+
+     if (!isUserLoggedIn()) {
+            // Redirect to register page if not logged in
+            Swal.fire({
+                icon: 'warning',
+                title: 'Authentication Required',
+                text: 'Please log in or register to book this package.',
+                confirmButtonText: 'OK'
+            }).then(() => {
+                window.location.href = 'register.html';
+            });
+            return;
+        }
+
+          // Get user email from session
+        const userEmail = await getUserEmail();
+        
+        
+        
+        if (!userEmail) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Session Expired',
+                text: 'Your session has expired. Please log in again.',
+                confirmButtonText: 'OK'
+            }).then(() => {
+                window.location.href = 'register.html';
+            });
+            return;
+        }
+
+
+    if (tripType === "null" || destination === "null") {
+      alert("Please select trip type and destination.");
+      return;
+    }
+
+     if (!startDate || !endDate) {
+      alert("Please select both start and end dates.");
+      return;
+    }
+
+    if (new Date(endDate) < new Date(startDate)) {
+      alert("End date cannot be earlier than start date.");
+      return;
+    }
+
+    const bookingData = {
+      userEmail: userEmail,
+      packageId: "",
+      tripType,
+      packageName: destination,
+      startDate,
+      endDate,
+      adults,
+      children,
+      accommodation,
+      mealPlan,
+      status: "pending",
+      bookingDate: new Date().toISOString()
+    };
+
+       // Push data into "book_tour"
+    db.ref("book_tour").push(bookingData)
+      .then(() => {
+        alert("Tour booked successfully!");
+        // Optionally reset form fields after booking
+        document.querySelector("#tourdestinationtriptype").value = "null";
+        document.querySelector("#tourdestination").value = "null";
+        document.querySelector("#tour-start-date").value = "";
+        document.querySelector("#tour-end-date").value = "";
+        document.querySelector("#tour-adults").value = "1";
+        document.querySelector("#tour-children").value = "0";
+        document.querySelector("#tour-accommodation").value = "3star";
+        document.querySelector("#tour-meal-plan").value = "breakfast";
+      })
+      .catch((error) => {
+        console.error("Error saving data: ", error);
+      });
+  }
+
+  // Attach event
+  document.querySelector("#booktourbtn").addEventListener("click", bookTour);
+</script>
+
+
+
+    <script>
+        function loadComponent(url, containerId, callback) {
+            fetch(url)
+                .then(response => response.text())
+                .then(html => {
+                    const container = document.getElementById(containerId);
+                    container.innerHTML = html;
+
+                    // Execute any inline scripts inside the loaded HTML
+                    const scripts = container.querySelectorAll('script');
+                    scripts.forEach(oldScript => {
+                        const newScript = document.createElement('script');
+                        if (oldScript.src) {
+                            newScript.src = oldScript.src;
+                        } else {
+                            newScript.textContent = oldScript.textContent;
+                        }
+                        document.body.appendChild(newScript);
+                    });
+
+                    // Run callback after component is injected
+                    if (callback) callback();
+                })
+                .catch(error => console.error(`Error loading ${url}:`, error));
+        }
+
+        // Load header and THEN initialize Firebase logic
+        loadComponent('header.html', 'header', () => {
+            // ✅ Firebase logic ONLY runs after header is loaded and #internationaltrip exists
+
+
+
+            const internationaltrip = document.getElementById('internationaltrip');
+            const indiantrip = document.getElementById('indiantrip');
+            const tourdestinationtriptype = document.getElementById('tourdestinationtriptype');
+
+            if (!internationaltrip || !indiantrip) {
+                console.error("#trip not found after header load.");
+                return;
+            }
+
+            // Load Todos from Firebase
+            todosRef.on('value', snapshot => {
+                internationaltrip.innerHTML = "";
+                indiantrip.innerHTML = "";
+                const data = snapshot.val();
+
+                if (data) {
+                    let hasInternationalTrip = false;
+                    let hasIndianTrip = false;
+                    let hasTourDestinationTripType = false;
+
+
+                    Object.entries(data).forEach(([id, todo]) => {
+                        if (todo.tripTypeName === "international trip" && todo.status === "active") {
+                            hasInternationalTrip = true;
+
+                            const li = document.createElement('li');
+                            li.className = "flex justify-between items-center bg-gray-50 p-1 rounded";
+                            li.innerHTML = `<a href="tour.html?id=${encodeURIComponent(id)}">${todo.name}</a>`;
+                            internationaltrip.appendChild(li);
+                        } else if (todo.tripTypeName === "indian trip" && todo.status === "active") {
+                            hasIndianTrip = true;
+
+                            const li = document.createElement('li');
+                            li.className = "flex justify-between items-center bg-gray-50 p-1 rounded";
+                            li.innerHTML = `<a href="tour.html?id=${encodeURIComponent(id)}">${todo.name}</a>`;
+                            indiantrip.appendChild(li);
+                        }
+
+                       
+                    });
+
+                    if (!hasInternationalTrip) {
+                        internationaltrip.innerHTML = "<li class='text-center text-gray-400'>No international trips found!</li>";
+                    }
+
+                    if (!hasIndianTrip) {
+                        indiantrip.innerHTML = "<li class='text-center text-gray-400'>No indian trips found!</li>";
+                    }
+
+                } else {
+                    internationaltrip.innerHTML = "<li class='text-center text-gray-400'>No tasks yet!</li>";
+                    indiantrip.innerHTML = "<li class='text-center text-gray-400'>No tasks yet!</li>";
+                }
+            });
+
+
+            tripTypesRef.on('value', snapshot => {
+                tourdestinationtriptype.innerHTML = '<option value="">Select Trip Type</option>';
+                const data = snapshot.val();
+
+                if (data) {
+                    Object.entries(data).forEach(([id, tripType]) => {
+                        const option = document.createElement('option');
+                        option.value = tripType.name;
+                        option.textContent = tripType.name;
+                        tourdestinationtriptype.appendChild(option);
+                    });
+                } else {
+                    tourdestinationtriptype.innerHTML = '<option value="">No trip types yet!</option>';
+                }
+            });
+
+        });
+
+        // Load footer (no Firebase logic needed here)
+        loadComponent('footer.html', 'footer');
+
+
+
+
+        const tourdestination = document.getElementById("tourdestination");
+
+
+        const logTourType = () => {
+            const triptype = document.getElementById("tourdestinationtriptype").value;
+            tourdestination.innerHTML = '<option value="">Select destination...</option>';
+
+            todosRef.on('value', snapshot => {
+                const data = snapshot.val();
+
+                if (data) {
+                    let hasDestination = false;
+
+                    Object.entries(data).forEach(([id, todo]) => {
+                        if (todo.tripTypeName === triptype) {
+                            hasDestination = true;
+
+                            const option = document.createElement("option");
+                            option.value = todo.name;
+                            option.text = todo.name;
+                            tourdestination.appendChild(option);
+                        }
+                    });
+
+                    if (!hasDestination) {
+                        tourdestination.innerHTML = "<option value=''>No destination found!</option>";
+                    }
+
+                } else {
+                    tourdestination.innerHTML = "<option value=''>No trips yet!</option>";
+                    console.log("not found ");
+                }
+            });
+        };
+    </script>
+
+
+    <script>
+        const button = document.getElementById("dropdownButton");
+        const menu = document.getElementById("dropdownMenu");
+
+        button.addEventListener("click", () => {
+            menu.style.display = (menu.style.display === "none" || menu.style.display === "") ? "block" : "none";
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!button.contains(e.target) && !menu.contains(e.target)) {
+                menu.style.display = "none";
+            }
+        });
+    </script>
+
+
+
+
+
+
+    <!-- <script>
+document.addEventListener('DOMContentLoaded', function() {
+    const hotels = [
+        {
+            id: 1,
+            name: "Grand Plaza Hotel",
+            location: "New York, USA",
+            rating: 4.5,
+            image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-1.2.1&auto=format&fit=crop&w=50&h=30"
+        },
+        {
+            id: 2,
+            name: "Sunset Resort",
+            location: "Miami, USA",
+            rating: 4.8,
+            image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=50&h=30"
+        },
+        {
+            id: 3,
+            name: "Mountain View Lodge",
+            location: "Denver, USA",
+            rating: 4.2,
+            image: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=50&h=30"
+        },
+        {
+            id: 4,
+            name: "Beachside Villas",
+            location: "San Diego, USA",
+            rating: 4.7,
+            image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=50&h=30"
+        }
+    ];
+
+    const searchInput = document.getElementById('hotel-search');
+    const dropdown = document.getElementById('hotel-dropdown');
+    const selectedHotel = document.getElementById('selected-hotel');
+
+    // Show dropdown when input is focused
+    searchInput.addEventListener('focus', function() {
+        dropdown.classList.remove('hidden');
+        filterHotels();
+    });
+
+    // Hide dropdown when clicking outside
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.form-group')) {
+            dropdown.classList.add('hidden');
+        }
+    });
+
+    // Filter hotels based on search input
+    searchInput.addEventListener('input', function() {
+        filterHotels();
+    });
+
+    // Select hotel when clicked
+    dropdown.addEventListener('click', function(e) {
+        const hotelItem = e.target.closest('.hotel-item');
+        if (hotelItem) {
+            const hotelId = hotelItem.dataset.id;
+            const hotel = hotels.find(h => h.id == hotelId);
+            
+            searchInput.value = hotel.name;
+            selectedHotel.value = hotelId;
+            dropdown.classList.add('hidden');
+        }
+    });
+
+    function filterHotels() {
+        const searchTerm = searchInput.value.toLowerCase();
+        let filteredHotels = hotels;
+        
+        if (searchTerm) {
+            filteredHotels = hotels.filter(hotel => 
+                hotel.name.toLowerCase().includes(searchTerm) || 
+                hotel.location.toLowerCase().includes(searchTerm)
+            );
+        }
+        
+        renderHotels(filteredHotels);
+    }
+
+    function renderHotels(hotelsToRender) {
+        const dropdownContent = document.createElement('div');
+        dropdownContent.className = 'space-y-1';
+        
+        if (hotelsToRender.length === 0) {
+            dropdownContent.innerHTML = '<div class="p-4 text-gray-500 text-sm text-center">No hotels found</div>';
+            dropdown.innerHTML = '';
+            dropdown.appendChild(dropdownContent);
+            return;
+        }
+        
+        hotelsToRender.forEach(hotel => {
+            const hotelElement = document.createElement('div');
+            hotelElement.className = 'hotel-item p-2 hover:bg-gray-50 cursor-pointer transition-colors border-b border-gray-100 last:border-b-0';
+            hotelElement.dataset.id = hotel.id;
+            
+            hotelElement.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <div class="flex-shrink-0 w-16 h-16 rounded-md overflow-hidden">
+                        <img src="${hotel.image}" alt="${hotel.name}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h6 class="text-sm font-semibold text-gray-900 truncate">${hotel.name}</h6>
+                        <p class="text-xs text-gray-500">${hotel.location}</p>
+                        <div class="mt-1 flex items-center">
+                            <span class="text-yellow-500 text-xs">${'★'.repeat(Math.floor(hotel.rating))}${'☆'.repeat(5 - Math.floor(hotel.rating))}</span>
+                            <span class="text-xs text-gray-500 ml-1">(${hotel.rating})</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            dropdownContent.appendChild(hotelElement);
+        });
+        
+        dropdown.innerHTML = '';
+        dropdown.appendChild(dropdownContent);
+    }
+});
+</script> -->
+
+    <!-- yahan -->
+
+
+
+
+
+
+<script>
+ 
+
+  // Save booking function
+async  function saveBooking() {
+    const from = document.getElementById("from-airport").value;
+    const to = document.getElementById("to-airport").value;
+    const departureDate = document.getElementById("departure-date").value;
+    const returnDate = document.getElementById("return-date").value;
+    const passengers = document.getElementById("passengers").value;
+    const flightClass = document.getElementById("flight-class").value;
+    const selectedFlight = document.querySelector("#dropdownButton span").innerText;
+
+    
+
+
+     if (!isUserLoggedIn()) {
+            // Redirect to register page if not logged in
+            Swal.fire({
+                icon: 'warning',
+                title: 'Authentication Required',
+                text: 'Please log in or register to book this package.',
+                confirmButtonText: 'OK'
+            }).then(() => {
+                window.location.href = 'register.html';
+            });
+            return;
+        }
+
+          // Get user email from session
+        const userEmail = await getUserEmail();
+        
+        
+        
+        if (!userEmail) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Session Expired',
+                text: 'Your session has expired. Please log in again.',
+                confirmButtonText: 'OK'
+            }).then(() => {
+                window.location.href = 'register.html';
+            });
+            return;
+        }
+
+
+        // Validation
+    if (!from) return alert("Please select departure airport.");
+    if (!to) return alert("Please select arrival airport.");
+    if (from === to) return alert("From and To airports cannot be the same.");
+    if (!departureDate) return alert("Please select departure date.");
+    if (!returnDate) return alert("Please select return date.");
+    if (new Date(returnDate) < new Date(departureDate)) return alert("Return date cannot be earlier than departure date.");
+    if (!passengers) return alert("Please select number of passengers.");
+    if (!flightClass) return alert("Please select flight class.");
+    if (!selectedFlight || selectedFlight === "Select a flight...") return alert("Please select a flight.");
+
+    // Data object
+    const data = {
+        userEmail: userEmail,
+      from,
+      to,
+      departureDate,
+      returnDate,
+      passengers,
+      flightClass,
+      selectedFlight,
+      status: "pending",
+      bookedAt: new Date().toISOString()
+    };
+
+    // Push data to "book_flight"
+    db.ref("book_flight").push(data)
+      .then(() => {
+        alert("✅ Booking saved successfully!");
+        clearForm();
+      })
+      .catch(err => {
+        console.error("❌ Error:", err);
+        alert("Something went wrong!");
+      });
+  }
+
+  // Clear form after save
+  function clearForm() {
+    document.getElementById("from-airport").selectedIndex = 0;
+    document.getElementById("to-airport").selectedIndex = 0;
+    document.getElementById("departure-date").value = "";
+    document.getElementById("return-date").value = "";
+    document.getElementById("passengers").selectedIndex = 0;
+    document.getElementById("flight-class").selectedIndex = 0;
+    document.querySelector("#dropdownButton span").innerText = "Select a flight...";
+  }
+
+  // Attach click event to Book Now button
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelector(".btn-secondary-lg").addEventListener("click", saveBooking);
+  });
+</script>
+
+
+<script>
+   async function saveHotelBooking() {
+
+        const state = document.getElementById("hotel-state").value;
+        const city = document.getElementById("hotel-destination").value;
+        const checkin = document.getElementById("checkin-date").value;
+        const checkout = document.getElementById("checkout-date").value;
+        const rating = document.getElementById("hotel-rating").value;
+        const guests = document.getElementById("hotel-guests").value;
+        const rooms = document.getElementById("hotel-rooms").value;
+        const hotel = document.getElementById("selected-hotel").value;
+
+       
+
+      
+
+
+        if (!isUserLoggedIn()) {
+            // Redirect to register page if not logged in
+            Swal.fire({
+                icon: 'warning',
+                title: 'Authentication Required',
+                text: 'Please log in or register to book this package.',
+                confirmButtonText: 'OK'
+            }).then(() => {
+                window.location.href = 'register.html';
+            });
+            return;
+        }
+
+          // Get user email from session
+        const userEmail = await getUserEmail();
+        
+        
+        
+        if (!userEmail) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Session Expired',
+                text: 'Your session has expired. Please log in again.',
+                confirmButtonText: 'OK'
+            }).then(() => {
+                window.location.href = 'register.html';
+            });
+            return;
+        }
+
+          // ✅ Basic validation
+        if (!state || !city || !checkin || !checkout || !hotel) {
+            alert("⚠️ Please fill all required fields before saving.");
+            return;
+        }
+
+
+        // Generate unique key for each booking
+        const newBookingRef = db.ref("book_hotel").push();
+
+        newBookingRef.set({
+            userEmail: userEmail,
+            state: state,
+            city: city,
+            checkin_date: checkin,
+            checkout_date: checkout,
+            star_rating: rating,
+            guests: guests,
+            rooms: rooms,
+            hotel: hotel,
+            status: "pending",
+            created_at: new Date().toISOString()
+        }).then(() => {
+            alert("✅ Hotel booking data saved successfully!");
+        }).catch((error) => {
+            alert("❌ Error saving data: " + error.message);
+            console.error("Error:", error);
+        });
+    }
+</script>
+
+
+
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans overflow-hidden">
+    <!-- Sidebar will be inserted here by JavaScript -->
+    
+    <!-- Main Content -->
+    <div class="flex-1 md:ml-64 flex flex-col h-screen overflow-hidden">
+      
+
+        <!-- Rest of your index.html content remains the same -->
+        <!-- ... -->
+
+         <!-- Scrollable Main Content Area -->
+            <main class="flex-1 overflow-y-auto p-6 custom-scrollbar">
+                <!-- Welcome Banner -->
+                <div class="bg-gradient-to-r from-primary-500 to-primary-700 rounded-xl p-6 text-white mb-6">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                        <div>
+                            <h2 class="text-2xl font-bold mb-2">Welcome back, Sarah!</h2>
+                            <p class="opacity-90">Here's what's happening with your store today.</p>
+                        </div>
+                        <div class="mt-4 md:mt-0 flex space-x-3">
+                            <button class="px-4 py-2 bg-white text-primary-600 rounded-lg font-medium hover:bg-opacity-90 transition">
+                                <i class="fas fa-plus mr-2"></i> New Order
+                            </button>
+                            <button class="px-4 py-2 bg-white bg-opacity-20 rounded-lg font-medium hover:bg-opacity-30 transition">
+                                <i class="fas fa-cog mr-2"></i> Settings
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                    <div class="card-hover bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm font-medium">Total Users</p>
+                                <h3 class="text-2xl font-bold mt-1" id="totalUsers">2,420</h3>
+                                <p class="text-green-500 text-sm mt-2">
+                                    <i class="fas fa-arrow-up mr-1"></i> <span id="userGrowth">12.5%</span> from last month
+                                </p>
+                            </div>
+                            <div class="bg-primary-50 p-3 rounded-lg text-primary-600">
+                                <i class="fas fa-users text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-hover bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm font-medium">Total Orders</p>
+                                <h3 class="text-2xl font-bold mt-1" id="totalOrders">1,210</h3>
+                                <p class="text-green-500 text-sm mt-2">
+                                    <i class="fas fa-arrow-up mr-1"></i> <span id="orderGrowth">8.3%</span> from last month
+                                </p>
+                            </div>
+                            <div class="bg-green-50 p-3 rounded-lg text-green-600">
+                                <i class="fas fa-shopping-bag text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-hover bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm font-medium">Revenue</p>
+                                <h3 class="text-2xl font-bold mt-1" id="totalRevenue">$32,450</h3>
+                                <p class="text-red-500 text-sm mt-2">
+                                    <i class="fas fa-arrow-down mr-1"></i> <span id="revenueChange">2.4%</span> from last month
+                                </p>
+                            </div>
+                            <div class="bg-purple-50 p-3 rounded-lg text-purple-600">
+                                <i class="fas fa-dollar-sign text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-hover bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm font-medium">Conversion</p>
+                                <h3 class="text-2xl font-bold mt-1" id="conversionRate">3.2%</h3>
+                                <p class="text-green-500 text-sm mt-2">
+                                    <i class="fas fa-arrow-up mr-1"></i> <span id="conversionChange">0.4%</span> from last month
+                                </p>
+                            </div>
+                            <div class="bg-yellow-50 p-3 rounded-lg text-yellow-600">
+                                <i class="fas fa-chart-line text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts and Tables Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                    <!-- Recent Orders -->
+                    <div class="lg:col-span-2 bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-semibold">Recent Orders</h3>
+                            <button class="text-primary-600 hover:text-primary-800 text-sm font-medium">
+                                View All
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Order ID</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Customer</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200" id="ordersTableBody">
+                                    <!-- Orders will be inserted here by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Activity Timeline -->
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-semibold">Recent Activity</h3>
+                            <button class="text-primary-600 hover:text-primary-800 text-sm font-medium">
+                                View All
+                            </button>
+                        </div>
+                        <div class="space-y-4 overflow-y-auto max-h-96 custom-scrollbar" id="activityTimeline">
+                            <!-- Activities will be inserted here by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Content to Demonstrate Scrolling -->
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 mb-6">
+                    <h3 class="text-lg font-semibold mb-4">Monthly Analytics</h3>
+                    <div class="h-64 bg-gray-50 rounded-lg flex items-center justify-center text-gray-400">
+                        [Chart Placeholder - Would display real data in production]
+                    </div>
+                </div>
+            </main>
+    </div>
+
+    <!-- Include the sidebar JavaScript -->
+    <script src="components/sidebar.js"></script>
+      <script src="components/header.js"></script>
+    
+    <!-- Your existing dashboard JavaScript -->
+    <script>
+        // Your existing dashboard JavaScript code
+        // Generate random data for demonstration
+        function generateRandomData() {
+              // Update stats cards with random data
+            const randomUsers = Math.floor(Math.random() * 5000) + 2000;
+            const randomOrders = Math.floor(Math.random() * 3000) + 1000;
+            const randomRevenue = Math.floor(Math.random() * 50000) + 20000;
+            const randomConversion = (Math.random() * 5 + 1).toFixed(1);
+            
+            document.getElementById('totalUsers').textContent = randomUsers.toLocaleString();
+            document.getElementById('totalOrders').textContent = randomOrders.toLocaleString();
+            document.getElementById('totalRevenue').textContent = '$' + randomRevenue.toLocaleString();
+            document.getElementById('conversionRate').textContent = randomConversion + '%';
+            
+            // Generate random growth/change percentages
+            const userGrowth = (Math.random() * 15).toFixed(1);
+            const orderGrowth = (Math.random() * 10).toFixed(1);
+            const revenueChange = (Math.random() > 0.5 ? '-' : '') + (Math.random() * 5).toFixed(1);
+            const conversionChange = (Math.random() * 1).toFixed(1);
+            
+            document.getElementById('userGrowth').textContent = userGrowth + '%';
+            document.getElementById('orderGrowth').textContent = orderGrowth + '%';
+            document.getElementById('revenueChange').textContent = revenueChange + '%';
+            document.getElementById('conversionChange').textContent = conversionChange + '%';
+            
+            // Update growth indicator colors
+            document.getElementById('revenueChange').parentElement.className = 
+                revenueChange.startsWith('-') ? 'text-red-500 text-sm mt-2' : 'text-green-500 text-sm mt-2';
+        }
+
+        // Generate sample orders
+        function generateSampleOrders() {
+            const orders = [
+                { id: '#ORD-1234', customer: 'John Smith', status: 'Completed', amount: '$125.00', date: 'Today, 10:45 AM' },
+                { id: '#ORD-1233', customer: 'Sarah Johnson', status: 'Processing', amount: '$89.99', date: 'Today, 09:30 AM' },
+                { id: '#ORD-1232', customer: 'Michael Brown', status: 'Shipped', amount: '$234.50', date: 'Yesterday, 3:20 PM' },
+                { id: '#ORD-1231', customer: 'Emily Davis', status: 'Cancelled', amount: '$56.99', date: 'Yesterday, 11:15 AM' },
+                { id: '#ORD-1230', customer: 'Robert Wilson', status: 'Completed', amount: '$189.00', date: 'Jul 28, 2023' },
+                { id: '#ORD-1229', customer: 'Jennifer Lee', status: 'Completed', amount: '$75.50', date: 'Jul 27, 2023' },
+                { id: '#ORD-1228', customer: 'David Miller', status: 'Shipped', amount: '$320.00', date: 'Jul 26, 2023' }
+            ];
+
+            const tableBody = document.getElementById('ordersTableBody');
+            tableBody.innerHTML = '';
+            
+            orders.forEach(order => {
+                let statusClass = '';
+                if (order.status === 'Completed') statusClass = 'bg-green-100 text-green-800';
+                else if (order.status === 'Processing') statusClass = 'bg-yellow-100 text-yellow-800';
+                else if (order.status === 'Shipped') statusClass = 'bg-blue-100 text-blue-800';
+                else if (order.status === 'Cancelled') statusClass = 'bg-red-100 text-red-800';
+                
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-gray-50';
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${order.id}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${order.customer}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${statusClass}">${order.status}</span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${order.amount}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${order.date}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Generate sample activities
+        function generateSampleActivities() {
+             const activities = [
+                { icon: 'fa-user-plus', color: 'primary', title: 'New user registered', description: 'John Smith - 2 hours ago' },
+                { icon: 'fa-shopping-cart', color: 'green', title: 'New order received', description: '#ORD-1235 - 4 hours ago' },
+                { icon: 'fa-truck', color: 'blue', title: 'Order shipped', description: '#ORD-1232 - 1 day ago' },
+                { icon: 'fa-comment', color: 'purple', title: 'New review received', description: 'Sarah Johnson - 2 days ago' },
+                { icon: 'fa-exclamation', color: 'yellow', title: 'System update required', description: '3 days ago' },
+                { icon: 'fa-user-edit', color: 'primary', title: 'Profile updated', description: 'Sarah Johnson - 3 days ago' },
+                { icon: 'fa-credit-card', color: 'green', title: 'Payment received', description: '#ORD-1228 - 4 days ago' }
+            ];
+
+            const timeline = document.getElementById('activityTimeline');
+            timeline.innerHTML = '';
+            
+            activities.forEach(activity => {
+                const activityEl = document.createElement('div');
+                activityEl.className = 'flex';
+                activityEl.innerHTML = `
+                    <div class="flex-shrink-0 mr-3">
+                        <div class="flex items-center justify-center h-8 w-8 rounded-full bg-${activity.color}-100 text-${activity.color}-600">
+                            <i class="fas ${activity.icon} text-sm"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium">${activity.title}</p>
+                        <p class="text-xs text-gray-500">${activity.description}</p>
+                    </div>
+                `;
+                timeline.appendChild(activityEl);
+            });
+        }
+
+        // Initialize the dashboard with sample data
+        document.addEventListener('DOMContentLoaded', () => {
+            generateRandomData();
+            generateSampleOrders();
+            generateSampleActivities();
+            
+            // Simulate data updates every 5 seconds
+            setInterval(generateRandomData, 5000);
+        });
+    </script>
+</body>
+</html>

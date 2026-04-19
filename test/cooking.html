@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travenzo - Coconut Cilantro Chicken and Rice</title>
+    <!-- <script src="https://cdn.tailwindcss.com"></script> -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Libre Franklin', sans-serif;
+        }
+        
+        .rating-star {
+            color: #4cafad;
+        }
+        
+        .recipe-tag {
+            background-color: #f0f9f9;
+            color: #4cafad;
+        }
+
+
+
+        .container {
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        @media (min-width: 768px) {
+            .container {
+                max-width: 720px;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 960px;
+            }
+        }
+        
+        @media (min-width: 1280px) {
+            .container {
+                max-width: 1200px;
+            }
+        }
+        
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .px-4 {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        
+        .py-8 {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+        
+        .max-w-6xl {
+            max-width: 72rem;
+        }
+        
+        .section-padding2 {
+            padding: 3rem 0;
+        }
+        
+        .mb-2 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .mb-4 {
+            margin-bottom: 1rem;
+        }
+        
+        .mb-6 {
+            margin-bottom: 1.5rem;
+        }
+        
+        .mb-8 {
+            margin-bottom: 2rem;
+        }
+        
+        .text-3xl {
+            font-size: 1.875rem;
+        }
+        
+        .text-2xl {
+            font-size: 1.5rem;
+        }
+        
+        .text-xl {
+            font-size: 1.25rem;
+        }
+        
+        .text-lg {
+            font-size: 1.125rem;
+        }
+        
+        .text-sm {
+            font-size: 0.875rem;
+        }
+        
+        .text-xs {
+            font-size: 0.75rem;
+        }
+        
+        .font-bold {
+            font-weight: 700;
+        }
+        
+        .font-medium {
+            font-weight: 500;
+        }
+        
+        .text-gray-600 {
+            color: #718096;
+        }
+        
+        .text-gray-500 {
+            color: #a0aec0;
+        }
+        
+        .text-gray-300 {
+            color: #e2e8f0;
+        }
+        
+        .flex {
+            display: flex;
+        }
+        
+        .items-center {
+            align-items: center;
+        }
+        
+        .items-start {
+            align-items: flex-start;
+        }
+        
+        .justify-between {
+            justify-content: space-between;
+        }
+        
+        .flex-wrap {
+            flex-wrap: wrap;
+        }
+        
+        .gap-2 {
+            gap: 0.5rem;
+        }
+        
+        .gap-4 {
+            gap: 1rem;
+        }
+        
+        .gap-6 {
+            gap: 1.5rem;
+        }
+        
+        .w-full {
+            width: 100%;
+        }
+        
+        .w-16 {
+            width: 4rem;
+        }
+        
+        .w-20 {
+            width: 5rem;
+        }
+        
+        .h-16 {
+            height: 4rem;
+        }
+        
+        .h-20 {
+            height: 5rem;
+        }
+        
+        .h-40 {
+            height: 10rem;
+        }
+        
+        .mr-1 {
+            margin-right: 0.25rem;
+        }
+        
+        .mr-2 {
+            margin-right: 0.5rem;
+        }
+        
+        .mr-3 {
+            margin-right: 0.75rem;
+        }
+        
+        .mr-4 {
+            margin-right: 1rem;
+        }
+        
+        .mx-2 {
+            margin-left: 0.5rem;
+            margin-right: 0.5rem;
+        }
+        
+        .border {
+            border-width: 1px;
+            border-style: solid;
+            border-color: #e2e8f0;
+        }
+        
+        .border-b {
+            border-bottom-width: 1px;
+            border-bottom-style: solid;
+            border-bottom-color: #e2e8f0;
+        }
+        
+        .border-b-2 {
+            border-bottom-width: 2px;
+            border-bottom-style: solid;
+            border-bottom-color: #e2e8f0;
+        }
+        
+        .border-t {
+            border-top-width: 1px;
+            border-top-style: solid;
+            border-top-color: #e2e8f0;
+        }
+        
+        .rounded {
+            border-radius: 0.25rem;
+        }
+        
+        .rounded-lg {
+            border-radius: 0.5rem;
+        }
+        
+        .rounded-full {
+            border-radius: 9999px;
+        }
+        
+        .bg-gray-50 {
+            background-color: #f7fafc;
+        }
+        
+        .bg-gray-200 {
+            background-color: #e2e8f0;
+        }
+        
+        .bg-gray-300 {
+            background-color: #cbd5e0;
+        }
+        
+        .bg-white {
+            background-color: #fff;
+        }
+        
+        .p-3 {
+            padding: 0.75rem;
+        }
+        
+        .p-6 {
+            padding: 1.5rem;
+        }
+        
+        .px-2 {
+            padding-left: 0.5rem;
+            padding-right: 0.5rem;
+        }
+        
+        .px-3 {
+            padding-left: 0.75rem;
+            padding-right: 0.75rem;
+        }
+        
+        .px-4 {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        
+        .py-1 {
+            padding-top: 0.25rem;
+            padding-bottom: 0.25rem;
+        }
+        
+        .py-2 {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+        
+        .py-4 {
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+        
+        .pb-2 {
+            padding-bottom: 0.5rem;
+        }
+        
+        .pb-4 {
+            padding-bottom: 1rem;
+        }
+        
+        .space-y-4 > * + * {
+            margin-top: 1rem;
+        }
+        
+        .space-y-6 > * + * {
+            margin-top: 1.5rem;
+        }
+        
+        .hover\:bg-\[\#3d8e8c\]:hover {
+            background-color: #3d8e8c;
+        }
+        
+        .hover\:underline:hover {
+            text-decoration: underline;
+        }
+        
+        .text-\[\#4cafad\] {
+            color: #4cafad;
+        }
+        
+        .bg-\[\#4cafad\] {
+            background-color: #4cafad;
+        }
+        
+        .text-white {
+            color: #fff;
+        }
+        
+        .recipe-tag {
+            background-color: #f1f8f8;
+            color: #4cafad;
+        }
+        
+        .rating-star {
+            color: #f6ad55;
+        }
+        
+        /* Responsive styles */
+        @media (min-width: 768px) {
+            .md\:flex {
+                display: flex;
+            }
+            
+            .md\:w-1\/3 {
+                width: 33.333333%;
+            }
+            
+            .md\:w-2\/3 {
+                width: 66.666667%;
+            }
+            
+            .md\:text-4xl {
+                font-size: 2.25rem;
+            }
+        }
+    </style>
+
+    <script>
+        const setTheme = (theme) => {
+            theme ??= localStorage.theme || "light";
+            document.documentElement.dataset.theme = theme;
+            localStorage.theme = theme;
+        };
+        setTheme();
+    </script>
+    <meta logo="./images/logo (1).png">
+    <meta white-logo="./images/logo (1).png">
+
+    <meta charset="UTF-8">
+
+    <!-- Title -->
+    <title>travenzogo</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" sizes="20x20" href="./images/logo (1).png">
+
+    <!-- Bootstrap CSS (Use local if available) -->
+    <!-- Replace if hosted locally, e.g., /assets/css/bootstrap.min.css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/remixicon.css">
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/plugin.css">
+
+    <!-- Main Style -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/main-style.css">
+    <link rel="stylesheet" type="text/css" href="./assets/css/custom.css">
+
+    <!-- Font Awesome (Replace if hosted locally) -->
+    <!-- Example of replacing: <link rel="stylesheet" href="/assets/css/fontawesome.min.css"> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+<body class="bg-white text-gray-800">
+    <!-- Header -->
+        <div id="header"></div>
+    <!-- Header -->
+
+    <!-- Recipe Content -->
+   <main class="container mx-auto px-4 py-8 max-w-6xl">
+
+        <section class="package-area section-padding2">
+            <div class="container" id="foodvideo"></div>
+        </section>
+
+        <!-- Recipe Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold mb-2" id="foodtitle"></h1>
+            <div class="flex items-center text-gray-600 mb-4">
+                <span>By <span id="foodchef"></span></span>
+                <span class="mx-2">•</span>
+                <span id="foodtime">Published Aug. 6, 2025</span>
+            </div>
+        </div>
+        
+        <div class="md:flex gap-8">
+            <!-- Left Column -->
+            <div class="md:w-2/3">
+                <!-- Ingredients -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold mb-4 border-b pb-2">INGREDIENTS</h2>
+                    <div class="mb-4">
+                        <span class="font-medium">Yield:</span> 4 to 6 servings
+                    </div>
+                    <div id="foodiingredients"></div>
+                </div>
+                
+                <!-- Chef Section -->
+                <div class="mb-8 bg-gray-50 p-6 rounded-lg">
+                    <h2 class="text-2xl font-bold mb-4 text-[#4cafad]">About the Chef</h2>
+                    <div class="flex items-start">
+                        <div class="w-20 h-20 bg-gray-300 rounded-full mr-4" id="foodchefimage"></div>
+                        <div>
+                            <h3 class="text-xl font-bold" id="foodchefname">Kiano Moju</h3>
+                            <p class="mb-4" id="foodchefdesc"></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Preparation -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold mb-4 border-b pb-2">PREPARATION</h2>
+                    <div class="space-y-6" id="foodpreparation">
+                        <!-- Preparation steps will be inserted here -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column -->
+            <div class="md:w-1/3">
+                <!-- More Recipes -->
+                <div class="mb-6">
+                    <h3 class="font-bold text-lg mb-4">More From Our Newest Recipes</h3>
+                    <div class="space-y-6" id="morefromnewestrecipes">
+                        <div>
+                            <div class="w-full h-40 bg-gray-200 rounded mb-2"></div>
+                            <div class="font-medium">Grilled Steak With Tomato</div>
+                            <div class="text-sm text-gray-600 mb-1">Tartare</div>
+                            <div class="flex justify-between text-sm">
+                                <span>By Ali Slagle</span>
+                                <span>1 hour</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+     <div id="footer"></div>
+    <!-- Footer -->
+   
+
+        <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+
+    <script>
+
+
+  // Convert timestamp to readable date
+function formatDate(timestamp) {
+    const date = new Date(timestamp);
+    return date.toLocaleString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+}
+        // Firebase config
+        const firebaseConfig = {
+            apiKey: "AIzaSyA77UnI7njc3Lyg2P2XUjMjYpCJEGQ0BgQ",
+            authDomain: "travenzo.firebaseapp.com",
+            databaseURL: "https://travenzo-default-rtdb.firebaseio.com",
+            projectId: "travenzo",
+            storageBucket: "travenzo.appspot.com",
+            messagingSenderId: "284571894827",
+            appId: "1:284571894827:web:25457cc673c3659a97566e"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+        const recipesRef = db.ref('recipes');
+
+        // Get ID from URL
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+
+        const foodtitle = document.getElementById('foodtitle');
+        const foodchef = document.getElementById('foodchef');
+        const foodiingredients = document.getElementById('foodiingredients');
+        const foodchefname = document.getElementById('foodchefname');
+        const foodchefdesc = document.getElementById('foodchefdesc');
+        const foodchefimage = document.getElementById('foodchefimage');
+        const foodpreparation = document.getElementById('foodpreparation');
+        const foodvideo = document.getElementById('foodvideo');
+        const morefromnewestrecipes = document.getElementById('morefromnewestrecipes');
+        const foodtime = document.getElementById('foodtime');
+
+         // Function to extract YouTube video ID
+   function extractVideoId(url) {
+    try {
+        let videoId = null;
+        
+        // Direct ID case
+        if (url.length === 11 && !url.includes("http")) {
+            return url;
+        }
+
+        // Normal YouTube link
+        const regExp = /^.*(youtu.be\/|v\/|embed\/|watch\?v=|shorts\/)([^#\&\?]*).*/;
+        const match = url.match(regExp);
+        if (match && match[2].length === 11) {
+            videoId = match[2];
+        }
+
+        return videoId;
+    } catch (e) {
+        console.error("Invalid YouTube URL:", url);
+        return null;
+    }
+}
+
+
+
+        // Fetch package data from Firebase
+        firebase.database().ref('recipes/' + id).once('value')
+            .then(snapshot => {
+                const recipeData = snapshot.val();
+
+                if (recipeData) {
+                    foodtitle.textContent = recipeData.dishName;                  
+                    foodchef.textContent = recipeData.chefName;                  
+                    foodiingredients.innerHTML = recipeData.ingredients;                  
+                    foodchefname.textContent = recipeData.chefName;                  
+                    foodchefdesc.innerHTML = recipeData.chefDetails;                  
+                    foodchefimage.innerHTML = `<img src="${recipeData.chefImageUrl}" alt="${recipeData.chefName}" class="w-20 h-20 rounded-full object-cover">`;   
+                    foodpreparation.innerHTML = recipeData.preparation; 
+                    foodtime.textContent = formatDate(recipeData.timestamp);
+
+                    console.log("Recipe Data:", recipeData.description); // Debugging line
+
+                     // Embed YouTube video if URL is valid
+                    
+                    
+                   
+                    if (recipeData.youtubeUrl) {
+    const videoId = extractVideoId(recipeData.youtubeUrl);
+
+    if (videoId) {
+        foodvideo.innerHTML = `
+            <div class="aspect-w-16 aspect-h-9">
+                <iframe class="w-full h-[400px] rounded-xl shadow-md"
+                    src="https://www.youtube.com/embed/${videoId}"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        `;
+    } else {
+        foodvideo.innerHTML = `<p class="text-red-500">⚠️ Invalid YouTube link</p>`;
+    }
+}
+
+                
+
+
+                } else {
+                   console.warn("No recipe found.");
+                }
+
+            })
+            .catch(error => {
+                console.error("Error fetching recipe data:", error);
+                
+            });
+
+
+
+                       recipesRef.on('value', snapshot => {
+    const data = snapshot.val();
+    morefromnewestrecipes.innerHTML = "";
+    console.log(data);
+
+
+  
+
+
+    if (data) {
+        let hasrecipe = false;
+
+        // Convert to array and sort by createdAt (or use key order if you don't have timestamp)
+        let recipesArray = Object.entries(data)
+            .map(([id, recipe]) => ({ id, ...recipe }))
+            .filter(recipe => recipe.status === "active")
+            .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)) // sort latest first
+            .slice(0, 4); // take only 2
+
+        recipesArray.forEach(recipe => {
+            hasrecipe = true;
+
+            const box = document.createElement('div');
+            box.className = "";
+            box.innerHTML = `  
+            <a href="cooking.html?id=${encodeURIComponent(recipe.id)}">
+            <div class="w-full h-40 rounded mb-2 bg-cover bg-center" 
+            style="background-image: url('${recipe.featuredImageUrl}');">
+            </div>
+            <div class="font-medium">${recipe.dishName}</div>
+            <div class="flex justify-between text-sm">
+                <span>By ${recipe.chefName}</span>
+                <span>${formatDate(recipe.timestamp)}</span>
+                </div>
+                </a>
+            `;
+
+            morefromnewestrecipes.appendChild(box);
+        });
+
+        if (!hasrecipe) {
+            morefromnewestrecipes.innerHTML = "<li class='text-center text-gray-400'>No recipe found!</li>";
+        }
+
+    } else {
+        morefromnewestrecipes.innerHTML = "<li class='text-center text-gray-400'>No tasks yet!</li>";
+    }
+});
+
+        </script>
+
+            <script>
+        function loadComponent(url, containerId, callback) {
+            fetch(url)
+                .then(response => response.text())
+                .then(html => {
+                    const container = document.getElementById(containerId);
+                    container.innerHTML = html;
+
+                    // Execute any inline scripts inside the loaded HTML
+                    const scripts = container.querySelectorAll('script');
+                    scripts.forEach(oldScript => {
+                        const newScript = document.createElement('script');
+                        if (oldScript.src) {
+                            newScript.src = oldScript.src;
+                        } else {
+                            newScript.textContent = oldScript.textContent;
+                        }
+                        document.body.appendChild(newScript);
+                    });
+
+                    // Run callback after component is injected
+                    if (callback) callback();
+                })
+                .catch(error => console.error(`Error loading ${url}:`, error));
+        }
+
+        // Load header and THEN initialize Firebase logic
+        loadComponent('header.html', 'header', () => {
+            // ✅ Firebase logic ONLY runs after header is loaded and #internationaltrip exists
+
+            // Firebase config
+            // const firebaseConfig = {
+            //     apiKey: "AIzaSyA77UnI7njc3Lyg2P2XUjMjYpCJEGQ0BgQ",
+            //     authDomain: "travenzo.firebaseapp.com",
+            //     databaseURL: "https://travenzo-default-rtdb.firebaseio.com",
+            //     projectId: "travenzo",
+            //     storageBucket: "travenzo.appspot.com",
+            //     messagingSenderId: "284571894827",
+            //     appId: "1:284571894827:web:25457cc673c3659a97566e"
+            // };
+
+            // // Initialize Firebase
+            // firebase.initializeApp(firebaseConfig);
+            const db = firebase.database();
+            const todosRef = db.ref('packages');
+
+            const internationaltrip = document.getElementById('internationaltrip');
+            const indiantrip = document.getElementById('indiantrip');
+            const festivaltrip = document.getElementById('festivaltrip');
+            if (!internationaltrip || !indiantrip) {
+                console.error("#trip not found after header load.");
+                return;
+            }
+
+            // Load Todos from Firebase
+            todosRef.on('value', snapshot => {
+                internationaltrip.innerHTML = "";
+                indiantrip.innerHTML = "";
+                const data = snapshot.val();
+
+                if (data) {
+                    let hasInternationalTrip = false;
+                    let hasIndianTrip = false;
+
+                    Object.entries(data).forEach(([id, todo]) => {
+                        if (todo.tripTypeName === "international trip" && todo.status === "active") {
+                            hasInternationalTrip = true;
+
+                            const li = document.createElement('li');
+                            li.className = "flex justify-between items-center bg-gray-50 p-1 rounded";
+                            li.innerHTML = `<a href="tour.html?id=${encodeURIComponent(id)}">${todo.name}</a>`;
+                            internationaltrip.appendChild(li);
+
+                        } else if (todo.tripTypeName === "indian trip" && todo.status === "active") {
+                            hasIndianTrip = true;
+
+                            const li = document.createElement('li');
+                            li.className = "flex justify-between items-center bg-gray-50 p-1 rounded";
+                            li.innerHTML = `<a href="tour.html?id=${encodeURIComponent(id)}">${todo.name}</a>`;
+                            indiantrip.appendChild(li);
+                        } 
+                    });
+
+                    if (!hasInternationalTrip) {
+                        internationaltrip.innerHTML = "<li class='text-center text-gray-400'>No international trips found!</li>";
+                    }
+
+                    if (!hasIndianTrip) {
+                        indiantrip.innerHTML = "<li class='text-center text-gray-400'>No indian trips found!</li>";
+                    }
+
+                } else {
+                    internationaltrip.innerHTML = "<li class='text-center text-gray-400'>No tasks yet!</li>";
+                    indiantrip.innerHTML = "<li class='text-center text-gray-400'>No tasks yet!</li>";
+                }
+            });
+
+        });
+
+        // Load footer (no Firebase logic needed here)
+        loadComponent('footer.html', 'footer');
+    </script>
+
+
+
+</body>
+</html>

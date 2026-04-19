@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="zxx" dir="lrt">
+
+<head>
+    <style>
+  :root { --aspect-ratio: 56.25%; }
+  .yt-aspect { width: 100%; padding-top: var(--aspect-ratio); position: relative; }
+  .yt-thumb { position: absolute; inset: 0; background-size: cover; background-position: center; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .yt-play { width: 68px; height: 68px; border-radius: 50%; background: rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center; }
+  .yt-play:before { content: ''; display: inline-block; margin-left: 3px; border-style: solid; border-width: 12px 0 12px 20px; border-color: transparent transparent transparent white; }
+  .yt-aspect iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
+    <script>
+        const setTheme = (theme) => {
+            theme ??= localStorage.theme || "light";
+            document.documentElement.dataset.theme = theme;
+            localStorage.theme = theme;
+        };
+        setTheme();
+    </script>
+    <meta logo="./images/logo (1).png">
+    <meta white-logo="./images/logo (1).png">
+    <meta charset="UTF-8">
+    <title>travenzogo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/x-icon" sizes="20x20" href="./images/logo (1).png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="./assets/css/remixicon.css">
+    <link rel="stylesheet" type="text/css" href="./assets/css/plugin.css">
+    <link rel="stylesheet" type="text/css" href="./assets/css/main-style.css">
+    <link rel="stylesheet" type="text/css" href="./assets/css/custom.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        .cat-img {
+            background-repeat: no-repeat !important;
+            background-size: cover !important;
+            height: calc(-120px + 100vh);
+            background-position: center center !important;
+            display: flex;
+        }
+
+        .cat-img .subtitle {
+            display: flex;
+            font-weight: 600;
+            padding: 10px 20px;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 22px;
+            background: rgba(0, 0, 0, 0.3);
+            margin-top: 23px;
+        }
+
+        .her-bottmgd {
+            position: absolute;
+            bottom: 25px;
+            z-index: 1;
+            color: #fff;
+            font-weight: 600
+        }
+
+        .dzKctc {
+            width: 14vw;
+            aspect-ratio: 1 / 1;
+            border-radius: 190px;
+        }
+
+        .package-content .bodsfh .ghjkls {
+            background: #FF6B6C;
+            border: 2px solid #FF6B6C;
+            color: #fff !important;
+            text-align: center;
+            width: 100%;
+            padding: 10px;
+            margin-top: 12px;
+            border-radius: 7px;
+            display: block;
+            font-weight: 600;
+        }
+
+        .package-content .bodsfh .ghjkls:hover {
+            background: #fff;
+            color: #FF6B6C !important;
+        }
+
+        .videotour {
+            font-size: 18px !important;
+            min-height: 0 !important;
+        }
+
+        /* File Upload Styles */
+        .file-preview-item {
+            transition: all 0.3s ease;
+            position: relative;
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #ddd;
+        }
+
+        .file-preview-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .file-preview-item .btn-danger {
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 24px;
+            height: 24px;
+            padding: 0;
+        }
+
+        .file-preview-item:hover .btn-danger {
+            opacity: 1;
+        }
+
+        #filePreviews {
+            max-height: 300px;
+            overflow-y: auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .file-name {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(0,0,0,0.7);
+            color: white;
+            padding: 3px;
+            font-size: 10px;
+            text-overflow: ellipsis;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        /* Custom scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        
+        /* Toast animation */
+        .toast {
+            animation: slideIn 0.3s ease-out;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 12px 20px;
+            border-radius: 8px;
+            color: white;
+            z-index: 1000;
+        }
+        
+        .toast.success {
+            background-color: #28a745;
+        }
+        
+        .toast.error {
+            background-color: #dc3545;
+        }
+        
+        .toast.info {
+            background-color: #17a2b8;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main>
+        <!-- Hero area -->
+        <section class="hero-padding-for-three video-overlay position-relative">
+            <div class="hero-bg-video">
+                <video class="hero-slider-video video-cover" loop autoplay muted>
+                    <source src="https://videos.pexels.com/video-files/3135808/3135808-hd_1920_1080_24fps.mp4"
+                        type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <div class="container">
+                <div class="row align-items-center justify-content-center g-4">
+                    <div class="hero-caption-three position-relative text-center z-3">
+                        <h4 class="title wow fadeInUp" data-wow-delay="0.0s">
+                            Every place writes a new page in your story.
+                        </h4>
+                        <p class="pera wow fadeInUp" data-wow-delay="0.1s">
+                            The journey begins where comfort ends — pack your spirit of wonder and just go.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section section-padding2 pb-2">
+            <div class="container">
+                <div class="about-wrapp">
+                    <div class="iudsf hywus">
+                        <h2 class="title">Let's Make a Meaningful Impact Together</h2>
+                        <div>
+                            <p>Are you a passionate individual driven by purpose, adventure, and cultural connection?
+                                Join our growing network of changemakers and explore the world through a more meaningful
+                                lens. At Travenzo, we invite volunteers to go beyond sightseeing — to contribute,
+                                connect, and create lasting change in the communities we visit. Whether you're an
+                                experienced volunteer or just starting your journey, we offer fulfilling opportunities,
+                            </p>
+                            <p>local projects, immersive experiences, and the chance to make a real difference — one
+                                destination at a time.</p>
+                        </div>
+                    </div>
+                    <button class="btn-primary-icon-sm border-radius-20 about-btn-sehj mt-3">
+                        <span>Read more</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+         <section class="package-area section-padding2">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="swiper hotel-phdik">
+                        <div class="swiper-wrapper" id="videoCards">
+
+                        </div>
+                        <div class="swiper-button-next">
+                            <i class="ri-arrow-right-s-line"></i>
+                        </div>
+                        <div class="swiper-button-prev">
+                            <i class="ri-arrow-left-s-line"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Volunteer Registration Section -->
+        <section class="section-padding2">
+            <div class="container">
+                <div class="section-title text-center">
+                    <h4 class="title">Become a Travenzo Volunteer</h4>
+                    <p class="pera">Join our global community of travel enthusiasts and help others discover your city</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <form id="volunteerForm">
+                            <div class="row g-4">
+                                <!-- Personal Information -->
+                                <div class="col-md-6">
+                                    <div class="contact-form">
+                                        <label class="contact-label">Full Name *</label>
+                                        <input type="text" id="fullName" name="fullName"
+                                            class="form-control contact-input" placeholder="Your full name" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="contact-form">
+                                        <label class="contact-label">Email Address *</label>
+                                        <input type="email" id="email" name="email" class="form-control contact-input"
+                                            placeholder="Your active email" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="contact-form">
+                                        <label class="contact-label">Phone Number *</label>
+                                        <input type="tel" id="phone" name="phone" class="form-control contact-input"
+                                            placeholder="With country code" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="contact-form">
+                                        <label class="contact-label">Date of Birth *</label>
+                                        <input type="date" id="dob" name="dob" class="form-control contact-input" required>
+                                    </div>
+                                </div>
+
+                                <!-- Location Information -->
+                                <div class="col-md-6">
+                                    <div class="contact-form">
+                                        <label class="contact-label">City of Residence *</label>
+                                        <input type="text" id="city" name="city" class="form-control contact-input"
+                                            placeholder="Current city you live in" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="contact-form">
+                                        <label class="contact-label">Country *</label>
+                                        <select id="country" name="country" class="form-control contact-input" required>
+                                            <option value="">Select your country</option>
+                                            <option value="US">United States</option>
+                                            <option value="IN">India</option>
+                                            <option value="UK">United Kingdom</option>
+                                            <option value="CA">Canada</option>
+                                            <option value="AU">Australia</option>
+                                            <option value="DE">Germany</option>
+                                            <option value="FR">France</option>
+                                            <option value="JP">Japan</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Volunteer Preferences -->
+                                <div class="col-md-6">
+                                    <div class="contact-form">
+                                        <label class="contact-label">Volunteer Category *</label>
+                                        <select id="volunteerType" name="volunteerType"
+                                            class="form-control contact-input" required>
+                                            <option value="">Select your preferred role</option>
+                                            <option value="guide">Local Guide</option>
+                                            <option value="translator">Language Translator</option>
+                                            <option value="host">Experience Host</option>
+                                            <option value="photographer">Photography Volunteer</option>
+                                            <option value="driver">Transportation Helper</option>
+                                            <option value="emergency">Emergency Contact</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="contact-form">
+                                        <label class="contact-label">Availability *</label>
+                                        <select id="availability" name="availability"
+                                            class="form-control contact-input" required>
+                                            <option value="">Select your availability</option>
+                                            <option value="full">Full-time</option>
+                                            <option value="part">Part-time</option>
+                                            <option value="weekends">Weekends only</option>
+                                            <option value="seasonal">Seasonal</option>
+                                            <option value="oncall">On-call basis</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Skills and Languages -->
+                                <div class="col-md-6">
+                                    <div class="contact-form">
+                                        <label class="contact-label">Languages You Speak *</label>
+                                        <input type="text" id="languages" name="languages"
+                                            class="form-control contact-input"
+                                            placeholder="e.g., English, Spanish, French" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="contact-form">
+                                        <label class="contact-label">Special Skills</label>
+                                        <input type="text" id="skills" name="skills" class="form-control contact-input"
+                                            placeholder="e.g., First Aid, Photography, Cooking">
+                                    </div>
+                                </div>
+
+                                <!-- Experience Description -->
+                                <div class="col-12">
+                                    <div class="contact-form">
+                                        <label class="contact-label">Why do you want to volunteer with Travenzo? *</label>
+                                        <textarea id="motivation" name="motivation" rows="4"
+                                            class="form-control contact-textarea"
+                                            placeholder="Tell us about your passion for travel and helping others..." required></textarea>
+                                    </div>
+                                </div>
+
+                                <!-- References -->
+                                <div class="col-12">
+                                    <div class="contact-form">
+                                        <label class="contact-label">References (Optional)</label>
+                                        <textarea id="references" name="references" rows="2"
+                                            class="form-control contact-textarea"
+                                            placeholder="Name, relationship, and contact of references"></textarea>
+                                    </div>
+                                </div>
+
+                                <!-- File Upload Section -->
+                                <div class="col-12">
+                                    <div class="contact-form">
+                                        <label class="contact-label">Upload Documents (Images & PDFs)</label>
+                                        <div class="image-upload-container">
+                                            <div id="filePreviews" class="custom-scrollbar"></div>
+                                            <input type="file" id="fileUpload" accept="image/*,.pdf" class="d-none" multiple>
+                                            <input type="hidden" id="fileUrls">
+                                            <button type="button" id="uploadButton" class="upload-btn">
+                                                <i class="ri-upload-cloud-line me-2"></i>Upload Files
+                                            </button>
+                                            <div class="file-info">JPG, PNG, PDF up to 2MB each (Max 10 files)</div>
+                                            <div id="fileUploadError" class="text-danger small mt-2"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Terms Agreement -->
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="termsAgreement" required>
+                                        <label class="form-check-label" for="termsAgreement">
+                                            I agree to the <a href="#">Travenzo Volunteer Terms</a> and confirm that all
+                                            information provided is accurate
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Submission Button -->
+                                <div class="col-12 text-center mt-4">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="ri-user-add-line me-2"></i> Submit Volunteer Application
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Volunteer Benefits -->
+                <div class="section-title text-center mt-5">
+                    <h4 class="title">Volunteer Benefits</h4>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body text-center p-4">
+                                <div class="icon-box bg-soft-primary mx-auto mb-4">
+                                    <i class="ri-global-line text-primary"></i>
+                                </div>
+                                <h5>Global Network</h5>
+                                <p class="mb-0">Connect with travelers and volunteers from around the world</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body text-center p-4">
+                                <div class="icon-box bg-soft-success mx-auto mb-4">
+                                    <i class="ri-discount-percent-line text-success"></i>
+                                </div>
+                                <h5>Exclusive Discounts</h5>
+                                <p class="mb-0">Get special rates on Travenzo services and partner offers</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body text-center p-4">
+                                <div class="icon-box bg-soft-info mx-auto mb-4">
+                                    <i class="ri-award-line text-info"></i>
+                                </div>
+                                <h5>Certification</h5>
+                                <p class="mb-0">Receive official recognition for your volunteer work</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <!-- Scripts -->
+    <script src="https://way4travels.com/assets/js/jquery-3.7.0.min.js"></script>
+    <script src="https://way4travels.com/assets/js/popper.min.js"></script>
+    <script src="https://way4travels.com/assets/js/bootstrap-5.3.0.min.js"></script>
+    <script src="https://unpkg.co/gsap@3/dist/gsap.min.js"></script>
+    <script src="https://way4travels.com/assets/js/plugin.js"></script>
+    <script src="https://way4travels.com/assets/js/main.js"></script>
+    <script src="https://way4travels.com/assets/js/gsap.js"></script>
+    <script src="https://way4travels.com/assets/js/custom.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-database-compat.js"></script>
+
+    <script>
+        // Initialize Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyA77UnI7njc3Lyg2P2XUjMjYpCJEGQ0BgQ",
+            authDomain: "travenzo.firebaseapp.com",
+            projectId: "travenzo",
+            storageBucket: "travenzo.firebasestorage.app",
+            messagingSenderId: "284571894827",
+            appId: "1:284571894827:web:25457cc673c3659a97566e",
+            measurementId: "G-JERJBMZ40P"
+        };
+        
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const database = firebase.database();
+
+        // Cloudinary configuration
+        const cloudName = 'dy3igpput';
+        const uploadPreset = 'travenzo_preset';
+
+        
+
+        // DOM Elements
+        const fileUpload = document.getElementById('fileUpload');
+        const uploadButton = document.getElementById('uploadButton');
+        const filePreviews = document.getElementById('filePreviews');
+        const fileUrls = document.getElementById('fileUrls');
+        const fileUploadError = document.getElementById('fileUploadError');
+        const volunteerForm = document.getElementById('volunteerForm');
+        
+        // Constants
+        const MAX_FILES = 10;
+        const MAX_SIZE = 20 * 1024 * 1024; // 2MB
+
+        // Event Listeners
+        uploadButton.addEventListener('click', () => fileUpload.click());
+        fileUpload.addEventListener('change', handleFileUpload);
+        volunteerForm.addEventListener('submit', handleFormSubmit);
+
+        // Handle File Upload
+        function handleFileUpload() {
+            const files = Array.from(fileUpload.files);
+            fileUploadError.textContent = '';
+            
+            // Validate total number of files
+            const existingFiles = document.querySelectorAll('.file-preview-item').length;
+            if (existingFiles + files.length > MAX_FILES) {
+                fileUploadError.textContent = `You can upload maximum ${MAX_FILES} files in total.`;
+                return;
+            }
+            
+            // Process each file
+            files.forEach(file => {
+                // Validate file type and size
+                if (!file.type.match('image.*') && !file.name.toLowerCase().endsWith('.pdf')) {
+                    fileUploadError.textContent = 'Only JPG, PNG, and PDF files are allowed.';
+                    return;
+                }
+                
+                if (file.size > MAX_SIZE) {
+                    fileUploadError.textContent = 'Each file should be less than 2MB.';
+                    return;
+                }
+                
+                // Create preview
+                createFilePreview(file);
+                
+                // Upload to Cloudinary
+                uploadToCloudinary(file);
+            });
+            
+            // Reset file input
+            fileUpload.value = '';
+        }
+
+        // Create file preview element
+        function createFilePreview(file) {
+            const previewItem = document.createElement('div');
+            previewItem.className = 'file-preview-item';
+            
+            if (file.type.match('image.*')) {
+                // Image preview
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.style.width = '100%';
+                    img.style.height = '100%';
+                    img.style.objectFit = 'cover';
+                    previewItem.appendChild(img);
+                    
+                    // Add file name and delete button
+                    addFileMetadata(previewItem, file);
+                };
+                reader.readAsDataURL(file);
+            } else {
+                // PDF preview
+                previewItem.style.backgroundColor = '#f5f5f5';
+                previewItem.style.display = 'flex';
+                previewItem.style.alignItems = 'center';
+                previewItem.style.justifyContent = 'center';
+                
+                const pdfIcon = document.createElement('i');
+                pdfIcon.className = 'ri-file-pdf-line';
+                pdfIcon.style.fontSize = '2rem';
+                pdfIcon.style.color = '#e74c3c';
+                previewItem.appendChild(pdfIcon);
+                
+                // Add file name and delete button
+                addFileMetadata(previewItem, file);
+            }
+            
+            filePreviews.appendChild(previewItem);
+        }
+
+        // Add file name and delete button to preview
+        function addFileMetadata(previewItem, file) {
+            // File name
+            const fileName = document.createElement('div');
+            fileName.className = 'file-name';
+            fileName.textContent = file.name;
+            previewItem.appendChild(fileName);
+            
+            // Delete button
+            const deleteBtn = document.createElement('button');
+            deleteBtn.className = 'btn btn-sm btn-danger';
+            deleteBtn.innerHTML = '<i class="ri-close-line"></i>';
+            deleteBtn.onclick = (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                previewItem.remove();
+                removeFileFromStorage(file.name);
+            };
+            previewItem.appendChild(deleteBtn);
+        }
+
+        // Remove file from storage (placeholder - implement as needed)
+        function removeFileFromStorage(fileName) {
+            // This is a placeholder - you would need to implement actual removal
+            // from your storage system (Cloudinary, Firebase Storage, etc.)
+            console.log('File marked for removal:', fileName);
+            
+            // Update the fileUrls hidden field
+            const currentUrls = fileUrls.value ? JSON.parse(fileUrls.value) : [];
+            const updatedUrls = currentUrls.filter(item => item.name !== fileName);
+            fileUrls.value = JSON.stringify(updatedUrls);
+            
+            showToast('File removed', 'success');
+        }
+
+        // Upload to Cloudinary
+        async function uploadToCloudinary(file) {
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('upload_preset', uploadPreset);
+            
+            try {
+                const response = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Upload failed');
+                }
+                
+                const data = await response.json();
+                
+                // Store the URL
+                const currentUrls = fileUrls.value ? JSON.parse(fileUrls.value) : [];
+                currentUrls.push({
+                    url: data.secure_url,
+                    type: file.type.match('image.*') ? 'image' : 'pdf',
+                    name: file.name
+                });
+                fileUrls.value = JSON.stringify(currentUrls);
+                
+                showToast(`${file.name} uploaded successfully`, 'success');
+            } catch (error) {
+                console.error('Error uploading file:', error);
+                showToast(`Error uploading ${file.name}`, 'error');
+            }
+        }
+
+        // Handle Form Submission
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            // Show loading indicator
+            Swal.fire({
+                title: 'Processing your application...',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+            
+            try {
+                // Get form values
+                const formData = {
+                    fullName: document.getElementById('fullName').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    dob: document.getElementById('dob').value,
+                    city: document.getElementById('city').value,
+                    country: document.getElementById('country').value,
+                    volunteerType: document.getElementById('volunteerType').value,
+                    availability: document.getElementById('availability').value,
+                    languages: document.getElementById('languages').value,
+                    skills: document.getElementById('skills').value,
+                    motivation: document.getElementById('motivation').value,
+                    references: document.getElementById('references').value,
+                    documents: fileUrls.value ? JSON.parse(fileUrls.value) : [],
+                    termsAgreement: document.getElementById('termsAgreement').checked,
+                    status: 'pending',
+                    createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString()
+                };
+                
+                // Validate required fields
+                if (!formData.fullName || !formData.email || !formData.phone || !formData.dob || 
+                    !formData.city || !formData.country || !formData.volunteerType || 
+                    !formData.availability || !formData.languages || !formData.motivation || 
+                    !formData.termsAgreement) {
+                    throw new Error('Please fill in all required fields and agree to the terms!');
+                }
+                
+                // Generate a unique ID for the volunteer
+                const volunteerId = generateUniqueId();
+                
+                // Save to Firebase Realtime Database
+                await database.ref('volunteers').child(volunteerId).set(formData);
+                
+                // Show success message
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Application Submitted!',
+                    html: `
+                        <p>Thank you for your interest in becoming a Travenzo Volunteer!</p>
+                        <p>Our team will review your application and contact you within 5-7 business days.</p>
+                    `,
+                });
+                
+                // Reset form
+                this.reset();
+                filePreviews.innerHTML = '';
+                fileUrls.value = '';
+                
+            } catch (error) {
+                console.error('Error submitting application:', error);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Submission Failed',
+                    text: error.message || 'There was an error submitting your application. Please try again later.',
+                });
+            }
+        }
+
+        // Helper function to generate unique ID
+        function generateUniqueId() {
+            return 'vol-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'info') {
+            // Remove existing toasts
+            const existingToasts = document.querySelectorAll('.toast');
+            existingToasts.forEach(toast => toast.remove());
+            
+            // Create new toast
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            
+            document.body.appendChild(toast);
+            
+            // Auto-remove after 3 seconds
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+    </script>
+
+     <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+
+    <script>
+        function loadComponent(url, containerId, callback) {
+            fetch(url)
+                .then(response => response.text())
+                .then(html => {
+                    const container = document.getElementById(containerId);
+                    container.innerHTML = html;
+
+                    // Execute any inline scripts inside the loaded HTML
+                    const scripts = container.querySelectorAll('script');
+                    scripts.forEach(oldScript => {
+                        const newScript = document.createElement('script');
+                        if (oldScript.src) {
+                            newScript.src = oldScript.src;
+                        } else {
+                            newScript.textContent = oldScript.textContent;
+                        }
+                        document.body.appendChild(newScript);
+                    });
+
+                    // Run callback after component is injected
+                    if (callback) callback();
+                })
+                .catch(error => console.error(`Error loading ${url}:`, error));
+        }
+
+        // Load header and THEN initialize Firebase logic
+        loadComponent('header.html', 'header', () => {
+            // ✅ Firebase logic ONLY runs after header is loaded and #internationaltrip exists
+
+            // Firebase config
+            const firebaseConfig = {
+                apiKey: "AIzaSyA77UnI7njc3Lyg2P2XUjMjYpCJEGQ0BgQ",
+                authDomain: "travenzo.firebaseapp.com",
+                databaseURL: "https://travenzo-default-rtdb.firebaseio.com",
+                projectId: "travenzo",
+                storageBucket: "travenzo.appspot.com",
+                messagingSenderId: "284571894827",
+                appId: "1:284571894827:web:25457cc673c3659a97566e"
+            };
+
+            // Initialize Firebase
+            firebase.initializeApp(firebaseConfig);
+            const db = firebase.database();
+            const todosRef = db.ref('packages');
+              const videoRef = db.ref('youtubeVideos');
+
+            const internationaltrip = document.getElementById('internationaltrip');
+            const indiantrip = document.getElementById('indiantrip');
+            if (!internationaltrip || !indiantrip) {
+                console.error("#trip not found after header load.");
+                return;
+            }
+
+            // Load Todos from Firebase
+            todosRef.on('value', snapshot => {
+                internationaltrip.innerHTML = "";
+                indiantrip.innerHTML = "";
+                const data = snapshot.val();
+
+                if (data) {
+                    let hasInternationalTrip = false;
+                    let hasIndianTrip = false;
+
+                    Object.entries(data).forEach(([id, todo]) => {
+                        if (todo.tripTypeName === "international trip" && todo.status === "active") {
+                            hasInternationalTrip = true;
+
+                            const li = document.createElement('li');
+                            li.className = "flex justify-between items-center bg-gray-50 p-1 rounded";
+                            li.innerHTML = `<a href="tour.html?id=${encodeURIComponent(id)}">${todo.name}</a>`;
+                            internationaltrip.appendChild(li);
+                        } else if (todo.tripTypeName === "indian trip" && todo.status === "active") {
+                            hasIndianTrip = true;
+
+                            const li = document.createElement('li');
+                            li.className = "flex justify-between items-center bg-gray-50 p-1 rounded";
+                            li.innerHTML = `<a href="tour.html?id=${encodeURIComponent(id)}">${todo.name}</a>`;
+                            indiantrip.appendChild(li);
+                        }
+                    });
+
+                    if (!hasInternationalTrip) {
+                        internationaltrip.innerHTML = "<li class='text-center text-gray-400'>No international trips found!</li>";
+                    }
+
+                    if (!hasIndianTrip) {
+                        indiantrip.innerHTML = "<li class='text-center text-gray-400'>No indian trips found!</li>";
+                    }
+
+                } else {
+                    internationaltrip.innerHTML = "<li class='text-center text-gray-400'>No tasks yet!</li>";
+                    indiantrip.innerHTML = "<li class='text-center text-gray-400'>No tasks yet!</li>";
+                }
+            });
+
+           // Function to extract video ID
+  function extractVideoId(url) {
+    try {
+      const u = new URL(url);
+      if (u.hostname.includes('youtu.be')) return u.pathname.slice(1).split('/')[0];
+      if (u.searchParams.get('v')) return u.searchParams.get('v');
+      const parts = u.pathname.split('/');
+      const embedIndex = parts.indexOf('embed');
+      if (embedIndex !== -1 && parts[embedIndex+1]) return parts[embedIndex+1];
+      return parts.pop() || null;
+    } catch {
+      const m = url.match(/[A-Za-z0-9_-]{11}/);
+      return m ? m[0] : null;
+    }
+  }
+
+  // Fetch videos from Firebase
+  videoRef.on('value', snapshot => {
+    const container = document.getElementById('videoCards');
+    container.innerHTML = ''; // Clear old content
+    snapshot.forEach(childSnap => {
+      const data = childSnap.val();
+        if (data.category === "Volunteer" && data.status === "active") {
+      const videoUrl = data.url;
+      const videoId = extractVideoId(videoUrl);
+      if (!videoId) return;
+
+      // Create a swiper-slide card
+      const card = `
+        <div class="swiper-slide">
+          <div class="package-card">
+            <div class="package-img imgEffect4">
+              <div class="yt-aspect" data-src="${videoUrl}"></div>
+            </div>
+            <div class="package-content">
+              <h4 class="area-name videotour pb-3">
+                ${data.title || "Video Tour"}
+              </h4>
+              <div class="bodsfh">
+                <button class="sc-62cb8aa3-3 hjWMnE" data-bs-target="#requestQuoteModal" data-bs-toggle="modal">
+                  Connect Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      container.insertAdjacentHTML('beforeend', card);
+            }
+    });
+
+    // After loading videos, activate lazy loader
+    initLazyYouTube();
+  });
+
+  // Lazy loading function
+  function initLazyYouTube() {
+    document.querySelectorAll('.yt-aspect').forEach(box => {
+      const raw = box.getAttribute('data-src');
+      const id = extractVideoId(raw);
+      if (!id) return;
+      const thumbUrl = `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+
+      const thumb = document.createElement('div');
+      thumb.className = 'yt-thumb';
+      thumb.style.backgroundImage = `url("${thumbUrl}")`;
+
+      const play = document.createElement('div');
+      play.className = 'yt-play';
+      thumb.appendChild(play);
+      box.appendChild(thumb);
+
+      thumb.addEventListener('click', function () {
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
+        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        iframe.setAttribute('allowfullscreen', '');
+        box.innerHTML = '';
+        box.appendChild(iframe);
+      }, { once: true });
+    });
+  }
+          
+
+        });
+
+      
+
+        // Load footer (no Firebase logic needed here)
+        loadComponent('footer.html', 'footer');
+    </script>
+</body>
+</html>

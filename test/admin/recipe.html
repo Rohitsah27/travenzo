@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Recipe Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+    <script src="https://upload-widget.cloudinary.com/global/all.js" type="text/javascript"></script>
+    <style>
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+        .ql-editor {
+            min-height: 100px;
+        }
+        .toast {
+            transition: opacity 0.5s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans overflow-hidden">
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col h-screen overflow-hidden">
+        <!-- Header -->
+        <header class="bg-white shadow-sm py-4 px-6 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-gray-800">Recipe Dashboard</h1>
+            <div class="flex items-center space-x-4">
+                <button class="p-2 rounded-full bg-gray-100 hover:bg-gray-200">
+                    <i class="fas fa-bell text-gray-600"></i>
+                </button>
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-full bg-primary-500 flex items-center justify-center text-white font-bold">S</div>
+                    <span class="text-sm font-medium">Sarah</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Scrollable Main Content Area -->
+        <main class="flex-1 overflow-y-auto p-6 custom-scrollbar">
+            <!-- Welcome Banner -->
+            <div class="bg-gradient-to-r from-blue-500 to-blue-700 rounded-xl p-6 text-white mb-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Welcome back, Sarah!</h2>
+                        <p class="opacity-90">Manage your recipes here.</p>
+                    </div>
+                    <div class="mt-4 md:mt-0 flex space-x-3">
+                        <button id="addRecipeBtn" class="px-4 py-2 bg-white text-blue-600 rounded-lg font-medium hover:bg-opacity-90 transition">
+                            <i class="fas fa-plus mr-2"></i> Add Recipe
+                        </button>
+                        <button class="px-4 py-2 bg-white bg-opacity-20 rounded-lg font-medium hover:bg-opacity-30 transition">
+                            <i class="fas fa-cog mr-2"></i> Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recipe Management Section -->
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <!-- Search and Filter -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                    <div class="relative w-full md:w-64">
+                        <input type="text" id="searchInput" placeholder="Search recipes..." 
+                               class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <select id="statusFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option value="all">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                        <button id="resetFilters" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading Indicator -->
+                <div id="loadingIndicator" class="flex justify-center items-center py-8">
+                    <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
+                </div>
+
+                <!-- Recipes Table -->
+                <div class="overflow-x-auto">
+                    <table id="recipesTable" class="min-w-full divide-y divide-gray-200 hidden">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Dish Name</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Featured Image</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Chef</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recipesTableBody" class="bg-white divide-y divide-gray-200">
+                            <!-- Recipes will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- No Results Message -->
+                <div id="noResults" class="text-center py-8 hidden">
+                    <i class="fas fa-search text-4xl text-gray-300 mb-3"></i>
+                    <p class="text-gray-500">No recipes found. Try adjusting your search or filters.</p>
+                </div>
+
+                <!-- Pagination -->
+                <div id="pagination" class="flex flex-col sm:flex-row justify-between items-center mt-6 gap-4 hidden">
+                    <div class="text-sm text-gray-600">
+                        Showing <span id="startItem">1</span> to <span id="endItem">5</span> of <span id="totalItems">0</span> recipes
+                    </div>
+                    <div class="flex gap-2">
+                        <button id="prevPage" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition disabled:opacity-50" disabled>
+                            Previous
+                        </button>
+                        <div id="pageNumbers" class="flex gap-1">
+                            <!-- Page numbers will be added here -->
+                        </div>
+                        <button id="nextPage" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition disabled:opacity-50" disabled>
+                            Next
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Recipe Modal -->
+    <div id="recipeModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold" id="modalTitle">Add New Recipe</h3>
+                    <button id="closeModal" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <form id="recipeForm" class="space-y-4">
+                    <input type="hidden" id="recipeId">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Left Column -->
+                        <div class="space-y-4">
+                            <div>
+                                <label for="dishName" class="block text-sm font-medium text-gray-700 mb-1">Dish Name *</label>
+                                <input type="text" id="dishName" required
+                                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label for="chefName" class="block text-sm font-medium text-gray-700 mb-1">Chef Name *</label>
+                                <input type="text" id="chefName" required
+                                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Featured Image *</label>
+                                <div class="flex items-center gap-4">
+                                    <div id="featuredImagePreview" class="w-24 h-24 bg-gray-100 rounded-lg overflow-hidden hidden">
+                                        <img id="featuredImagePreviewImg" class="w-full h-full object-cover">
+                                    </div>
+                                    <div class="flex-1">
+                                        <input type="file" id="featuredImage" accept="image/*" class="hidden">
+                                        <button type="button" id="uploadFeaturedImageBtn" 
+                                                class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition">
+                                            Upload Image
+                                        </button>
+                                        <div class="text-xs text-gray-500 mt-1">Recommended size: 800x600px</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Chef Image</label>
+                                <div class="flex items-center gap-4">
+                                    <div id="chefImagePreview" class="w-24 h-24 bg-gray-100 rounded-lg overflow-hidden hidden">
+                                        <img id="chefImagePreviewImg" class="w-full h-full object-cover">
+                                    </div>
+                                    <div class="flex-1">
+                                        <input type="file" id="chefImage" accept="image/*" class="hidden">
+                                        <button type="button" id="uploadChefImageBtn" 
+                                                class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition">
+                                            Upload Image
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="youtubeUrl" class="block text-sm font-medium text-gray-700 mb-1">YouTube Video URL</label>
+                                <input type="url" id="youtubeUrl" 
+                                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                       placeholder="https://www.youtube.com/watch?v=...">
+                            </div>
+                            
+                            <div>
+                                <label for="status" class="block text-sm font-medium text-gray-700 mb-1">Status *</label>
+                                <select id="status" required
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Right Column -->
+                        <div class="space-y-4">
+                            <div>
+                                <label for="description" class="block text-sm font-medium text-gray-700 mb-1">Description *</label>
+                                <div id="descriptionEditor" class="border border-gray-300 rounded-lg min-h-[100px]"></div>
+                            </div>
+                            
+                            <div>
+                                <label for="ingredients" class="block text-sm font-medium text-gray-700 mb-1">Ingredients *</label>
+                                <div id="ingredientsEditor" class="border border-gray-300 rounded-lg min-h-[100px]"></div>
+                            </div>
+                            
+                            <div>
+                                <label for="preparation" class="block text-sm font-medium text-gray-700 mb-1">Preparation *</label>
+                                <div id="preparationEditor" class="border border-gray-300 rounded-lg min-h-[100px]"></div>
+                            </div>
+                            
+                            <div>
+                                <label for="chefDetails" class="block text-sm font-medium text-gray-700 mb-1">Chef Details *</label>
+                                <div id="chefDetailsEditor" class="border border-gray-300 rounded-lg min-h-[100px]"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-end gap-3 pt-4">
+                        <button type="button" id="cancelBtn" class="px-6 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition">
+                            Cancel
+                        </button>
+                        <button type="submit" id="saveBtn" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                            Save Recipe
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl shadow-xl p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold">Confirm Deletion</h3>
+                <button id="closeDeleteModal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <p class="mb-6">Are you sure you want to delete this recipe? This action cannot be undone.</p>
+            <div class="flex justify-end gap-3">
+                <button id="cancelDeleteBtn" class="px-6 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition">
+                    Cancel
+                </button>
+                <button id="confirmDeleteBtn" class="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">
+                    Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Recipe Modal -->
+    <div id="viewModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold" id="viewModalTitle">Recipe Details</h3>
+                    <button id="closeViewModal" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="text-lg font-semibold mb-2">Dish Information</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <p class="text-sm text-gray-500">Dish Name</p>
+                                    <p id="viewDishName" class="font-medium"></p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Description</p>
+                                    <div id="viewDescription" class="ql-editor-readonly border-none p-0"></div>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Status</p>
+                                    <p id="viewStatus" class="font-medium"></p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">YouTube URL</p>
+                                    <a id="viewYoutubeUrl" class="text-blue-500 hover:underline" target="_blank"></a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-lg font-semibold mb-2">Chef Information</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <p class="text-sm text-gray-500">Chef Name</p>
+                                    <p id="viewChefName" class="font-medium"></p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Chef Details</p>
+                                    <div id="viewChefDetails" class="ql-editor-readonly border-none p-0"></div>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <div id="viewChefImageContainer" class="hidden">
+                                        <p class="text-sm text-gray-500 mb-2">Chef Image</p>
+                                        <img id="viewChefImage" class="w-24 h-24 object-cover rounded-full">
+                                    </div>
+                                    <div id="viewFeaturedImageContainer" class="hidden">
+                                        <p class="text-sm text-gray-500 mb-2">Featured Image</p>
+                                        <img id="viewFeaturedImage" class="w-24 h-24 object-cover rounded">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t pt-6">
+                        <h4 class="text-lg font-semibold mb-4">Recipe Details</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <h5 class="font-medium mb-2">Ingredients</h5>
+                                <div id="viewIngredients" class="ql-editor-readonly border-none p-0"></div>
+                            </div>
+                            <div>
+                                <h5 class="font-medium mb-2">Preparation</h5>
+                                <div id="viewPreparation" class="ql-editor-readonly border-none p-0"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-end pt-4">
+                        <button id="closeViewBtn" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyA77UnI7njc3Lyg2P2XUjMjYpCJEGQ0BgQ",
+            authDomain: "travenzo.firebaseapp.com",
+            databaseURL: "https://travenzo-default-rtdb.firebaseio.com",
+            projectId: "travenzo",
+            storageBucket: "travenzo.appspot.com",
+            messagingSenderId: "284571894827",
+            appId: "1:284571894827:web:25457cc673c3659a97566e",
+            measurementId: "G-JERJBMZ40P"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // Cloudinary configuration
+        const cloudName = 'dy3igpput';
+        const uploadPreset = 'travenzo_preset';
+
+        // Initialize Quill editors
+        let descriptionEditor, ingredientsEditor, preparationEditor, chefDetailsEditor;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Quill editors
+            descriptionEditor = new Quill('#descriptionEditor', {
+                theme: 'snow',
+                placeholder: 'Enter recipe description...',
+                modules: {
+                    toolbar: [
+                        ['bold', 'italic', 'underline', 'strike'],
+                        [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                        ['link'],
+                        ['clean']
+                    ]
+                }
+            });
+            
+            ingredientsEditor = new Quill('#ingredientsEditor', {
+                theme: 'snow',
+                placeholder: 'Enter ingredients list...',
+                modules: {
+                    toolbar: [
+                        ['bold', 'italic'],
+                        [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                        ['clean']
+                    ]
+                }
+            });
+            
+            preparationEditor = new Quill('#preparationEditor', {
+                theme: 'snow',
+                placeholder: 'Enter preparation steps...',
+                modules: {
+                    toolbar: [
+                        ['bold', 'italic'],
+                        [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                        ['clean']
+                    ]
+                }
+            });
+            
+            chefDetailsEditor = new Quill('#chefDetailsEditor', {
+                theme: 'snow',
+                placeholder: 'Enter chef details...',
+                modules: {
+                    toolbar: [
+                        ['bold', 'italic', 'underline'],
+                        ['link'],
+                        ['clean']
+                    ]
+                }
+            });
+            
+            // Variables for pagination and filtering
+            let currentPage = 1;
+            const itemsPerPage = 5;
+            let allRecipes = [];
+            let filteredRecipes = [];
+            let recipeToDelete = null;
+            
+            // DOM elements
+            const recipesTable = document.getElementById('recipesTable');
+            const recipesTableBody = document.getElementById('recipesTableBody');
+            const loadingIndicator = document.getElementById('loadingIndicator');
+            const pagination = document.getElementById('pagination');
+            const noResults = document.getElementById('noResults');
+            const searchInput = document.getElementById('searchInput');
+            const statusFilter = document.getElementById('statusFilter');
+            const resetFilters = document.getElementById('resetFilters');
+            const prevPageBtn = document.getElementById('prevPage');
+            const nextPageBtn = document.getElementById('nextPage');
+            const pageNumbers = document.getElementById('pageNumbers');
+            const startItem = document.getElementById('startItem');
+            const endItem = document.getElementById('endItem');
+            const totalItems = document.getElementById('totalItems');
+            
+            // Modal elements
+            const recipeModal = document.getElementById('recipeModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const recipeForm = document.getElementById('recipeForm');
+            const recipeId = document.getElementById('recipeId');
+            const dishName = document.getElementById('dishName');
+            const chefName = document.getElementById('chefName');
+            const youtubeUrl = document.getElementById('youtubeUrl');
+            const status = document.getElementById('status');
+            const addRecipeBtn = document.getElementById('addRecipeBtn');
+            const closeModal = document.getElementById('closeModal');
+            const cancelBtn = document.getElementById('cancelBtn');
+            const saveBtn = document.getElementById('saveBtn');
+            
+            // Image upload elements
+            const featuredImagePreview = document.getElementById('featuredImagePreview');
+            const featuredImagePreviewImg = document.getElementById('featuredImagePreviewImg');
+            const uploadFeaturedImageBtn = document.getElementById('uploadFeaturedImageBtn');
+            const chefImagePreview = document.getElementById('chefImagePreview');
+            const chefImagePreviewImg = document.getElementById('chefImagePreviewImg');
+            const uploadChefImageBtn = document.getElementById('uploadChefImageBtn');
+            
+            // Delete modal elements
+            const deleteModal = document.getElementById('deleteModal');
+            const closeDeleteModal = document.getElementById('closeDeleteModal');
+            const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+            const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+            
+            // View modal elements
+            const viewModal = document.getElementById('viewModal');
+            const viewModalTitle = document.getElementById('viewModalTitle');
+            const closeViewModal = document.getElementById('closeViewModal');
+            const closeViewBtn = document.getElementById('closeViewBtn');
+            const viewDishName = document.getElementById('viewDishName');
+            const viewDescription = document.getElementById('viewDescription');
+            const viewStatus = document.getElementById('viewStatus');
+            const viewYoutubeUrl = document.getElementById('viewYoutubeUrl');
+            const viewChefName = document.getElementById('viewChefName');
+            const viewChefDetails = document.getElementById('viewChefDetails');
+            const viewChefImageContainer = document.getElementById('viewChefImageContainer');
+            const viewChefImage = document.getElementById('viewChefImage');
+            const viewFeaturedImageContainer = document.getElementById('viewFeaturedImageContainer');
+            const viewFeaturedImage = document.getElementById('viewFeaturedImage');
+            const viewIngredients = document.getElementById('viewIngredients');
+            const viewPreparation = document.getElementById('viewPreparation');
+            
+            // Variables for image uploads
+            let featuredImageUrl = '';
+            let chefImageUrl = '';
+            
+            // Initialize Cloudinary upload widget
+            const featuredImageWidget = cloudinary.createUploadWidget({
+                cloudName: cloudName,
+                uploadPreset: uploadPreset,
+                sources: ['local', 'url'],
+                multiple: false,
+                clientAllowedFormats: ['image'],
+                maxImageFileSize: 5000000, // 5MB
+                cropping: true,
+                croppingAspectRatio: 4/3,
+                showSkipCropButton: false
+            }, (error, result) => {
+                if (!error && result && result.event === "success") {
+                    featuredImageUrl = result.info.secure_url;
+                    featuredImagePreviewImg.src = featuredImageUrl;
+                    featuredImagePreview.classList.remove('hidden');
+                }
+            });
+            
+            const chefImageWidget = cloudinary.createUploadWidget({
+                cloudName: cloudName,
+                uploadPreset: uploadPreset,
+                sources: ['local', 'url'],
+                multiple: false,
+                clientAllowedFormats: ['image'],
+                maxImageFileSize: 5000000, // 5MB
+                cropping: true,
+                croppingAspectRatio: 1,
+                croppingDefaultSelectionRatio: 1,
+                showSkipCropButton: false
+            }, (error, result) => {
+                if (!error && result && result.event === "success") {
+                    chefImageUrl = result.info.secure_url;
+                    chefImagePreviewImg.src = chefImageUrl;
+                    chefImagePreview.classList.remove('hidden');
+                }
+            });
+            
+            // Event listeners
+            uploadFeaturedImageBtn.addEventListener('click', () => {
+                featuredImageWidget.open();
+            });
+            
+            uploadChefImageBtn.addEventListener('click', () => {
+                chefImageWidget.open();
+            });
+            
+            addRecipeBtn.addEventListener('click', () => {
+                openModal('add');
+            });
+            
+            closeModal.addEventListener('click', () => {
+                closeRecipeModal();
+            });
+            
+            cancelBtn.addEventListener('click', () => {
+                closeRecipeModal();
+            });
+            
+            closeDeleteModal.addEventListener('click', () => {
+                deleteModal.classList.add('hidden');
+            });
+            
+            cancelDeleteBtn.addEventListener('click', () => {
+                deleteModal.classList.add('hidden');
+            });
+            
+            confirmDeleteBtn.addEventListener('click', () => {
+                if (recipeToDelete) {
+                    deleteRecipe(recipeToDelete);
+                }
+                deleteModal.classList.add('hidden');
+            });
+            
+            closeViewModal.addEventListener('click', () => {
+                viewModal.classList.add('hidden');
+            });
+            
+            closeViewBtn.addEventListener('click', () => {
+                viewModal.classList.add('hidden');
+            });
+            
+            recipeForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (validateForm()) {
+                    if (recipeId.value) {
+                        updateExistingRecipe();
+                    } else {
+                        addNewRecipe();
+                    }
+                }
+            });
+            
+            searchInput.addEventListener('input', () => {
+                filterRecipes();
+            });
+            
+            statusFilter.addEventListener('change', () => {
+                filterRecipes();
+            });
+            
+            resetFilters.addEventListener('click', () => {
+                searchInput.value = '';
+                statusFilter.value = 'all';
+                filterRecipes();
+            });
+            
+            prevPageBtn.addEventListener('click', () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    renderRecipes();
+                }
+            });
+            
+            nextPageBtn.addEventListener('click', () => {
+                const totalPages = Math.ceil(filteredRecipes.length / itemsPerPage);
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    renderRecipes();
+                }
+            });
+            
+            // Initialize the page
+            loadRecipes();
+            
+            // Functions
+            function loadRecipes() {
+                loadingIndicator.classList.remove('hidden');
+                recipesTable.classList.add('hidden');
+                pagination.classList.add('hidden');
+                noResults.classList.add('hidden');
+                
+                database.ref('recipes').once('value')
+                    .then((snapshot) => {
+                        allRecipes = [];
+                        snapshot.forEach((childSnapshot) => {
+                            const recipe = childSnapshot.val();
+                            recipe.id = childSnapshot.key;
+                            allRecipes.push(recipe);
+                        });
+                        
+                        // Sort recipes by timestamp (newest first)
+                        allRecipes.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                        
+                        filterRecipes();
+                        loadingIndicator.classList.add('hidden');
+                    })
+                    .catch((error) => {
+                        console.error("Error loading recipes:", error);
+                        loadingIndicator.classList.add('hidden');
+                        showErrorMessage("Error loading recipes. Please try again.");
+                    });
+            }
+            
+            function filterRecipes() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const statusFilterValue = statusFilter.value;
+                
+                filteredRecipes = allRecipes.filter(recipe => {
+                    const matchesSearch = recipe.dishName.toLowerCase().includes(searchTerm) || 
+                                        (recipe.chefName && recipe.chefName.toLowerCase().includes(searchTerm)) || 
+                                        (recipe.description && recipe.description.toLowerCase().includes(searchTerm));
+                    
+                    const matchesStatus = statusFilterValue === 'all' || 
+                                        recipe.status === statusFilterValue;
+                    
+                    return matchesSearch && matchesStatus;
+                });
+                
+                currentPage = 1;
+                renderRecipes();
+            }
+            
+            function renderRecipes() {
+                recipesTableBody.innerHTML = '';
+                
+                const startIndex = (currentPage - 1) * itemsPerPage;
+                const endIndex = Math.min(startIndex + itemsPerPage, filteredRecipes.length);
+                const paginatedRecipes = filteredRecipes.slice(startIndex, endIndex);
+                
+                if (paginatedRecipes.length === 0) {
+                    recipesTable.classList.add('hidden');
+                    pagination.classList.add('hidden');
+                    noResults.classList.remove('hidden');
+                } else {
+                    paginatedRecipes.forEach(recipe => {
+                        const row = document.createElement('tr');
+                        row.className = 'hover:bg-gray-50';
+                        
+                        row.innerHTML = `
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-medium text-gray-900">${recipe.dishName}</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                ${recipe.featuredImageUrl ? 
+                                    `<img src="${recipe.featuredImageUrl}" alt="${recipe.dishName}" class="w-16 h-16 object-cover rounded">` : 
+                                    '<span class="text-gray-400">No image</span>'}
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-medium text-gray-900">${recipe.chefName || 'N/A'}</div>
+                                ${recipe.chefImageUrl ? 
+                                    `<img src="${recipe.chefImageUrl}" alt="Chef" class="w-10 h-10 object-cover rounded-full mt-1">` : 
+                                    ''}
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-2 py-1 text-xs rounded-full ${recipe.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'}">
+                                    ${recipe.status === 'active' ? 'Active' : 'Inactive'}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                <button class="text-blue-600 hover:text-blue-900 mr-3 view-recipe" data-id="${recipe.id}">View</button>
+                                <button class="text-blue-600 hover:text-blue-900 mr-3 edit-recipe" data-id="${recipe.id}">Edit</button>
+                                <button class="text-red-600 hover:text-red-900 delete-recipe" data-id="${recipe.id}">Delete</button>
+                            </td>
+                        `;
+                        
+                        recipesTableBody.appendChild(row);
+                    });
+                    
+                    // Add event listeners to action buttons
+                    document.querySelectorAll('.view-recipe').forEach(button => {
+                        button.addEventListener('click', (e) => {
+                            const recipeId = e.target.getAttribute('data-id');
+                            viewRecipe(recipeId);
+                        });
+                    });
+                    
+                    document.querySelectorAll('.edit-recipe').forEach(button => {
+                        button.addEventListener('click', (e) => {
+                            const recipeId = e.target.getAttribute('data-id');
+                            openModal('edit', recipeId);
+                        });
+                    });
+                    
+                    document.querySelectorAll('.delete-recipe').forEach(button => {
+                        button.addEventListener('click', (e) => {
+                            const recipeId = e.target.getAttribute('data-id');
+                            showDeleteConfirmation(recipeId);
+                        });
+                    });
+                    
+                    // Update pagination controls
+                    updatePaginationControls();
+                    
+                    recipesTable.classList.remove('hidden');
+                    pagination.classList.remove('hidden');
+                    noResults.classList.add('hidden');
+                }
+            }
+            
+            function updatePaginationControls() {
+                const totalRecipes = filteredRecipes.length;
+                const totalPages = Math.ceil(totalRecipes / itemsPerPage);
+                
+                startItem.textContent = ((currentPage - 1) * itemsPerPage) + 1;
+                endItem.textContent = Math.min(currentPage * itemsPerPage, totalRecipes);
+                totalItems.textContent = totalRecipes;
+                
+                prevPageBtn.disabled = currentPage === 1;
+                nextPageBtn.disabled = currentPage === totalPages || totalPages === 0;
+                
+                // Update page numbers
+                pageNumbers.innerHTML = '';
+                
+                const maxVisiblePages = 5;
+                let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+                let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+                
+                if (endPage - startPage + 1 < maxVisiblePages) {
+                    startPage = Math.max(1, endPage - maxVisiblePages + 1);
+                }
+                
+                if (startPage > 1) {
+                    const firstPageBtn = document.createElement('button');
+                    firstPageBtn.className = `px-3 py-1 rounded ${currentPage === 1 ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`;
+                    firstPageBtn.textContent = '1';
+                    firstPageBtn.addEventListener('click', () => {
+                        currentPage = 1;
+                        renderRecipes();
+                    });
+                    pageNumbers.appendChild(firstPageBtn);
+                    
+                    if (startPage > 2) {
+                        const ellipsis = document.createElement('span');
+                        ellipsis.className = 'px-2 py-1';
+                        ellipsis.textContent = '...';
+                        pageNumbers.appendChild(ellipsis);
+                    }
+                }
+                
+                for (let i = startPage; i <= endPage; i++) {
+                    const pageBtn = document.createElement('button');
+                    pageBtn.className = `px-3 py-1 rounded ${currentPage === i ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`;
+                    pageBtn.textContent = i;
+                    pageBtn.addEventListener('click', () => {
+                        currentPage = i;
+                        renderRecipes();
+                    });
+                    pageNumbers.appendChild(pageBtn);
+                }
+                
+                if (endPage < totalPages) {
+                    if (endPage < totalPages - 1) {
+                        const ellipsis = document.createElement('span');
+                        ellipsis.className = 'px-2 py-1';
+                        ellipsis.textContent = '...';
+                        pageNumbers.appendChild(ellipsis);
+                    }
+                    
+                    const lastPageBtn = document.createElement('button');
+                    lastPageBtn.className = `px-3 py-1 rounded ${currentPage === totalPages ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`;
+                    lastPageBtn.textContent = totalPages;
+                    lastPageBtn.addEventListener('click', () => {
+                        currentPage = totalPages;
+                        renderRecipes();
+                    });
+                    pageNumbers.appendChild(lastPageBtn);
+                }
+            }
+            
+            function openModal(mode, recipeId = null) {
+                resetForm();
+                
+                if (mode === 'edit' && recipeId) {
+                    modalTitle.textContent = 'Edit Recipe';
+                    saveBtn.textContent = 'Update Recipe';
+                    
+                    // Find the recipe to edit
+                    const recipeToEdit = allRecipes.find(recipe => recipe.id === recipeId);
+                    if (recipeToEdit) {
+                        // Populate form fields
+                        recipeId.value = recipeToEdit.id;
+                        dishName.value = recipeToEdit.dishName;
+                        chefName.value = recipeToEdit.chefName || '';
+                        
+                        if (recipeToEdit.description) {
+                            descriptionEditor.root.innerHTML = recipeToEdit.description;
+                        }
+                        
+                        if (recipeToEdit.ingredients) {
+                            ingredientsEditor.root.innerHTML = recipeToEdit.ingredients;
+                        }
+                        
+                        if (recipeToEdit.preparation) {
+                            preparationEditor.root.innerHTML = recipeToEdit.preparation;
+                        }
+                        
+                        youtubeUrl.value = recipeToEdit.youtubeUrl || '';
+                        status.value = recipeToEdit.status;
+                        
+                        // Chef details
+                        if (recipeToEdit.chefDetails) {
+                            chefDetailsEditor.root.innerHTML = recipeToEdit.chefDetails;
+                        }
+                        
+                        // Featured image
+                        if (recipeToEdit.featuredImageUrl) {
+                            featuredImageUrl = recipeToEdit.featuredImageUrl;
+                            featuredImagePreviewImg.src = featuredImageUrl;
+                            featuredImagePreview.classList.remove('hidden');
+                        }
+                        
+                        // Chef image
+                        if (recipeToEdit.chefImageUrl) {
+                            chefImageUrl = recipeToEdit.chefImageUrl;
+                            chefImagePreviewImg.src = chefImageUrl;
+                            chefImagePreview.classList.remove('hidden');
+                        }
+                    }
+                } else {
+                    modalTitle.textContent = 'Add New Recipe';
+                    saveBtn.textContent = 'Save Recipe';
+                }
+                
+                recipeModal.classList.remove('hidden');
+            }
+            
+            function viewRecipe(recipeId) {
+                const recipe = allRecipes.find(r => r.id === recipeId);
+                if (!recipe) return;
+                
+                viewModalTitle.textContent = recipe.dishName;
+                viewDishName.textContent = recipe.dishName;
+                
+                if (recipe.description) {
+                    viewDescription.innerHTML = recipe.description;
+                } else {
+                    viewDescription.innerHTML = '<p>No description available.</p>';
+                }
+                
+                viewStatus.textContent = recipe.status === 'active' ? 'Active' : 'Inactive';
+                
+                if (recipe.youtubeUrl) {
+                    viewYoutubeUrl.href = recipe.youtubeUrl;
+                    viewYoutubeUrl.textContent = recipe.youtubeUrl;
+                } else {
+                    viewYoutubeUrl.textContent = 'Not provided';
+                }
+                
+                viewChefName.textContent = recipe.chefName || 'Not provided';
+                
+                if (recipe.chefDetails) {
+                    viewChefDetails.innerHTML = recipe.chefDetails;
+                } else {
+                    viewChefDetails.innerHTML = '<p>No chef details available.</p>';
+                }
+                
+                if (recipe.chefImageUrl) {
+                    viewChefImage.src = recipe.chefImageUrl;
+                    viewChefImageContainer.classList.remove('hidden');
+                } else {
+                    viewChefImageContainer.classList.add('hidden');
+                }
+                
+                if (recipe.featuredImageUrl) {
+                    viewFeaturedImage.src = recipe.featuredImageUrl;
+                    viewFeaturedImageContainer.classList.remove('hidden');
+                } else {
+                    viewFeaturedImageContainer.classList.add('hidden');
+                }
+                
+                if (recipe.ingredients) {
+                    viewIngredients.innerHTML = recipe.ingredients;
+                } else {
+                    viewIngredients.innerHTML = '<p>No ingredients listed.</p>';
+                }
+                
+                if (recipe.preparation) {
+                    viewPreparation.innerHTML = recipe.preparation;
+                } else {
+                    viewPreparation.innerHTML = '<p>No preparation steps available.</p>';
+                }
+                
+                viewModal.classList.remove('hidden');
+            }
+            
+            function closeRecipeModal() {
+                recipeModal.classList.add('hidden');
+            }
+            
+            function resetForm() {
+                recipeForm.reset();
+                recipeId.value = '';
+                descriptionEditor.root.innerHTML = '';
+                ingredientsEditor.root.innerHTML = '';
+                preparationEditor.root.innerHTML = '';
+                chefDetailsEditor.root.innerHTML = '';
+                featuredImageUrl = '';
+                chefImageUrl = '';
+                featuredImagePreview.classList.add('hidden');
+                chefImagePreview.classList.add('hidden');
+                
+                // Clear validation styles
+                const inputs = recipeForm.querySelectorAll('input, select');
+                inputs.forEach(input => {
+                    input.classList.remove('border-red-500');
+                });
+
+                document.querySelectorAll('.ql-container').forEach(editor => {
+                    editor.classList.remove('border-red-500');
+                });
+            }
+            
+            function validateForm() {
+                let isValid = true;
+                
+                // Validate dish name
+                if (!dishName.value.trim()) {
+                    dishName.classList.add('border-red-500');
+                    isValid = false;
+                } else {
+                    dishName.classList.remove('border-red-500');
+                }
+                
+                // Validate chef name
+                if (!chefName.value.trim()) {
+                    chefName.classList.add('border-red-500');
+                    isValid = false;
+                } else {
+                    chefName.classList.remove('border-red-500');
+                }
+                
+                // Validate description
+                const descriptionContent = descriptionEditor.root.innerHTML;
+                if (!descriptionContent || descriptionContent === '<p><br></p>' || descriptionContent === '<p></p>') {
+                    descriptionEditor.root.classList.add('border-red-500');
+                    isValid = false;
+                } else {
+                    descriptionEditor.root.classList.remove('border-red-500');
+                }
+                
+                // Validate ingredients
+                const ingredientsContent = ingredientsEditor.root.innerHTML;
+                if (!ingredientsContent || ingredientsContent === '<p><br></p>' || ingredientsContent === '<p></p>') {
+                    ingredientsEditor.root.classList.add('border-red-500');
+                    isValid = false;
+                } else {
+                    ingredientsEditor.root.classList.remove('border-red-500');
+                }
+                
+                // Validate preparation
+                const preparationContent = preparationEditor.root.innerHTML;
+                if (!preparationContent || preparationContent === '<p><br></p>' || preparationContent === '<p></p>') {
+                    preparationEditor.root.classList.add('border-red-500');
+                    isValid = false;
+                } else {
+                    preparationEditor.root.classList.remove('border-red-500');
+                }
+                
+                // Validate chef details
+                const chefDetailsContent = chefDetailsEditor.root.innerHTML;
+                if (!chefDetailsContent || chefDetailsContent === '<p><br></p>' || chefDetailsContent === '<p></p>') {
+                    chefDetailsEditor.root.classList.add('border-red-500');
+                    isValid = false;
+                } else {
+                    chefDetailsEditor.root.classList.remove('border-red-500');
+                }
+                
+                // Validate featured image for new recipes
+                if (!recipeId.value && !featuredImageUrl) {
+                    showErrorMessage('Featured image is required for new recipes.');
+                    isValid = false;
+                }
+                
+                return isValid;
+            }
+            
+            function addNewRecipe() {
+                const recipeData = {
+                    dishName: dishName.value,
+                    chefName: chefName.value,
+                    description: descriptionEditor.root.innerHTML,
+                    ingredients: ingredientsEditor.root.innerHTML,
+                    preparation: preparationEditor.root.innerHTML,
+                    chefDetails: chefDetailsEditor.root.innerHTML,
+                    youtubeUrl: youtubeUrl.value,
+                    status: status.value,
+                    timestamp: Date.now()
+                };
+                
+                if (featuredImageUrl) {
+                    recipeData.featuredImageUrl = featuredImageUrl;
+                }
+                
+                if (chefImageUrl) {
+                    recipeData.chefImageUrl = chefImageUrl;
+                }
+                
+                saveBtn.disabled = true;
+                saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Saving...';
+                
+                database.ref('recipes').push(recipeData)
+                    .then(() => {
+                        showSuccessMessage('Recipe added successfully!');
+                        loadRecipes();
+                        closeRecipeModal();
+                    })
+                    .catch((error) => {
+                        console.error("Error adding recipe:", error);
+                        showErrorMessage('Error adding recipe. Please try again.');
+                    })
+                    .finally(() => {
+                        saveBtn.disabled = false;
+                        saveBtn.innerHTML = 'Save Recipe';
+                    });
+            }
+            
+            function updateExistingRecipe() {
+                const id = recipeId.value;
+               
+                
+                // First, get the current recipe data to preserve existing images
+    database.ref('recipes/' + id).once('value')
+        .then((snapshot) => {
+            const currentRecipe = snapshot.val();
+            
+            const recipeData = {
+                dishName: dishName.value,
+                chefName: chefName.value,
+                description: descriptionEditor.root.innerHTML,
+                ingredients: ingredientsEditor.root.innerHTML,
+                preparation: preparationEditor.root.innerHTML,
+                chefDetails: chefDetailsEditor.root.innerHTML,
+                youtubeUrl: youtubeUrl.value,
+                status: status.value,
+                timestamp: currentRecipe.timestamp || Date.now() // Preserve original timestamp
+            };
+            
+            // Preserve existing images if no new ones were uploaded
+            if (featuredImageUrl) {
+                recipeData.featuredImageUrl = featuredImageUrl;
+            } else if (currentRecipe.featuredImageUrl) {
+                recipeData.featuredImageUrl = currentRecipe.featuredImageUrl;
+            }
+            
+            if (chefImageUrl) {
+                recipeData.chefImageUrl = chefImageUrl;
+            } else if (currentRecipe.chefImageUrl) {
+                recipeData.chefImageUrl = currentRecipe.chefImageUrl;
+            }
+            
+            saveBtn.disabled = true;
+            saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Updating...';
+            
+            return database.ref('recipes/' + id).update(recipeData);
+        })
+        .then(() => {
+            showSuccessMessage('Recipe updated successfully!');
+            loadRecipes();
+            closeRecipeModal();
+        })
+        .catch((error) => {
+            console.error("Error updating recipe:", error);
+            showErrorMessage('Error updating recipe. Please try again.');
+        })
+        .finally(() => {
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = 'Update Recipe';
+        });
+            }
+            
+            function showDeleteConfirmation(id) {
+                recipeToDelete = id;
+                deleteModal.classList.remove('hidden');
+            }
+            
+            function deleteRecipe(id) {
+                database.ref('recipes/' + id).remove()
+                    .then(() => {
+                        showSuccessMessage('Recipe deleted successfully!');
+                        // Remove the deleted recipe from our local arrays
+                        allRecipes = allRecipes.filter(recipe => recipe.id !== id);
+                        filteredRecipes = filteredRecipes.filter(recipe => recipe.id !== id);
+                        renderRecipes();
+                    })
+                    .catch((error) => {
+                        console.error("Error deleting recipe:", error);
+                        showErrorMessage('Error deleting recipe. Please try again.');
+                    });
+            }
+            
+            function showSuccessMessage(message) {
+                showToast(message, 'green');
+            }
+            
+            function showErrorMessage(message) {
+                showToast(message, 'red');
+            }
+            
+            function showToast(message, color) {
+                const toast = document.createElement('div');
+                toast.className = `fixed top-4 right-4 bg-${color}-500 text-white px-6 py-3 rounded-lg shadow-lg flex items-center toast`;
+                toast.innerHTML = `
+                    <i class="fas ${color === 'green' ? 'fa-check-circle' : 'fa-exclamation-circle'} mr-2"></i>
+                    <span>${message}</span>
+                `;
+                document.body.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    setTimeout(() => {
+                        toast.remove();
+                    }, 500);
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>

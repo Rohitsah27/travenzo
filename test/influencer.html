@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="zxx" dir="lrt">
+
+<head>
+    <style>
+    /* Optional: Add some styling for captions */
+    .gallery-caption {
+        position: absolute;
+        bottom: 10px;
+        left: 10px;
+        right: 10px;
+        background: rgba(0,0,0,0.5);
+        color: white;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 14px;
+        text-align: center;
+    }
+    
+    /* Spinner styling */
+    .spinner-border {
+        display: inline-block;
+        width: 2rem;
+        height: 2rem;
+        vertical-align: text-bottom;
+        border: 0.25em solid currentColor;
+        border-right-color: transparent;
+        border-radius: 50%;
+        animation: spinner-border .75s linear infinite;
+    }
+    
+    @keyframes spinner-border {
+        to { transform: rotate(360deg); }
+    }
+</style>
+    <style>
+  :root { --aspect-ratio: 56.25%; }
+  .yt-aspect { width: 100%; padding-top: var(--aspect-ratio); position: relative; }
+  .yt-thumb { position: absolute; inset: 0; background-size: cover; background-position: center; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .yt-play { width: 68px; height: 68px; border-radius: 50%; background: rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center; }
+  .yt-play:before { content: ''; display: inline-block; margin-left: 3px; border-style: solid; border-width: 12px 0 12px 20px; border-color: transparent transparent transparent white; }
+  .yt-aspect iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
+    <script>
+        const setTheme = (theme) => {
+            theme ??= localStorage.theme || "light";
+            document.documentElement.dataset.theme = theme;
+            localStorage.theme = theme;
+        };
+        setTheme();
+    </script>
+    <meta logo="./images/logo (1).png">
+    <meta white-logo="./images/logo (1).png">
+
+    <meta charset="UTF-8">
+
+    <!-- Title -->
+    <title>travenzogo</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" sizes="20x20" href="./images/logo (1).png">
+
+    <!-- Bootstrap CSS (Use local if available) -->
+    <!-- Replace if hosted locally, e.g., /assets/css/bootstrap.min.css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/remixicon.css">
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/plugin.css">
+
+    <!-- Main Style -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/main-style.css">
+    <link rel="stylesheet" type="text/css" href="./assets/css/custom.css">
+
+    <!-- Font Awesome (Replace if hosted locally) -->
+    <!-- Example of replacing: <link rel="stylesheet" href="/assets/css/fontawesome.min.css"> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+
+<body>
+
+
+    <div id="header"></div>
+
+    <main>
+        <!-- Hero area S t a r t-->
+        <!-- Hero area S t a r t-->
+        <section class="hero-padding-for-three video-overlay position-relative">
+            <!-- Video -->
+            <div class="hero-bg-video">
+                <video class="hero-slider-video video-cover" loop autoplay muted>
+                    <source src="https://videos.pexels.com/video-files/2146395/2146395-uhd_2560_1440_25fps.mp4"
+                        type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <div class="container">
+                <div class="row align-items-center justify-content-center g-4">
+                    <div class="hero-caption-three position-relative text-center z-3">
+                        <h4 class="title wow fadeInUp" data-wow-delay="0.0s">
+                            The world is waiting — pack your curiosity and let's go.
+                        </h4>
+                        <p class="pera wow fadeInUp" data-wow-delay="0.1s">
+                            To explore the world is to expand your soul, your story, and your sense of wonder.
+                        </p>
+                    </div>
+                    <!-- <div class="hero-footer justify-content-center position-relative z-3 wow fadeInUp"
+                        data-wow-delay="0.3s">
+                        <div class="all-user">
+                            <div class="happy-user">
+                                <img src="/assets/images/hero/user-1.jpeg" alt="dartdigitalagency">
+                            </div>
+                            <div class="happy-user">
+                                <img src="/assets/images/hero/user-2.png" alt="dartdigitalagency">
+                            </div>
+                            <div class="happy-user">
+                                <img src="/assets/images/hero/user-3.png" alt="dartdigitalagency">
+                            </div>
+                            <div class="happy-user">
+                                <img src="/assets/images/hero/user-4.jpeg" alt="dartdigitalagency">
+                            </div>
+                            <div class="happy-user-count">
+                                <p class="user-count">5k+</p>
+                            </div>
+                            <p class="pera">Happy Customer</p>
+                            <span class="wave-emoji">
+                                <img src="https://www.way4travels.com/assets/images/icon/hand.png" alt="dartdigitalagency">
+                            </span>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+        </section>
+        <!--/ End-of Hero-->
+        <!--/ End-of Hero-->
+        <section class="about-section section-padding2 pb-2">
+            <div class="container">
+                <div class="about-wrapp">
+                    <div class="iudsf hywus">
+                        <h2 class="title">Let’s Create Unforgettable Travel Stories Together</h2>
+                        <div>
+                            <At>Are you a travel influencer with a passion for storytelling, adventure, and capturing
+                                moments that inspire? Join our growing community of explorers and let’s redefine the way
+                                the world experiences travel. At Travenzo, we collaborate with authentic voices who
+                                bring destinations to life — from offbeat escapes to luxury getaways. Whether you’re a
+                                seasoned traveler or a rising creator, we’re here to support your journey with exciting
+                                opportunities, brand partnerships, sponsored trips, and global exposure.</p>
+
+                        </div>
+                    </div>
+                    <button class="btn-primary-icon-sm border-radius-20 about-btn-sehj mt-3">
+                        <span>Read more</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+      
+
+        
+                          
+
+
+  
+
+        <section class="package-area section-padding2">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="swiper hotel-phdik">
+                        <div class="swiper-wrapper" id="videoCards">
+
+                        </div>
+                        <div class="swiper-button-next">
+                            <i class="ri-arrow-right-s-line"></i>
+                        </div>
+                        <div class="swiper-button-prev">
+                            <i class="ri-arrow-left-s-line"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+       <!-- Gallery Section start -->
+<section class="section-padding2 gallery-see">
+    <div class="container">
+        <div class="section-title text-center">
+            <h4 class="title text-center">
+                Gallery
+            </h4>
+            <span class="highlights fancy-font font-400 pt-3">Captured Celebrations, Eternal Memories</span>
+        </div>
+        <div class="dhGIJn" id="dynamicGalleryContainer">
+            <!-- Loading placeholder -->
+            <div class="text-center py-5">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-2">Loading gallery images...</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Gallery Section End -->
+        <script>
+            document.querySelector('.prev-arrow').addEventListener('click', function () {
+                const container = document.querySelector('.jbIGue');
+                container.scrollBy({
+                    left: -container.clientWidth,
+                    behavior: 'smooth'
+                });
+            });
+
+            document.querySelector('.next-arrow').addEventListener('click', function () {
+                const container = document.querySelector('.jbIGue');
+                container.scrollBy({
+                    left: container.clientWidth,
+                    behavior: 'smooth'
+                });
+            });
+        </script>
+
+        <!-- ------------------------------------- influencer details page ---------------------------------------- -->
+
+
+
+        <style>
+            body {
+                background-color: #f8f9fa;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            }
+
+            .section-padding2 {
+                padding: 60px 0;
+            }
+
+            .section-title h4 {
+                font-weight: 700;
+                color: #2c3e50;
+                margin-bottom: 15px;
+            }
+
+            .section-title .pera {
+                color: #7f8c8d;
+                margin-bottom: 30px;
+            }
+
+            .card {
+                border: none;
+                border-radius: 12px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+                margin-bottom: 30px;
+            }
+
+            .card-body {
+                padding: 30px;
+            }
+
+            .contact-label {
+                font-weight: 600;
+                color: #2c3e50;
+                margin-bottom: 8px;
+                display: block;
+            }
+
+            .contact-input,
+            .contact-textarea {
+                border: 1px solid #e0e0e0;
+                border-radius: 8px;
+                padding: 12px 15px;
+                transition: all 0.3s;
+            }
+
+            .contact-input:focus,
+            .contact-textarea:focus {
+                border-color: #4CAFAD;
+                box-shadow: 0 0 0 0.25rem rgba(76, 175, 173, 0.25);
+            }
+
+            .custom-file-upload {
+                border: 2px dashed #ddd;
+                border-radius: 8px;
+                padding: 20px;
+                text-align: center;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+            .custom-file-upload:hover {
+                border-color: #4CAFAD;
+                background-color: rgba(76, 175, 173, 0.05);
+            }
+
+            .file-upload-label {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                color: #666;
+            }
+
+            .file-upload-label i {
+                font-size: 24px;
+                margin-bottom: 10px;
+                color: #4CAFAD;
+            }
+
+            .file-upload-label .small {
+                font-size: 12px;
+                margin-top: 5px;
+            }
+
+            .image-preview-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+                gap: 10px;
+            }
+
+            .image-preview-grid .preview-item {
+                height: 120px;
+                background-size: cover;
+                background-position: center;
+                border-radius: 8px;
+                position: relative;
+            }
+
+            .image-preview-grid .preview-item .remove-btn {
+                position: absolute;
+                top: 5px;
+                right: 5px;
+                background: rgba(0, 0, 0, 0.5);
+                color: white;
+                border: none;
+                width: 24px;
+                height: 24px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+            }
+
+            .btn-primary {
+                background-color: #4CAFAD;
+                border-color: #4CAFAD;
+                padding: 10px 25px;
+                border-radius: 8px;
+                font-weight: 600;
+            }
+
+            .btn-primary:hover {
+                background-color: #3d8b89;
+                border-color: #3d8b89;
+            }
+
+            .table {
+                margin-bottom: 0;
+            }
+
+            .table th {
+                font-weight: 600;
+                color: #2c3e50;
+                border-top: none;
+            }
+
+            .badge {
+                font-weight: 500;
+                padding: 5px 10px;
+                border-radius: 50px;
+            }
+
+            .input-group-text {
+                background-color: #f8f9fa;
+                border-right: none;
+            }
+
+            .input-group .form-control {
+                border-left: none;
+            }
+        </style>
+
+
+
+
+          <section class="section-padding2" >
+        <div class="container">
+            <div class="section-title text-center">
+                <h4 class="title">Add New Travel Experience</h4>
+                <p class="pera">Share your latest travel adventure with our community</p>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <form id="influencerForm">
+                        <div class="row g-4">
+                            <!-- Category Selection -->
+                            <div class="col-md-6">
+                                <div class="contact-form">
+                                    <label class="contact-label">Collaboration Category <span
+                                            class="text-danger">*</span></label>
+                                    <select id="category" name="category" class="form-control contact-input" required>
+                                        <option value="">Select your category</option>
+                                        <option value="micro">Micro Influencer (10k-50k followers)</option>
+                                        <option value="large">Large Influencer (50k+ followers)</option>
+                                        <option value="student">Student Ambassador</option>
+                                        <option value="photographer">Photographer / Traveller</option>
+                                        <option value="crew">Travenzo Crew Member</option>
+                                    </select>
+                                    <div class="invalid-feedback">Please select a category</div>
+                                </div>
+                            </div>
+
+                            <!-- Place Name -->
+                            <div class="col-md-6">
+                                <div class="contact-form">
+                                    <label class="contact-label">Place Name <span class="text-danger">*</span></label>
+                                    <input type="text" id="placeName" name="placeName"
+                                        class="form-control contact-input" placeholder="e.g., Bali Beach Resort"
+                                        required>
+                                    <div class="invalid-feedback">Please enter a place name</div>
+                                </div>
+                            </div>
+
+                            <!-- Location -->
+                            <div class="col-md-6">
+                                <div class="contact-form">
+                                    <label class="contact-label">Location <span class="text-danger">*</span></label>
+                                    <input type="text" id="location" name="location" class="form-control contact-input"
+                                        placeholder="City, Country" required>
+                                    <div class="invalid-feedback">Please enter a location</div>
+                                </div>
+                            </div>
+
+                            
+                            <!-- Travel Date -->
+                            <div class="col-md-6">
+            <div class="contact-form">
+                <label class="contact-label">Travel Date <span class="text-danger">*</span></label>
+                <input type="date" id="travelDate" name="travelDate" class="form-control contact-input" required>
+                <div class="invalid-feedback">Please select a valid travel date (not in the future)</div>
+            </div>
+        </div>
+
+                            <!-- Number of People -->
+                            <div class="col-md-4">
+                                <div class="contact-form">
+                                    <label class="contact-label">Number of People <span
+                                            class="text-danger">*</span></label>
+                                    <select id="groupSize" name="groupSize" class="form-control contact-input" required>
+                                        <option value="">Select group size</option>
+                                        <option value="1">1 (Solo)</option>
+                                        <option value="2">2</option>
+                                        <option value="3-5">3-5</option>
+                                        <option value="6-10">6-10</option>
+                                        <option value="10+">10+</option>
+                                    </select>
+                                    <div class="invalid-feedback">Please select group size</div>
+                                </div>
+                            </div>
+
+                            <!-- Transportation -->
+                            <div class="col-md-4">
+                                <div class="contact-form">
+                                    <label class="contact-label">Transportation <span
+                                            class="text-danger">*</span></label>
+                                    <select id="transport" name="transport" class="form-control contact-input" required>
+                                        <option value="">Select preferred transport</option>
+                                        <option value="flight">Flight</option>
+                                        <option value="train">Train</option>
+                                        <option value="bus">Bus</option>
+                                        <option value="car">Car</option>
+                                        <option value="bike">Bike</option>
+                                        <option value="walking">Walking/Hiking</option>
+                                    </select>
+                                    <div class="invalid-feedback">Please select transportation</div>
+                                </div>
+                            </div>
+
+                            <!-- Experience Description -->
+                            <div class="col-12">
+                                <div class="contact-form">
+                                    <label class="contact-label">Experience Description <span
+                                            class="text-danger">*</span></label>
+                                    <textarea id="description" name="description" rows="4"
+                                        class="form-control contact-textarea"
+                                        placeholder="Tell us about your experience at this place..."
+                                        required></textarea>
+                                    <div class="invalid-feedback">Please enter a description</div>
+                                </div>
+                            </div>
+
+                            <!-- Image Upload -->
+                            <div class="col-12">
+                                <div class="contact-form">
+                                    <label class="contact-label">Upload Images</label>
+                                    <div class="custom-file-upload">
+                                        <input type="file" id="file-upload" name="file-upload" multiple
+                                            class="form-control" accept="image/*">
+                                        <div class="file-upload-label">
+                                            <i class="ri-upload-cloud-line"></i>
+                                            <span>Click to upload or drag and drop</span>
+                                            <p class="small">PNG, JPG, GIF up to 10MB</p>
+                                        </div>
+                                    </div>
+                                    <div id="image-preview" class="image-preview-grid mt-3"></div>
+                                </div>
+                            </div>
+
+                            <!-- Tags -->
+                            <div class="col-md-6">
+                                <div class="contact-form">
+                                    <label class="contact-label">Tags (Separate with commas)</label>
+                                    <input type="text" id="tags" name="tags" class="form-control contact-input"
+                                        placeholder="e.g., beach, luxury, family-friendly">
+                                </div>
+                            </div>
+
+                            <!-- Social Media Links -->
+                            <div class="col-md-6">
+                                <div class="contact-form">
+                                    <label class="contact-label">Instagram Post URL</label>
+                                    <div class="input-group" style="flex-wrap: nowrap;">
+                                        <span class="input-group-text"><i class="ri-instagram-line"></i></span>
+                                        <input type="url" name="instagram" class="form-control contact-input"
+                                            placeholder="https://instagram.com/p/...">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="contact-form">
+                                    <label class="contact-label">YouTube Video URL</label>
+                                    <div class="input-group" style="flex-wrap: nowrap;">
+                                        <span class="input-group-text"><i class="ri-youtube-line"></i></span>
+                                        <input type="url" name="youtube" class="form-control contact-input"
+                                            placeholder="https://youtube.com/watch?v=...">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="contact-form">
+                                    <label class="contact-label">Other URL</label>
+                                    <div class="input-group" style="flex-wrap: nowrap;">
+                                        <span class="input-group-text"><i class="fa-solid fa-link"></i></span>
+                                        <input type="url" name="other" class="form-control contact-input"
+                                            placeholder="https://example.com">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Submission Button -->
+                            <div class="col-12 text-center mt-4">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="ri-send-plane-line me-2"></i> Submit Collaboration
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Recent Collaborations -->
+            <!-- <div class="section-title text-center mt-5">
+                <h4 class="title">Your Recent Collaborations</h4>
+            </div> -->
+
+            <!-- <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Place</th>
+                                    <th>Category</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Views</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentCollaborationsBody">
+                             
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div> -->
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <div style="max-width:1340px; margin:60px auto; padding:20px;">
+    <div style="
+      background:#ffffff;
+      border:1px solid #e5e7eb;
+      border-radius:10px;
+      padding:30px;
+      text-align:center;
+      box-shadow:0 3px 8px rgba(0,0,0,.05);
+    ">
+
+      <h2 style="margin:0 0 20px 0; font-size:26px; color:#374151;">🎉 Special Discount Coupon</h2>
+
+      <!-- Table-like coupon info -->
+      <table style="width:100%; border-collapse:collapse; margin-bottom:20px; font-size:16px; color:#374151;">
+        <tr style="background:#f1f5f9;">
+          <th style="padding:12px; border:1px solid #e5e7eb; text-align:left;">Discount</th>
+          <td style="padding:12px; border:1px solid #e5e7eb; font-weight:bold; color:#2563eb;">20% OFF</td>
+        </tr>
+        <tr>
+          <th style="padding:12px; border:1px solid #e5e7eb; text-align:left;">Coupon Code</th>
+          <td style="padding:12px; border:1px solid #e5e7eb;">
+            <span id="couponText" style="font-family:monospace; font-size:18px; font-weight:bold; color:#1e293b;">SAVE20</span>
+            <button id="copyBtn" style="
+              margin-left:12px;
+              cursor:pointer;
+              background:#bfdbfe;
+              color:#1e3a8a;
+              border:0;
+              padding:6px 14px;
+              font-size:14px;
+              font-weight:bold;
+              border-radius:6px;
+            ">Copy</button>
+          </td>
+        </tr>
+        <tr style="background:#f1f5f9;">
+          <th style="padding:12px; border:1px solid #e5e7eb; text-align:left;">Expiry Date</th>
+          <td style="padding:12px; border:1px solid #e5e7eb; color:#dc2626; font-weight:bold;">30 Sep 2025</td>
+        </tr>
+      </table>
+
+      <!-- Buttons -->
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <button id="shareBtn" style="
+          cursor:pointer;
+          background:#3b82f6;
+          color:#fff;
+          border:0;
+          padding:10px 22px;
+          font-size:15px;
+          font-weight:bold;
+          border-radius:6px;
+        ">Share</button>
+
+        <a id="waBtn" href="#" target="_blank" style="
+          text-decoration:none;
+          background:#22c55e;
+          color:#fff;
+          padding:10px 22px;
+          font-size:15px;
+          font-weight:bold;
+          border-radius:6px;
+        ">Share on WhatsApp</a>
+      </div>
+
+      <!-- Message -->
+      <p id="msg" style="margin-top:15px; font-size:14px; color:#16a34a; display:none;">Copied to clipboard!</p>
+    </div>
+  </div>
+
+  <script>
+    const coupon = document.getElementById("couponText").innerText.trim();
+    const msg = document.getElementById("msg");
+    const copyBtn = document.getElementById("copyBtn");
+    const shareBtn = document.getElementById("shareBtn");
+    const waBtn = document.getElementById("waBtn");
+
+    // Copy Function
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(coupon);
+        msg.style.display = "block";
+        setTimeout(() => msg.style.display = "none", 1500);
+      } catch {
+        alert("Copy failed, please copy manually.");
+      }
+    });
+
+    // Share Button (Native Share API if supported)
+    shareBtn.addEventListener("click", async () => {
+      const text = `Use coupon "${coupon}" to get 20% OFF. Valid until 30 Sep 2025.`;
+      const url = location.href;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "Special Coupon", text, url });
+        } catch { /* cancelled */ }
+      } else {
+        alert("Sharing not supported in this browser.");
+      }
+    });
+
+    // WhatsApp Button
+    waBtn.href = `https://wa.me/?text=${encodeURIComponent("Use coupon '" + coupon + "' to get 20% OFF! Valid till 30 Sep 2025. " + location.href)}`;
+  </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    <!-- Required Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        // Initialize Firebase
+        const firebaseConfig = {
+        apiKey: "AIzaSyA77UnI7njc3Lyg2P2XUjMjYpCJEGQ0BgQ",
+        authDomain: "travenzo.firebaseapp.com",
+        projectId: "travenzo",
+        storageBucket: "travenzo.firebasestorage.app",
+        messagingSenderId: "284571894827",
+        appId: "1:284571894827:web:25457cc673c3659a97566e",
+        measurementId: "G-JERJBMZ40P",
+        databaseURL: "https://travenzo-default-rtdb.firebaseio.com/"
+    };
+
+
+    // Function to check if user is logged in (based on your session system)
+function isUserLoggedIn() {
+    const sessionId = getCookie('sessionId');
+    return sessionId !== null;
+}
+
+// Function to get user email from session
+function getUserEmail() {
+    return new Promise((resolve) => {
+        const sessionId = getCookie('sessionId');
+        
+        if (sessionId) {
+            // Check if session is valid in Firebase
+            firebase.database().ref('activeSessions/' + sessionId).once('value')
+                .then((snapshot) => {
+                    if (snapshot.exists()) {
+                        const sessionData = snapshot.val();
+                        resolve(sessionData.email);
+                    } else {
+                        resolve(null);
+                    }
+                })
+                .catch((error) => {
+                    console.error('Error checking session:', error);
+                    resolve(null);
+                });
+        } else {
+            resolve(null);
+        }
+    });
+}
+
+    firebase.initializeApp(firebaseConfig);
+    const database = firebase.database();
+    const auth = firebase.auth();
+
+    // Cloudinary configuration
+    const cloudName = 'dy3igpput';
+    const uploadPreset = 'travenzo_preset';
+
+        // Initialize form and validation
+       document.addEventListener('DOMContentLoaded', function() {
+        // Initialize recent collaborations
+        loadRecentCollaborations();
+
+        // Set today's date as default for travel date
+        const today = new Date();
+        const todayFormatted = today.toISOString().split('T')[0];
+        document.getElementById('travelDate').value = todayFormatted;
+        document.getElementById('travelDate').max = todayFormatted;
+
+            // Image upload preview functionality
+            document.getElementById('file-upload').addEventListener('change', function (e) {
+                const previewContainer = document.getElementById('image-preview');
+                previewContainer.innerHTML = '';
+
+                if (this.files && this.files.length > 0) {
+                    Array.from(this.files).forEach(file => {
+                        // Validate file type and size
+                        if (!file.type.match('image.*')) {
+                            showError('Only image files are allowed (JPEG, PNG, GIF)');
+                            return;
+                        }
+
+                        if (file.size > 10 * 1024 * 1024) { // 10MB
+                            showError('Image size should be less than 10MB');
+                            return;
+                        }
+
+                        const reader = new FileReader();
+
+                        reader.onload = function (event) {
+                            const previewItem = document.createElement('div');
+                            previewItem.className = 'preview-item';
+                            previewItem.style.backgroundImage = `url(${event.target.result})`;
+
+                            const removeBtn = document.createElement('button');
+                            removeBtn.className = 'remove-btn';
+                            removeBtn.innerHTML = '&times;';
+                            removeBtn.addEventListener('click', function (e) {
+                                e.stopPropagation();
+                                previewItem.remove();
+                            });
+
+                            previewItem.appendChild(removeBtn);
+                            previewContainer.appendChild(previewItem);
+                        }
+
+                        reader.readAsDataURL(file);
+                    });
+                }
+            });
+
+            // Form submission handler
+            document.getElementById('influencerForm').addEventListener('submit', async function (e) {
+                e.preventDefault();
+
+
+                 if (!isUserLoggedIn()) {
+            // Redirect to register page if not logged in
+            Swal.fire({
+                icon: 'warning',
+                title: 'Authentication Required',
+                text: 'Please log in or register to book this package.',
+                confirmButtonText: 'OK'
+            }).then(() => {
+                window.location.href = 'register.html';
+            });
+            return;
+        }
+        
+        // Get user email from session
+        const userEmail = await getUserEmail();
+        
+        if (!userEmail) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Session Expired',
+                text: 'Your session has expired. Please log in again.',
+                confirmButtonText: 'OK'
+            }).then(() => {
+                window.location.href = 'register.html';
+            });
+            return;
+        }
+
+                // Validate form
+                if (!validateForm()) {
+                    return;
+                }
+
+              
+
+                // Show loading indicator
+                const swalInstance = Swal.fire({
+                    title: 'Processing...',
+                    html: 'Uploading your content',
+                    allowOutsideClick: false,
+                    didOpen: () => {
+                        Swal.showLoading();
+                    }
+                });
+
+                try {
+                    // Get form values
+                    const formData = {
+                        userEmail: userEmail,
+                        category: document.getElementById('category').value,
+                        placeName: document.getElementById('placeName').value,
+                        location: document.getElementById('location').value,
+                        travelDate: document.getElementById('travelDate').value,
+                        groupSize: document.getElementById('groupSize').value,
+                        transport: document.getElementById('transport').value,
+                        description: document.getElementById('description').value,
+                        tags: document.getElementById('tags').value.split(',').map(tag => tag.trim()).filter(tag => tag !== ''),
+                        socialLinks: {
+                            instagram: document.querySelector('input[name="instagram"]').value,
+                            youtube: document.querySelector('input[name="youtube"]').value,
+                            other: document.querySelector('input[name="other"]').value
+                        },
+                        status: 'pending',
+                        views: 0,
+                        createdAt: firebase.database.ServerValue.TIMESTAMP,
+                        updatedAt: firebase.database.ServerValue.TIMESTAMP
+                    };
+
+                    // Get current user (you'll need to implement authentication)
+                    const user = auth.currentUser;
+                    if (user) {
+                        formData.userId = user.uid;
+                        formData.userEmail = user.email;
+                    }
+
+                    // Upload images to Cloudinary if any
+                    const fileInput = document.getElementById('file-upload');
+                    if (fileInput.files && fileInput.files.length > 0) {
+                        swalInstance.update({
+                            html: 'Uploading images (0/' + fileInput.files.length + ')'
+                        });
+
+                        formData.images = [];
+
+                        for (let i = 0; i < fileInput.files.length; i++) {
+                            try {
+                                const file = fileInput.files[i];
+                                const imageUrl = await uploadToCloudinary(file);
+                                formData.images.push(imageUrl);
+
+                                // Update progress
+                                swalInstance.update({
+                                    html: `Uploading images (${i + 1}/${fileInput.files.length})`
+                                });
+                            } catch (error) {
+                                console.error('Error uploading image:', error);
+                                // Continue with other images even if one fails
+                            }
+                        }
+                    }
+
+                    // Save to Firebase Realtime Database
+                    const newCollaborationRef = database.ref('collaborations').push();
+                    await newCollaborationRef.set(formData);
+
+                    // Show success message
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Success!',
+                        text: 'Your collaboration has been submitted successfully! Our team will review it shortly.',
+                        confirmButtonText: 'OK'
+                    });
+
+                    // Reset form
+                    this.reset();
+                    document.getElementById('image-preview').innerHTML = '';
+
+                    // Reload recent collaborations
+                    loadRecentCollaborations();
+
+                } catch (error) {
+                    console.error('Error submitting collaboration:', error);
+                    showError('There was an error submitting your collaboration. Please try again. Error: ' + error.message);
+                }
+            });
+        });
+
+        // Function to upload files to Cloudinary
+        async function uploadToCloudinary(file) {
+            return new Promise((resolve, reject) => {
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('upload_preset', uploadPreset);
+                formData.append('cloud_name', cloudName);
+
+                fetch(`https://api.cloudinary.com/v1_1/${cloudName}/upload`, {
+                    method: 'POST',
+                    body: formData
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Network response was not ok');
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (data.secure_url) {
+                            resolve(data.secure_url);
+                        } else {
+                            reject(new Error('Upload failed: ' + (data.error?.message || 'Unknown error')));
+                        }
+                    })
+                    .catch(error => reject(error));
+            });
+        }
+
+       
+        function validateForm() {
+        let isValid = true;
+        const form = document.getElementById('influencerForm');
+        
+        // Reset validation
+        form.querySelectorAll('.is-invalid').forEach(el => {
+            el.classList.remove('is-invalid');
+        });
+
+        // Check required fields
+        const requiredFields = [
+            'category', 'placeName', 'location', 'travelDate', 
+            'groupSize', 'transport', 'description'
+        ];
+
+        requiredFields.forEach(fieldId => {
+            const field = document.getElementById(fieldId);
+            if (!field.value.trim()) {
+                field.classList.add('is-invalid');
+                isValid = false;
+            }
+        });
+
+        // Additional validation for travel date
+        const travelDateInput = document.getElementById('travelDate');
+        if (travelDateInput.value) {
+            const selectedDate = new Date(travelDateInput.value);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0); // Reset time part for accurate comparison
+            
+            // Convert both dates to YYYY-MM-DD format for comparison
+            const selectedDateStr = selectedDate.toISOString().split('T')[0];
+            const todayStr = today.toISOString().split('T')[0];
+            
+            if (selectedDateStr > todayStr) {
+                travelDateInput.classList.add('is-invalid');
+                travelDateInput.nextElementSibling.textContent = 'Travel date cannot be in the future';
+                isValid = false;
+            }
+        }
+
+        if (!isValid) {
+            showError('Please fill in all required fields correctly');
+            // Scroll to first error
+            const firstInvalid = form.querySelector('.is-invalid');
+            if (firstInvalid) {
+                firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        return isValid;
+    }
+    
+        // Function to load recent collaborations
+        function loadRecentCollaborations() {
+            // For demo purposes, we'll use a mock user ID
+            // In a real app, you would get this from Firebase Auth
+            const userId = 'demo-user-id';
+
+            if (!userId) return;
+
+            database.ref('collaborations').orderByChild('userId').equalTo(userId)
+                .limitToLast(3)
+                .once('value')
+                .then(snapshot => {
+                    const collaborations = [];
+                    snapshot.forEach(childSnapshot => {
+                        collaborations.push({
+                            id: childSnapshot.key,
+                            ...childSnapshot.val()
+                        });
+                    });
+
+                    // Update the recent collaborations table
+                    updateRecentCollaborationsTable(collaborations.reverse());
+                })
+                .catch(error => {
+                    console.error('Error loading collaborations:', error);
+                    showError('Error loading recent collaborations');
+                });
+        }
+
+        // Function to update the recent collaborations table
+        function updateRecentCollaborationsTable(collaborations) {
+            const tbody = document.getElementById('recentCollaborationsBody');
+            tbody.innerHTML = '';
+
+            if (collaborations.length === 0) {
+                tbody.innerHTML = `
+                <tr>
+                    <td colspan="5" class="text-center py-4 text-muted">
+                        No collaborations found
+                    </td>
+                </tr>
+            `;
+                return;
+            }
+
+            collaborations.forEach(collab => {
+                const row = document.createElement('tr');
+
+                row.innerHTML = `
+                <td>
+                    <div class="d-flex align-items-center">
+                        ${collab.images && collab.images.length > 0 ?
+                        `<img src="${collab.images[0]}" class="rounded-circle me-3" width="40" height="40" alt="" style="object-fit: cover;">` :
+                        `<div class="rounded-circle me-3" width="40" height="40" style="background: #eee; min-width: 40px;"></div>`}
+                        <div>
+                            <h6 class="mb-0">${collab.placeName || 'Untitled'}</h6>
+                            <small class="text-muted">${collab.location || 'Unknown location'}</small>
+                        </div>
+                    </div>
+                </td>
+                <td>${formatCategory(collab.category)}</td>
+                <td>${collab.travelDate ? new Date(collab.travelDate).toLocaleDateString() : 'N/A'}</td>
+                <td><span class="badge ${getStatusBadgeClass(collab.status)}">${formatStatus(collab.status)}</span></td>
+                <td>${collab.views ? collab.views.toLocaleString() : '0'}</td>
+            `;
+
+                tbody.appendChild(row);
+            });
+        }
+
+        // Helper function to format category
+        function formatCategory(category) {
+            const categoryMap = {
+                'micro': 'Micro Influencer',
+                'large': 'Large Influencer',
+                'student': 'Student Ambassador',
+                'photographer': 'Photographer / Traveller',
+                'crew': 'Travenzo Crew Member'
+            };
+            return categoryMap[category] || category || 'N/A';
+        }
+
+        // Helper function to format status
+        function formatStatus(status) {
+            if (!status) return 'Pending';
+            return status.charAt(0).toUpperCase() + status.slice(1);
+        }
+
+        // Helper function to get badge class based on status
+        function getStatusBadgeClass(status) {
+            if (!status) return 'bg-secondary';
+
+            const statusLower = status.toLowerCase();
+            const statusClasses = {
+                'approved': 'bg-success',
+                'pending': 'bg-warning text-dark',
+                'rejected': 'bg-danger'
+            };
+            return statusClasses[statusLower] || 'bg-secondary';
+        }
+
+        // Function to show error messages
+        function showError(message) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: message,
+                confirmButtonText: 'OK'
+            });
+        }
+    </script>
+
+
+
+        <!-- ------------------------------------- influencer details page ---------------------------------------- -->
+
+
+
+
+
+
+        <!-- <section class="section-padding2 secret-sauce">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="section-title text-center">
+                                        <span class="highlights fancy-font font-400">Why Way4travels Adventure</span>
+                    <h4 class="title text-center">
+                        Way4travels Adventure Secret Sauce
+                    </h4>
+                </div>
+            </div>
+            <div class="-1 KxrUR">
+                <svg viewBox="0 0 32 32" aria-hidden="true" class="-2 prev-arrow gVgBLA"><path d="M14.19 16.005l7.869 7.868-2.129 2.129-9.996-9.997L19.937 6.002l2.127 2.129z"></path></svg>
+
+                    <div class="-6 dhjVRE">
+                        <div class="-7 jbIGue">
+                                                        <div class="-8 jeDmNW">
+                                <div class="-10 efrelH">No Third Party Mess</div>
+                                <div class="-11 cKGsPd">100 percent in-house operations for all trips! No third parties involved, hence no fishy claims!</div>
+                                <img alt="sauce-logo" src="https://way4travels.com/storage/sauceBg1.svg" decoding="async" data-nimg="fill" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                            </div>
+                                                        <div class="-8 jeDmNW">
+                                <div class="-10 efrelH">Transparency &amp; Security</div>
+                                <div class="-11 cKGsPd">Real-time monitoring of all trips by ground team! All routes and weather conditions are accurately updated!</div>
+                                <img alt="sauce-logo" src="https://way4travels.com/storage/sauceBg2.svg" decoding="async" data-nimg="fill" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                            </div>
+                                                        <div class="-8 jeDmNW">
+                                <div class="-10 efrelH">Co-Travelers Filtering</div>
+                                <div class="-11 cKGsPd">Multi-step filtering to bring only like-minded people together! That’s our key to have fuss-free trips!</div>
+                                <img alt="sauce-logo" src="https://way4travels.com/storage/sauceBg3.svg" decoding="async" data-nimg="fill" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                            </div>
+                                                        <div class="-8 jeDmNW">
+                                <div class="-10 efrelH">One Stop Hassle Free Experience</div>
+                                <div class="-11 cKGsPd">Comfortable stays, trained drivers, hospitable staff, and friendly trip leaders put together that one memorable trip for you!</div>
+                                <img alt="sauce-logo" src="https://way4travels.com/storage/sauceBg4.svg" decoding="async" data-nimg="fill" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                            </div>
+                                                    </div>
+                    </div>
+
+                <svg viewBox="0 0 32 32" aria-hidden="true" class="next-arrow ekPGNJ"><path d="M18.629 15.997l-7.083-7.081L13.462 7l8.997 8.997L13.457 25l-1.916-1.916z"></path></svg>
+            </div>            
+        </div>
+    </div>
+</section> -->
+        <script>
+            document.querySelector('.prev-arrow').addEventListener('click', function () {
+                const container = document.querySelector('.jbIGue');
+                container.scrollBy({
+                    left: -container.clientWidth,
+                    behavior: 'smooth'
+                });
+            });
+
+            document.querySelector('.next-arrow').addEventListener('click', function () {
+                const container = document.querySelector('.jbIGue');
+                container.scrollBy({
+                    left: container.clientWidth,
+                    behavior: 'smooth'
+                });
+            });
+
+        </script> <!-- News S t a r t -->
+        <!-- <section class="news-area section-padding2 pb-0">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-7 col-lg-7">
+                    <div class="section-title text-center mx-605 mx-auto position-relative mb-60">
+                        <span class="highlights">News & Article</span>
+                        <h4 class="title">
+                            Latest News & Articles From The Blog Posts
+                        </h4>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-4">
+                                <div class="col-xl-4 col-lg-4 col-sm-6">
+                    <article class="news-card-two">
+                        <figure class="news-banner-two imgEffect">
+                            <a href="https://way4travels.com/blogs/best-places-to-visit-in-kerala"><img src="https://www.way4travels.com/storage/1096/01JFCC4TGH81TX70VB2Y0QAQQ5.webp" alt="dartdigitalagency"></a>
+                        </figure>
+                        <div class="news-content">
+                            <h4 class="title">
+                                <a href="https://way4travels.com/blogs/best-places-to-visit-in-kerala">15 Best Places to Visit in Kerala: Top Tourist Destinations</a>
+                            </h4>
+                                                        <div class="blog-tags">
+                                                                <span class="tagshi">places to visit in kerala</span>
+                                                                <span class="tagshi">best places to visit in kerala</span>
+                                                                <span class="tagshi">top places to visit in kerala</span>
+                                                                <span class="tagshi">kerala tourist attractions</span>
+                                                            </div>
+                                                        <div class="news-info">
+                                <p class="date">18 Dec, 2024</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                                <div class="col-xl-4 col-lg-4 col-sm-6">
+                    <article class="news-card-two">
+                        <figure class="news-banner-two imgEffect">
+                            <a href="https://way4travels.com/blogs/things-to-do-in-kashmir"><img src="https://www.way4travels.com/storage/1083/01JEZE7Z8DRRMN6MNNXEE882F7.webp" alt="dartdigitalagency"></a>
+                        </figure>
+                        <div class="news-content">
+                            <h4 class="title">
+                                <a href="https://way4travels.com/blogs/things-to-do-in-kashmir">Things to Do in Kashmir – Best Activities and Attractions in 2024</a>
+                            </h4>
+                                                        <div class="blog-tags">
+                                                                <span class="tagshi">things to do in kashmir</span>
+                                                                <span class="tagshi">places to visit in kashmir</span>
+                                                                <span class="tagshi">kashmir places to visit</span>
+                                                                <span class="tagshi">best places to visit in kashmir</span>
+                                                            </div>
+                                                        <div class="news-info">
+                                <p class="date">13 Dec, 2024</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                                <div class="col-xl-4 col-lg-4 col-sm-6">
+                    <article class="news-card-two">
+                        <figure class="news-banner-two imgEffect">
+                            <a href="https://way4travels.com/blogs/must-visit-places-in-himachal-pradesh"><img src="https://www.way4travels.com/storage/1082/01JEWTR170PQJ5W00Z63GW4KC0.webp" alt="dartdigitalagency"></a>
+                        </figure>
+                        <div class="news-content">
+                            <h4 class="title">
+                                <a href="https://way4travels.com/blogs/must-visit-places-in-himachal-pradesh">Top 10 Must-Visit Places in Himachal Pradesh for an Unforgettable Experience</a>
+                            </h4>
+                                                        <div class="blog-tags">
+                                                                <span class="tagshi">Best places to visit in Himachal Pradesh</span>
+                                                                <span class="tagshi">places to visit in himachal pradesh</span>
+                                                                <span class="tagshi">must visit places in himachal pradesh</span>
+                                                                <span class="tagshi">spiti valley</span>
+                                                                <span class="tagshi">manali</span>
+                                                            </div>
+                                                        <div class="news-info">
+                                <p class="date">12 Dec, 2024</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                            </div>
+            <div class="col-12 text-center pb-5">
+                <div class="section-button d-inline-block">
+                    <a href="#">
+                        <div class="btn-primary-icon-sm">
+                            <p class="pera">View All News</p>
+                            <i class="ri-arrow-right-up-line"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section> -->
+        <!--/ End of News -->
+    </main>
+
+    <section>
+        <div class="section-hsosje">
+            <!-- <div class="gaxKaO">
+                <img alt="" src=""
+                    style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent; ">
+            </div> -->
+            <!-- <div class="dbnAnN">
+                <img alt="" src="cta-banner-phn.jpg"
+                    style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent;">
+            </div> -->
+            <div class="sc-62cb8aa3-1 fkRjzg rounded-2xl" style="border-radius: 100px;">
+                <div style="width: 100%;">
+                    <div class="gbcnKf">Didn’t find what you were looking for?</div>
+                    <div class="gDCPMA">Connect with our experts! Get the best itineraries and offers!</div>
+                </div>
+                <a href="contact.html" class="fezNqc"
+                    style="background-color: white; color: #4CAFAD;">Connect Now</a>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer"></div>
+    <a href="https://wa.link/ef6qnj" target="_blank" rel="nofollow" class="whatsapp_link">
+        <i class="ri-whatsapp-line"></i>
+    </a>
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="tourType" aria-labelledby="tourTypeLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tourTypeLabel">Tour Type</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div>
+                <div class="row pt-5">
+                    <div class="col-md-4 mb-70">
+                        <a href="https://way4travels.com/type/adventure-tour" class="tour-type-link">
+                            <div class="card tour-type-card">
+                                <div class="card-header">
+                                    <div class="header-img">
+                                        <img src="https://www.way4travels.com/storage/142/01J7D97ACCD0WNCTFPSEAX9486.png"
+                                            alt="" width="40">
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    Adventure Tour
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-70">
+                        <a href="https://way4travels.com/type/honeymoon" class="tour-type-link">
+                            <div class="card tour-type-card">
+                                <div class="card-header">
+                                    <div class="header-img">
+                                        <img src="https://www.way4travels.com/storage/309/01J90WMZSZSZRJYFWDGFQ8K2S7.png"
+                                            alt="" width="40">
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    Honeymoon
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-70">
+                        <a href="https://way4travels.com/type/bali-honeymoon" class="tour-type-link">
+                            <div class="card tour-type-card">
+                                <div class="card-header">
+                                    <div class="header-img">
+                                        <img src="https://www.way4travels.com/storage/315/01J916Q7CFDXFKQTH4KN14WVZ3.png"
+                                            alt="" width="40">
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    Bali Honeymoon
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+
+
+    <!-- Scroll Up  -->
+    <div class="progressParent" id="back-top">
+        <svg class="backCircle svg-inner" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+        </svg>
+    </div>
+    <!-- Add an search-overlay element -->
+    <div class="search-overlay"></div>
+    <!-- jquery-->
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="loginBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form class="modal-content" action="https://way4travels.com/login" method="post">
+                <input type="hidden" name="_token" value="IJa2mLVQtjXi4IrrIFZufk2KL4neppyhVhkByRS3" autocomplete="off">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="loginBackdropLabel">Login</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body bg-white">
+                    <div class="position-relative contact-form mb-24">
+                        <label class="contact-label">Email </label>
+                        <input class="form-control contact-input" type="email" name="email" value=""
+                            placeholder="Enter Your Email">
+                    </div>
+
+                    <div class="contact-form mb-24">
+                        <div class="position-relative ">
+                            <div class="d-flex justify-content-between aligin-items-center">
+                                <label class="contact-label">Password</label>
+                                <a href="https://way4travels.com/forgot-password"><span class="text-primary text-15">
+                                        Forgot
+                                        password? </span></a>
+                            </div>
+                            <input type="password" class="form-control contact-input password-input"
+                                id="txtPasswordLogin" name="password" placeholder="Enter Password">
+                            <i class="toggle-password ri-eye-line"></i>
+                        </div>
+                    </div>
+                    <div class="login-footer">
+                        <div class="create-account">
+                            <p>
+                                Don’t have an account?
+                                <a href="https://way4travels.com/register">
+                                    <span class="text-primary">Register</span>
+                                </a>
+                            </p>
+                        </div>
+                        <a href="https://way4travels.com/auth/google"
+                            class="login-btn d-flex align-items-center justify-content-center gap-10">
+                            <img src="/assets/images/icon/google-icon.png" alt="img" class="m-0">
+                            <span> Login with Google</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://way4travels.com/assets/js/jquery-3.7.0.min.js"></script>
+    <script src="https://way4travels.com/assets/js/popper.min.js"></script>
+    <script src="https://way4travels.com/assets/js/bootstrap-5.3.0.min.js"></script>
+    <script src="https://unpkg.co/gsap@3/dist/gsap.min.js"></script>
+    <!-- Plugin -->
+    <script src="https://way4travels.com/assets/js/plugin.js"></script>
+    <!-- Main js-->
+    <script src="https://way4travels.com/assets/js/main.js"></script>
+    <script src="https://way4travels.com/assets/js/gsap.js"></script>
+    <script src="https://way4travels.com/assets/js/custom.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+
+
+
+
+
+
+
+  <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+
+    <script>
+        function loadComponent(url, containerId, callback) {
+            fetch(url)
+                .then(response => response.text())
+                .then(html => {
+                    const container = document.getElementById(containerId);
+                    container.innerHTML = html;
+
+                    // Execute any inline scripts inside the loaded HTML
+                    const scripts = container.querySelectorAll('script');
+                    scripts.forEach(oldScript => {
+                        const newScript = document.createElement('script');
+                        if (oldScript.src) {
+                            newScript.src = oldScript.src;
+                        } else {
+                            newScript.textContent = oldScript.textContent;
+                        }
+                        document.body.appendChild(newScript);
+                    });
+
+                    // Run callback after component is injected
+                    if (callback) callback();
+                })
+                .catch(error => console.error(`Error loading ${url}:`, error));
+        }
+
+        // Load header and THEN initialize Firebase logic
+        loadComponent('header.html', 'header', () => {
+            // ✅ Firebase logic ONLY runs after header is loaded and #internationaltrip exists
+
+            // Firebase config
+            const firebaseConfig = {
+                apiKey: "AIzaSyA77UnI7njc3Lyg2P2XUjMjYpCJEGQ0BgQ",
+                authDomain: "travenzo.firebaseapp.com",
+                databaseURL: "https://travenzo-default-rtdb.firebaseio.com",
+                projectId: "travenzo",
+                storageBucket: "travenzo.appspot.com",
+                messagingSenderId: "284571894827",
+                appId: "1:284571894827:web:25457cc673c3659a97566e"
+            };
+
+            // Initialize Firebase
+            firebase.initializeApp(firebaseConfig);
+            const db = firebase.database();
+            const todosRef = db.ref('packages');
+              const videoRef = db.ref('youtubeVideos');
+
+            const internationaltrip = document.getElementById('internationaltrip');
+            const indiantrip = document.getElementById('indiantrip');
+            if (!internationaltrip || !indiantrip) {
+                console.error("#trip not found after header load.");
+                return;
+            }
+
+            // Load Todos from Firebase
+            todosRef.on('value', snapshot => {
+                internationaltrip.innerHTML = "";
+                indiantrip.innerHTML = "";
+                const data = snapshot.val();
+
+                if (data) {
+                    let hasInternationalTrip = false;
+                    let hasIndianTrip = false;
+
+                    Object.entries(data).forEach(([id, todo]) => {
+                        if (todo.tripTypeName === "international trip" && todo.status === "active") {
+                            hasInternationalTrip = true;
+
+                            const li = document.createElement('li');
+                            li.className = "flex justify-between items-center bg-gray-50 p-1 rounded";
+                            li.innerHTML = `<a href="tour.html?id=${encodeURIComponent(id)}">${todo.name}</a>`;
+                            internationaltrip.appendChild(li);
+                        } else if (todo.tripTypeName === "indian trip" && todo.status === "active") {
+                            hasIndianTrip = true;
+
+                            const li = document.createElement('li');
+                            li.className = "flex justify-between items-center bg-gray-50 p-1 rounded";
+                            li.innerHTML = `<a href="tour.html?id=${encodeURIComponent(id)}">${todo.name}</a>`;
+                            indiantrip.appendChild(li);
+                        }
+                    });
+
+                    if (!hasInternationalTrip) {
+                        internationaltrip.innerHTML = "<li class='text-center text-gray-400'>No international trips found!</li>";
+                    }
+
+                    if (!hasIndianTrip) {
+                        indiantrip.innerHTML = "<li class='text-center text-gray-400'>No indian trips found!</li>";
+                    }
+
+                } else {
+                    internationaltrip.innerHTML = "<li class='text-center text-gray-400'>No tasks yet!</li>";
+                    indiantrip.innerHTML = "<li class='text-center text-gray-400'>No tasks yet!</li>";
+                }
+            });
+
+           // Function to extract video ID
+  function extractVideoId(url) {
+    try {
+      const u = new URL(url);
+      if (u.hostname.includes('youtu.be')) return u.pathname.slice(1).split('/')[0];
+      if (u.searchParams.get('v')) return u.searchParams.get('v');
+      const parts = u.pathname.split('/');
+      const embedIndex = parts.indexOf('embed');
+      if (embedIndex !== -1 && parts[embedIndex+1]) return parts[embedIndex+1];
+      return parts.pop() || null;
+    } catch {
+      const m = url.match(/[A-Za-z0-9_-]{11}/);
+      return m ? m[0] : null;
+    }
+  }
+
+  // Fetch videos from Firebase
+  videoRef.on('value', snapshot => {
+    const container = document.getElementById('videoCards');
+    container.innerHTML = ''; // Clear old content
+    snapshot.forEach(childSnap => {
+      const data = childSnap.val();
+        if (data.category === "Influencer" && data.status === "active") {
+      const videoUrl = data.url;
+      const videoId = extractVideoId(videoUrl);
+      if (!videoId) return;
+
+      // Create a swiper-slide card
+      const card = `
+        <div class="swiper-slide">
+          <div class="package-card">
+            <div class="package-img imgEffect4">
+              <div class="yt-aspect" data-src="${videoUrl}"></div>
+            </div>
+            <div class="package-content">
+              <h4 class="area-name videotour pb-3">
+                ${data.title || "Video Tour"}
+              </h4>
+              <div class="bodsfh">
+                <button class="sc-62cb8aa3-3 hjWMnE" data-bs-target="#requestQuoteModal" data-bs-toggle="modal">
+                  Connect Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      container.insertAdjacentHTML('beforeend', card);
+            }
+    });
+
+    // After loading videos, activate lazy loader
+    initLazyYouTube();
+  });
+
+  // Lazy loading function
+  function initLazyYouTube() {
+    document.querySelectorAll('.yt-aspect').forEach(box => {
+      const raw = box.getAttribute('data-src');
+      const id = extractVideoId(raw);
+      if (!id) return;
+      const thumbUrl = `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+
+      const thumb = document.createElement('div');
+      thumb.className = 'yt-thumb';
+      thumb.style.backgroundImage = `url("${thumbUrl}")`;
+
+      const play = document.createElement('div');
+      play.className = 'yt-play';
+      thumb.appendChild(play);
+      box.appendChild(thumb);
+
+      thumb.addEventListener('click', function () {
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
+        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        iframe.setAttribute('allowfullscreen', '');
+        box.innerHTML = '';
+        box.appendChild(iframe);
+      }, { once: true });
+    });
+  }
+          
+
+        });
+
+      
+
+        // Load footer (no Firebase logic needed here)
+        loadComponent('footer.html', 'footer');
+    </script>
+
+
+<script>
+    const galleryRef = database.ref('gallery');
+    
+    // Function to fetch and display a mix of images from different categories
+    function loadMixedGallery() {
+        const galleryContainer = document.getElementById('dynamicGalleryContainer');
+        
+        galleryRef.on('value', (snapshot) => {
+            const data = snapshot.val();
+            
+            if (data) {
+                // Initialize arrays for each category
+                const categories = {
+                    odisha: [],
+                    india: [],
+                    international: [],
+                    weekend: [],
+                    group: [],
+                    romantic: []
+                };
+
+                // Categorize all images
+                Object.keys(data).forEach(key => {
+                    const item = data[key];
+                    const itemCategory = item.categoryName ? item.categoryName.toLowerCase() : '';
+                    
+                    if (itemCategory.includes('odisha')) {
+                        categories.odisha.push({id: key, ...item});
+                    } else if (itemCategory.includes('india') || itemCategory.includes('indian')) {
+                        categories.india.push({id: key, ...item});
+                    } else if (itemCategory.includes('international') || itemCategory.includes('europe') || 
+                               itemCategory.includes('asia') || itemCategory.includes('america') || 
+                               itemCategory.includes('thailand') || itemCategory.includes('bali') || 
+                               itemCategory.includes('dubai')) {
+                        categories.international.push({id: key, ...item});
+                    } else if (itemCategory.includes('weekend') || itemCategory.includes('short') || 
+                               itemCategory.includes('getaway')) {
+                        categories.weekend.push({id: key, ...item});
+                    } else if (itemCategory.includes('group') || itemCategory.includes('friends') || 
+                               itemCategory.includes('family')) {
+                        categories.group.push({id: key, ...item});
+                    } else if (itemCategory.includes('romantic') || itemCategory.includes('honeymoon') || 
+                               itemCategory.includes('couple') || itemCategory.includes('love')) {
+                        categories.romantic.push({id: key, ...item});
+                    }
+                });
+
+                // Clear loading placeholder
+                galleryContainer.innerHTML = '';
+
+                // Select one random image from each category that has images
+                const mixedImages = [];
+                
+                for (const category in categories) {
+                    if (categories[category].length > 0) {
+                        // Get a random image from this category
+                        const randomIndex = Math.floor(Math.random() * categories[category].length);
+                        mixedImages.push(categories[category][randomIndex]);
+                    }
+                }
+
+                // If no images found at all
+                if (mixedImages.length === 0) {
+                    galleryContainer.innerHTML = `
+                        <div class="col-12 text-center py-5" style="grid-column: 1 / -1;">
+                            <p>No gallery images found. Please check back later.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // Add mixed images to container
+                mixedImages.forEach((item, index) => {
+                    const imgDiv = document.createElement('div');
+                    // First image gets dIWuDV class, others get ixfhTD
+                    imgDiv.className = index === 0 ? 'dIWuDV' : 'ixfhTD';
+                    
+                    // Create image element
+                    const img = document.createElement('img');
+                    img.src = item.imageUrl;
+                    img.alt = item.categoryName || "Gallery image";
+                    img.style = "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;object-fit:cover;color:transparent";
+                    
+                    imgDiv.appendChild(img);
+                    
+                    // Add caption if categoryName exists
+                    if (item.categoryName) {
+                        const caption = document.createElement('div');
+                        caption.className = 'gallery-caption';
+                        caption.textContent = item.categoryName;
+                        // imgDiv.appendChild(caption);
+                    }
+                    
+                    galleryContainer.appendChild(imgDiv);
+                });
+            } else {
+                // Fallback if no data found
+                galleryContainer.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <p>No gallery images found. Please check back later.</p>
+                    </div>
+                `;
+            }
+        }, (error) => {
+            console.error("Error loading gallery:", error);
+            galleryContainer.innerHTML = `
+                <div class="col-12 text-center py-5">
+                    <p>Error loading gallery. Please try again later.</p>
+                </div>
+            `;
+        });
+    }
+
+    // Load mixed gallery when DOM is ready
+    document.addEventListener('DOMContentLoaded', loadMixedGallery);
+</script>
+</body>
+
+</html>

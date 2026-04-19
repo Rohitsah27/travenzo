@@ -1,0 +1,2671 @@
+<!DOCTYPE html>
+<html lang="zxx" dir="lrt">
+
+<head>
+    <script>
+        const setTheme = (theme) => {
+            theme ??= localStorage.theme || "light";
+            document.documentElement.dataset.theme = theme;
+            localStorage.theme = theme;
+        };
+        setTheme();
+    </script>
+    <meta logo="./images/logo (1).png">
+    <meta white-logo="./images/logo (1).png">
+
+    <meta charset="UTF-8">
+
+    <!-- Title -->
+    <title>travenzogo</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" sizes="20x20" href="./images/logo (1).png">
+
+    <!-- Bootstrap CSS (Use local if available) -->
+    <!-- Replace if hosted locally, e.g., /assets/css/bootstrap.min.css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/remixicon.css">
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/plugin.css">
+
+    <!-- Main Style -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/main-style.css">
+    <link rel="stylesheet" type="text/css" href="./assets/css/custom.css">
+
+    <!-- Font Awesome (Replace if hosted locally) -->
+    <!-- Example of replacing: <link rel="stylesheet" href="/assets/css/fontawesome.min.css"> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+       
+
+
+</head>
+
+<body>
+
+
+    <style>
+        .loader-main {
+            transition: opacity 0.5s ease;
+            opacity: 1;
+        }
+
+        .fade-out {
+            opacity: 0;
+        }
+
+        #loader1 {
+            /* background-color: #e8ffff; */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card-loader {
+            /* background-color: var(--bg-color); */
+            padding: 1rem 2rem;
+            border-radius: 1.25rem;
+            /* box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); */
+        }
+
+        .loader1 {
+            font-weight: 700;
+            font-size: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            box-sizing: content-box;
+        }
+
+        .loader1 p {
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        .words1 {
+            overflow: hidden;
+            position: relative;
+            height: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .words1::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(var(--bg-color) 10%,
+                    transparent 30%,
+                    transparent 70%,
+                    var(--bg-color) 90%);
+            z-index: 20;
+        }
+
+        .word1 {
+            display: block;
+            height: 100%;
+            padding-left: 6px;
+            color: #4cafad;
+            animation: spin_4991 4s infinite;
+        }
+
+        @keyframes spin_4991 {
+            10% {
+                transform: translateY(-102%);
+            }
+
+            25% {
+                transform: translateY(-100%);
+            }
+
+            35% {
+                transform: translateY(-202%);
+            }
+
+            50% {
+                transform: translateY(-200%);
+            }
+
+            60% {
+                transform: translateY(-302%);
+            }
+
+            75% {
+                transform: translateY(-300%);
+            }
+
+            85% {
+                transform: translateY(-402%);
+            }
+
+            100% {
+                transform: translateY(-400%);
+            }
+        }
+
+        #content {
+            display: none;
+
+        }
+
+        .loader1-title {
+            font-family: 'Robot';
+            font-size: 30px;
+            font-weight: 700;
+            color: #132525;
+        }
+    </style>
+
+    <!-- Loader -->
+    <div id="loader1" class="loader-main">
+        <div class="card-loader">
+            <div class="loader1">
+                <h2 class="loader1-title">TravenZo</h2>
+                <div class="words1">
+                    <span class="word1">Adventure</span>
+                    <span class="word1">Beaches</span>
+                    <span class="word1">Mountains</span>
+                    <span class="word1">Getaways</span>
+                    <span class="word1">Journeys</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="content">
+
+       
+
+        <div id="header"></div>
+
+        <main>
+            <!-- Hero area S t a r t-->
+            <section class="hero-padding-for-three video-overlay position-relative">
+                <!-- Video -->
+                <div class="hero-bg-video">
+                    <video class="hero-slider-video video-cover" loop autoplay
+                        muted>
+                        <source src="https://videos.pexels.com/video-files/6446287/6446287-uhd_2560_1440_30fps.mp4"
+                            type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="container">
+                    <div class="row align-items-center justify-content-center g-4">
+                        <div class="hero-caption-three position-relative text-center z-3">
+                            <h4 class="title wow fadeInUp" data-wow-delay="0.0s">
+                                Your next adventure is only one click away.
+                            </h4>
+                            <p class="pera wow fadeInUp" data-wow-delay="0.1s">
+                                Exploring the world isn’t just a journey — it’s a powerful way to grow, connect, and
+                                rediscover yourself.
+                            </p>
+                        </div>
+                        <!-- <div class="hero-footer justify-content-center position-relative z-3 wow fadeInUp"
+                        data-wow-delay="0.3s">
+                        <div class="all-user">
+                            <div class="happy-user">
+                                <img src="/assets/images/hero/user-1.jpeg" alt="dartdigitalagency">
+                            </div>
+                            <div class="happy-user">
+                                <img src="/assets/images/hero/user-2.png" alt="dartdigitalagency">
+                            </div>
+                            <div class="happy-user">
+                                <img src="/assets/images/hero/user-3.png" alt="dartdigitalagency">
+                            </div>
+                            <div class="happy-user">
+                                <img src="/assets/images/hero/user-4.jpeg" alt="dartdigitalagency">
+                            </div>
+                            <div class="happy-user-count">
+                                <p class="user-count">5k+</p>
+                            </div>
+                            <p class="pera">Happy Customer</p>
+                           
+                        </div>
+                    </div> -->
+                    </div>
+                </div>
+            </section>
+            <!--/ End-of Hero-->
+
+
+
+            <!-- Special area S t a r t -->
+            <!-- <section class="special-area section-padding2">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-7 col-lg-7">
+                    <div class="section-title mx-auto text-center">
+                        <span class="highlights fancy-font font-400">special offers</span>
+                        <h4 class="title">
+                            Winter Our Big Offers to Inspire You
+                        </h4>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-4">
+                                <div class="col-lg-6 col-md-6">
+                    <a href="#" class="offer-banner imgEffect4 wow fadeInLeft" data-wow-delay="0.0s">
+                        
+                        <div class="offer-content">
+                                                        <p class="highlights-text">Save Upto</p>
+                                                        <h4 class="title">50%</h4>
+                            <p class="pera">Let’s Explore The World</p>
+                            <div class="location">
+                               <i class="fa-solid fa-location-dot"></i>
+                                <p class="name">Bangkok, Thailand</p>
+                            </div>
+                            <div class="btn-secondary-sm radius-30"> Book Now </div>
+                        </div>
+                    </a>
+                </div>
+                                <div class="col-lg-6 col-md-6">
+                    <a href="#" class="offer-banner imgEffect4 wow fadeInLeft" data-wow-delay="0.0s">
+                        
+                        <div class="offer-content">
+                                                        <h4 class="title">Nearby Hotel</h4>
+                            <p class="pera">Up to <span class="highlights-text">50%</span> Off The Best Hotels Near</p>
+                            <div class="location">
+                               <i class="fa-solid fa-location-dot"></i>
+                                <p class="name">Bangkok, Thailand</p>
+                            </div>
+                            <div class="btn-secondary-sm radius-30"> Book Now </div>
+                        </div>
+                    </a>
+                </div>
+                            </div>
+        </div>
+    </section> 
+         End-of special-->
+
+            <!-- Feature S t a r t -->
+            <section class="feature-area position-relative">
+                <div class="section-padding2 d-none d-md-block">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="travel-hiuyww">
+                                <div class="section-title">
+                                    <h4 class="title wow fadeInUp">
+                                        Weekend Pilgrimage & Sightseeing
+                                    </h4>
+                                    <p class="pera wow fadeInUp">Discover the world, one destination at a time</p>
+                                    <a href="https://www.way4travels.com/international-trips"
+                                        class="btn-secondary-sm radius-30 explr-btn wow fadeInUp"
+                                        style="background-color: #4CAFAD;">Expore</a>
+                                </div>
+                                <div class="exphdf"></div>
+                                <video loop playsinline autoplay muted class="video-featured">
+                                    <source
+                                        src="https://videos.pexels.com/video-files/4426234/4426234-uhd_2560_1440_30fps.mp4"
+                                        type="video/mp4">
+                                </video>
+                            </div>
+                            <div class="row justify-content-center travel-shdiu" style="margin-top: -46px;">
+                                <div class="col-md-11">
+
+                                    <div class="swiper favSwiper-active">
+                                        <div class="swiper-wrapper">
+                                            <div class="swiper-slide">
+                                                <a href="#"
+                                                    class="destination-banner">
+                                                    <img src="https://images.pexels.com/photos/27023262/pexels-photo-27023262.jpeg"
+                                                        alt="dartdigitalagency">
+                                                    <div class="bottom-opacity"></div>
+                                                    <div class="destination-content">
+                                                        <div class="destination-info">
+                                                            <div class="destination-name">
+                                                                <p class="pera">Jagannath Temple</p>
+                                                                <div class="location">
+                                                                    <!-- <p class="name">Starting Price Rs.
+                                                                        106455 /-</p> -->
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                            <div class="swiper-slide">
+                                                <a href="#"
+                                                    class="destination-banner">
+                                                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgqETLetuoRClf8ehUnxQ3ag2GeJUXM9p1FJjmUiXSLMyeJVn3IkhZSJgM3LJVngpA6JE2AKcj92mcoDOh5eKI7i0AOdGbo9PLJUg95fuBSpRREIPs8CStyk5r5VxRcJT1DT2J3YhmH3xw/s640/IMG_20170806_095024.jpg"
+                                                        alt="dartdigitalagency">
+                                                    <div class="bottom-opacity"></div>
+                                                    <div class="destination-content">
+                                                        <div class="destination-info">
+                                                            <div class="destination-name">
+                                                                <p class="pera">Siddha Mahavir Temple</p>
+                                                                <div class="location">
+                                                                    <!-- <p class="name">Starting Price Rs.
+                                                                        59999 /-</p> -->
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                            <div class="swiper-slide">
+                                                <a href="#"
+                                                    class="destination-banner">
+                                                    <img src="https://cdn.britannica.com/19/251919-050-D3E64798/konark-sun-temple-orissa-india-unesco-heritage-site.jpg"
+                                                        alt="dartdigitalagency">
+                                                    <div class="bottom-opacity"></div>
+                                                    <div class="destination-content">
+                                                        <div class="destination-info">
+                                                            <div class="destination-name">
+                                                                <p class="pera">Konark Sun Temple </p>
+                                                                <div class="location">
+                                                                    <!-- <p class="name">Starting Price Rs.
+                                                                        44999 /-</p> -->
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                            <div class="swiper-slide">
+                                                <a href="#"
+                                                    class="destination-banner">
+                                                    <img src="https://res.cloudinary.com/kmadmin/image/upload/v1738236825/kiomoi/Maa_Mangala_Temple_-_Kakatpur_1328.jpg"
+                                                        alt="dartdigitalagency">
+                                                    <div class="bottom-opacity"></div>
+                                                    <div class="destination-content">
+                                                        <div class="destination-info">
+                                                            <div class="destination-name">
+                                                                <p class="pera">Maa Mangala Temple, Kakatpur </p>
+                                                                <div class="location">
+                                                                    <!-- <p class="name">Starting Price Rs.
+                                                                        28999 /-</p> -->
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                            <div class="swiper-slide">
+                                                <a href="#"
+                                                    class="destination-banner">
+                                                    <img src="https://media-cdn.tripadvisor.com/media/photo-s/12/32/76/34/shri-brahma-gaudiya-math.jpg"
+                                                        alt="dartdigitalagency">
+                                                    <div class="bottom-opacity"></div>
+                                                    <div class="destination-content">
+                                                        <div class="destination-info">
+                                                            <div class="destination-name">
+                                                                <p class="pera">Alarnath Temple </p>
+                                                                <div class="location">
+                                                                    <!-- <p class="name">Starting Price Rs.
+                                                                        74999 /-</p> -->
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                            <div class="swiper-slide">
+                                                <a href="#"
+                                                    class="destination-banner">
+                                                    <img src="https://bhubaneswartourism.in/images/places-to-visit/headers/sakshi-gopal-temple-puri-tourism-entry-fee-timings-holidays-reviews-header.jpg"
+                                                        alt="dartdigitalagency">
+                                                    <div class="bottom-opacity"></div>
+                                                    <div class="destination-content">
+                                                        <div class="destination-info">
+                                                            <div class="destination-name">
+                                                                <p class="pera">Sakhigopal Temple</p>
+                                                                <div class="location">
+                                                                    <!-- <p class="name">Starting Price Rs.
+                                                                        40000 /-</p> -->
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                            <div class="swiper-slide">
+                                                <a href="#"
+                                                    class="destination-banner">
+                                                    <img src="https://res.cloudinary.com/kmadmin/image/upload/v1738236778/kiomoi/Chandrabhaga_Beach_3820.jpg"
+                                                        alt="dartdigitalagency">
+                                                    <div class="bottom-opacity"></div>
+                                                    <div class="destination-content">
+                                                        <div class="destination-info">
+                                                            <div class="destination-name">
+                                                                <p class="pera">Chandrabhaga Beach</p>
+                                                                <div class="location">
+                                                                    <!-- <p class="name">Starting Price Rs.
+                                                                        40000 /-</p> -->
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                            <div class="swiper-slide">
+                                                <a href="#"
+                                                    class="destination-banner">
+                                                    <img src="https://upload.wikimedia.org/wikipedia/commons/1/15/Khirachora_Gopinatha_Temple.jpg"
+                                                        alt="dartdigitalagency">
+                                                    <div class="bottom-opacity"></div>
+                                                    <div class="destination-content">
+                                                        <div class="destination-info">
+                                                            <div class="destination-name">
+                                                                <p class="pera">Kheerachora Gopinatha Temple</p>
+                                                                <div class="location">
+                                                                    <!-- <p class="name">Starting Price Rs.
+                                                                        44999 /-</p> -->
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                            <div class="swiper-slide">
+                                                <a href="#"
+                                                    class="destination-banner">
+                                                    <img src="https://s7ap1.scene7.com/is/image/incredibleindia/chaurasi-puri-odisha-1-attr-nearby?qlt=82&ts=1726663716972"
+                                                        alt="dartdigitalagency">
+                                                    <div class="bottom-opacity"></div>
+                                                    <div class="destination-content">
+                                                        <div class="destination-info">
+                                                            <div class="destination-name">
+                                                                <p class="pera">Balukhand–Konark Wildlife Sanctuary</p>
+                                                                <div class="location">
+                                                                    <!-- <p class="name">Starting Price Rs.
+                                                                        100000 /-</p> -->
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                            <div class="swiper-slide">
+                                                <a href="#"
+                                                    class="destination-banner">
+                                                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/52/Puri%2C_Atharanala_bridge_2015-11-21.jpg"
+                                                        alt="dartdigitalagency">
+                                                    <div class="bottom-opacity"></div>
+                                                    <div class="destination-content">
+                                                        <div class="destination-info">
+                                                            <div class="destination-name">
+                                                                <p class="pera">Atharanala Bridge </p>
+                                                                <div class="location">
+                                                                    <!-- <p class="name">Starting Price Rs.
+                                                                        71000 /-</p> -->
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="swiper-button-next">
+                                            <i class="fa-solid fa-angle-right"></i>
+                                        </div>
+                                        <div class="swiper-button-prev">
+                                            <i class="fa-solid fa-angle-left"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- <div class="section-padding2 d-md-none d-block">
+                    <div class="gxWvXJ">
+                        <div class="cMwhua">
+                            <h2 class="sc-1710bb58-2 gVeUAr"> International Trips</h2><img
+                                src="https://images.wanderon.in/new-homepage-data/assets/international-image"
+                                alt="destination-image">
+                        </div>
+                        <div class="jjRatB">
+                            <div class="jFhWyZ">
+                                <div class="mySwiper swiper">
+                                    <div class="swiper-wrapper">
+                                        <a href="https://www.way4travels.com/international-trips/europe-tour-packages-2024"
+                                            class="swiper-slide">
+                                            <img src="https://www.way4travels.com/storage/341/01J93P6FRSCGVP3N05NHGS8J1K.webp"
+                                                class="w-100" alt="">
+                                            <div class="gXaokw">
+                                                <h3>Europe</h3>
+                                                <p>Starting Price Rs.
+                                                    106455 /-</p>
+                                            </div>
+                                            <div class="swiper-slide-shadow swiper-slide-shadow-cards"></div>
+                                        </a>
+                                        <a href="https://www.way4travels.com/international-trips/vietnam-tour-packages"
+                                            class="swiper-slide">
+                                            <img src="https://www.way4travels.com/storage/344/01J93Q9R2GKP0J4WTQ663EDHBJ.webp"
+                                                class="w-100" alt="">
+                                            <div class="gXaokw">
+                                                <h3>Vietnam</h3>
+                                                <p>Starting Price Rs.
+                                                    59999 /-</p>
+                                            </div>
+                                            <div class="swiper-slide-shadow swiper-slide-shadow-cards"></div>
+                                        </a>
+                                        <a href="https://www.way4travels.com/international-trips/bali-tour-packages"
+                                            class="swiper-slide">
+                                            <img src="https://www.way4travels.com/storage/366/01J97FZCQ7DP3315MGGVFMV2RA.webp"
+                                                class="w-100" alt="">
+                                            <div class="gXaokw">
+                                                <h3>Bali</h3>
+                                                <p>Starting Price Rs.
+                                                    44999 /-</p>
+                                            </div>
+                                            <div class="swiper-slide-shadow swiper-slide-shadow-cards"></div>
+                                        </a>
+                                        <a href="https://www.way4travels.com/international-trips/dubai-tour-packages"
+                                            class="swiper-slide">
+                                            <img src="https://www.way4travels.com/storage/367/01J97G6NC85NWYF3J38YSJAFYW.webp"
+                                                class="w-100" alt="">
+                                            <div class="gXaokw">
+                                                <h3>Dubai</h3>
+                                                <p>Starting Price Rs.
+                                                    28999 /-</p>
+                                            </div>
+                                            <div class="swiper-slide-shadow swiper-slide-shadow-cards"></div>
+                                        </a>
+                                        <a href="https://www.way4travels.com/international-trips/maldives-packages-2024"
+                                            class="swiper-slide">
+                                            <img src="https://www.way4travels.com/storage/368/01J97GMVGT8MHW4JVYKHWKRJ45.webp"
+                                                class="w-100" alt="">
+                                            <div class="gXaokw">
+                                                <h3>Maldives</h3>
+                                                <p>Starting Price Rs.
+                                                    74999 /-</p>
+                                            </div>
+                                            <div class="swiper-slide-shadow swiper-slide-shadow-cards"></div>
+                                        </a>
+                                        <a href="https://www.way4travels.com/international-trips/malaysia-tour-packages"
+                                            class="swiper-slide">
+                                            <img src="https://www.way4travels.com/storage/370/01J97GWE040EE5R3WV9DCG0GHF.webp"
+                                                class="w-100" alt="">
+                                            <div class="gXaokw">
+                                                <h3>Malaysia</h3>
+                                                <p>Starting Price Rs.
+                                                    40000 /-</p>
+                                            </div>
+                                            <div class="swiper-slide-shadow swiper-slide-shadow-cards"></div>
+                                        </a>
+                                        <a href="https://www.way4travels.com/international-trips/singapore-tour-packages"
+                                            class="swiper-slide">
+                                            <img src="https://www.way4travels.com/storage/379/01J99S1405R1H5EHM9A1NH1571.webp"
+                                                class="w-100" alt="">
+                                            <div class="gXaokw">
+                                                <h3>Singapore</h3>
+                                                <p>Starting Price Rs.
+                                                    40000 /-</p>
+                                            </div>
+                                            <div class="swiper-slide-shadow swiper-slide-shadow-cards"></div>
+                                        </a>
+                                        <a href="https://www.way4travels.com/international-trips/thailand-tour-packages"
+                                            class="swiper-slide">
+                                            <img src="https://www.way4travels.com/storage/381/01J99S7XPTFSEP4WZ1DPNY9BV6.webp"
+                                                class="w-100" alt="">
+                                            <div class="gXaokw">
+                                                <h3>Thailand</h3>
+                                                <p>Starting Price Rs.
+                                                    44999 /-</p>
+                                            </div>
+                                            <div class="swiper-slide-shadow swiper-slide-shadow-cards"></div>
+                                        </a>
+                                        <a href="https://www.way4travels.com/international-trips/baku-tour-packages"
+                                            class="swiper-slide">
+                                            <img src="https://www.way4travels.com/storage/980/01JCNATE4QVY72XEAYBW0EWZ75.webp"
+                                            class="w-100" alt="">
+                                            <div class="gXaokw">
+                                                <h3>Baku</h3>
+                                                <p>Starting Price Rs.
+                                                    100000 /-</p>
+                                            </div>
+                                            <div class="swiper-slide-shadow swiper-slide-shadow-cards"></div>
+                                        </a>
+                                        <a href="https://www.way4travels.com/international-trips/hong-kong-tour-packages"
+                                            class="swiper-slide">
+                                            <img src="https://www.way4travels.com/storage/1046/01JDVBW3M80J4TQP63QE9302NK.webp"
+                                            class="w-100" alt="">
+                                            <div class="gXaokw">
+                                                <h3>Hong Kong</h3>
+                                                <p>Starting Price Rs.
+                                                    71000 /-</p>
+                                            </div>
+                                            <div class="swiper-slide-shadow swiper-slide-shadow-cards"></div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+
+
+
+
+
+
+                <!-- <div class="section-padding2 d-md-none d-block">
+                    <div class="gxWvXJ">
+                        <div class="cMwhua">
+                            <h2 class="sc-1710bb58-2 gVeUAr"> Explore India</h2><img
+                                src="https://images.wanderon.in/new-homepage-data/assets/international-image"
+                                alt="destination-image">
+                        </div>
+                        <div class="jjRatB">
+                            <div class="jFhWyZ">
+                                <div class="mySwiper swiper">
+                                    <div class="swiper-wrapper">
+                                        <a href="https://www.way4travels.com/india-trips/leh-ladakh-tour-packages"
+                                            class="swiper-slide">
+                                            <img src="https://www.way4travels.com/storage/382/01J99SWZG6RYPWSK46RYA1Z5G2.webp"
+                                                class="w-100" alt="">
+                                            <div class="gXaokw">
+                                                <h3>Leh Ladakh</h3>
+                                                <p>Starting Price Rs.
+                                                    21999 /-</p>
+                                            </div>
+                                            <div class="swiper-slide-shadow swiper-slide-shadow-cards"></div>
+                                        </a>
+                                        <a href="https://www.way4travels.com/india-trips/kashmir-tour-packages"
+                                            class="swiper-slide">
+                                            <img src="https://www.way4travels.com/storage/383/01J99TF7T68KE1DE1Q31G8AA8P.webp"
+                                                class="w-100" alt="">
+                                            <div class="gXaokw">
+                                                <h3>Kashmir</h3>
+                                                <p>Starting Price Rs.
+                                                    24499 /-</p>
+                                            </div>
+                                            <div class="swiper-slide-shadow swiper-slide-shadow-cards"></div>
+                                        </a>
+                                        <a href="https://www.way4travels.com/india-trips/meghalaya-tour-packages"
+                                            class="swiper-slide">
+                                            <img src="https://www.way4travels.com/storage/391/01J99XBC16J4KT6H12BSJ0XAJH.webp"
+                                                class="w-100" alt="">
+                                            <div class="gXaokw">
+                                                <h3>Meghalaya</h3>
+                                                <p>Starting Price Rs.
+                                                    19999 /-</p>
+                                            </div>
+                                            <div class="swiper-slide-shadow swiper-slide-shadow-cards"></div>
+                                        </a>
+                                        <a href="https://www.way4travels.com/india-trips/spiti-valley-tour-packages"
+                                            class="swiper-slide">
+                                            <img src="https://www.way4travels.com/storage/393/01J99XY5YAN0RCDQQ4HSJNC15W.webp"
+                                                class="w-100" alt="">
+                                            <div class="gXaokw">
+                                                <h3>Spiti</h3>
+                                                <p>Starting Price Rs.
+                                                    17999 /-</p>
+                                            </div>
+                                            <div class="swiper-slide-shadow swiper-slide-shadow-cards"></div>
+                                        </a>
+                                        <a href="https://www.way4travels.com/india-trips/kerala-tour-packages"
+                                            class="swiper-slide">
+                                            <img src="https://www.way4travels.com/storage/395/01J99YR5HBBNEAZPG8GXVME73A.webp"
+                                                class="w-100" alt="">
+                                            <div class="gXaokw">
+                                                <h3>Kerala</h3>
+                                                <p>Starting Price Rs.
+                                                    12999 /-</p>
+                                            </div>
+                                            <div class="swiper-slide-shadow swiper-slide-shadow-cards"></div>
+                                        </a>
+                                        <a href="https://www.way4travels.com/india-trips/andaman-tour-packages"
+                                            class="swiper-slide">
+                                            <img src="https://www.way4travels.com/storage/423/01J9EX708TKYPYA2G3S6H7FSXF.webp"
+                                                class="w-100" alt="">
+                                            <div class="gXaokw">
+                                                <h3>Andaman</h3>
+                                                <p>Starting Price Rs.
+                                                    24750 /-</p>
+                                            </div>
+                                            <div class="swiper-slide-shadow swiper-slide-shadow-cards"></div>
+                                        </a>
+                                        <a href="https://www.way4travels.com/india-trips/rajasthan-tour-packages"
+                                            class="swiper-slide">
+                                            <img src="https://www.way4travels.com/storage/425/01J9EXZ6EFZSN3SMPSGZGSYR89.webp"
+                                                class="w-100" alt="">
+                                            <div class="gXaokw">
+                                                <h3>Rajasthan</h3>
+                                                <p>Starting Price Rs.
+                                                    13700 /-</p>
+                                            </div>
+                                            <div class="swiper-slide-shadow swiper-slide-shadow-cards"></div>
+                                        </a>
+                                        <a href="https://www.way4travels.com/india-trips/himachal-pradesh-tour-packages"
+                                            class="swiper-slide">
+                                            <img src="https://www.way4travels.com/storage/427/01J9EZ6WFYZR0G5BS6FSV101TQ.webp"
+                                                class="w-100" alt="">
+                                            <div class="gXaokw">
+                                                <h3>Himachal Pradesh</h3>
+                                                <p>Starting Price Rs.
+                                                    20000 /-</p>
+                                            </div>
+                                            <div class="swiper-slide-shadow swiper-slide-shadow-cards"></div>
+                                        </a>
+                                        <a href="https://www.way4travels.com/india-trips/uttarakhand-tour-packages"
+                                            class="swiper-slide">
+                                            <img src="https://www.way4travels.com/storage/1210/01K0BRJ5PHNEXQQYDNM77A7ZH7.webp"
+                                                class="w-100" alt="">
+                                            <div class="gXaokw">
+                                                <h3>Uttarakhand</h3>
+                                                <p>Starting Price Rs.
+                                                    20000 /-</p>
+                                            </div>
+                                            <div class="swiper-slide-shadow swiper-slide-shadow-cards"></div>
+                                        </a>
+                                        <a href="https://www.way4travels.com/india-trips/south-india-tour-packages"
+                                            class="swiper-slide">
+                                            <img src="https://www.way4travels.com/storage/1176/01K0BNSJ7K4T4Y2BGSWEDBX2BR.webp"
+                                                class="w-100" alt="">
+                                            <div class="gXaokw">
+                                                <h3>South India</h3>
+                                                <p>Starting Price Rs.
+                                                    28000 /-</p>
+                                            </div>
+                                            <div class="swiper-slide-shadow swiper-slide-shadow-cards"></div>
+                                        </a>
+                                        <a href="https://www.way4travels.com/india-trips/goa-tour-packages"
+                                            class="swiper-slide">
+                                            <img src="https://www.way4travels.com/storage/1197/01K0BR2HEN5QG2BK7Y5K3A6MSC.webp"
+                                                class="w-100" alt="">
+                                            <div class="gXaokw">
+                                                <h3>Goa</h3>
+                                                <p>Starting Price Rs.
+                                                    10000 /-</p>
+                                            </div>
+                                            <div class="swiper-slide-shadow swiper-slide-shadow-cards"></div>
+                                        </a>
+                                        <a href="https://www.way4travels.com/india-trips/gujarat-tour-packages"
+                                            class="swiper-slide">
+                                            <img src="https://www.way4travels.com/storage/1195/01K0BR10FBX91DVSTVH3Y2FQQK.webp"
+                                                class="w-100" alt="">
+                                            <div class="gXaokw">
+                                                <h3>Gujarat</h3>
+                                                <p>Starting Price Rs.
+                                                    22999 /-</p>
+                                            </div>
+                                            <div class="swiper-slide-shadow swiper-slide-shadow-cards"></div>
+                                        </a>
+                                        <a href="https://www.way4travels.com/india-trips/sikkim-tour-packages"
+                                            class="swiper-slide">
+                                            <img src="https://www.way4travels.com/storage/1187/01K0BQRDQSRW3BEKRA6GCB650J.webp"
+                                                class="w-100" alt="">
+                                            <div class="gXaokw">
+                                                <h3>Sikkim</h3>
+                                                <p>Starting Price Rs.
+                                                    12000 /-</p>
+                                            </div>
+                                            <div class="swiper-slide-shadow swiper-slide-shadow-cards"></div>
+                                        </a>
+                                        <a href="https://www.way4travels.com/india-trips/kumbh-mela-tour-packages"
+                                            class="swiper-slide">
+                                            <img src="https://www.way4travels.com/storage/1207/01K0BRG18Y274SXDD169ZPZHK5.webp"
+                                                class="w-100" alt="">
+                                            <div class="gXaokw">
+                                                <h3>Kumbh Mela</h3>
+                                                <p>Starting Price Rs.
+                                                    80000 /-</p>
+                                            </div>
+                                            <div class="swiper-slide-shadow swiper-slide-shadow-cards"></div>
+                                        </a>
+                                        <a href="https://www.way4travels.com/india-trips/char-dham-yatra-packages"
+                                            class="swiper-slide">
+                                            <img src="https://www.way4travels.com/storage/1203/01K0BR7ACR2X9F8V45972YTET3.webp"
+                                                class="w-100" alt="">
+                                            <div class="gXaokw">
+                                                <h3>CharDham</h3>
+                                                <p>Starting Price Rs.
+                                                    24000 /-</p>
+                                            </div>
+                                            <div class="swiper-slide-shadow swiper-slide-shadow-cards"></div>
+                                        </a>
+                                        <a href="https://www.way4travels.com/india-trips/nepal-tour-packages"
+                                            class="swiper-slide">
+                                            <img src="https://www.way4travels.com/storage/1181/01K0BQK6FYHE3YYRXYEZDH8XGV.webp"
+                                                class="w-100" alt="">
+                                            <div class="gXaokw">
+                                                <h3>Nepal</h3>
+                                                <p>Starting Price Rs.
+                                                    30000 /-</p>
+                                            </div>
+                                            <div class="swiper-slide-shadow swiper-slide-shadow-cards"></div>
+                                        </a>
+                                        <a href="https://www.way4travels.com/india-trips/maharashtra-tour-packages"
+                                            class="swiper-slide">
+                                            <img src="https://www.way4travels.com/storage/1193/01K0BQYZEX5BTJYVKVK1Z0MRPD.webp"
+                                                class="w-100" alt="">
+                                            <div class="gXaokw">
+                                                <h3>Maharashtra</h3>
+                                                <p>Starting Price Rs.
+                                                    30000 /-</p>
+                                            </div>
+                                            <div class="swiper-slide-shadow swiper-slide-shadow-cards"></div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+            </section>
+            <!--/ End of Feature -->
+
+
+            <section class="package-area section-padding2">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-xl-7 col-lg-7">
+                            <div class="section-title mx-auto text-center">
+                                <h4 class="title">
+                                    Upcoming Community Trips
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                    <ul class="nav nav-pills package-pills" id="pills-tab" role="tablist">
+
+                        <li class="nav-item package-item" role="presentation">
+                            <button style="background-color: #4CAFAD;" class="nav-link package-nav active"
+                                id="commny-trip-tab" data-bs-toggle="pill" data-bs-target="#commny-trip-0" role="tab"
+                                aria-controls="commny-trip" aria-selected=" true ">
+                                Jul&#039;25
+                            </button>
+                        </li>
+                        <li class="nav-item package-item" role="presentation">
+                            <button class="nav-link package-nav " id="commny-trip-tab" data-bs-toggle="pill"
+                                data-bs-target="#commny-trip-1" role="tab" aria-controls="commny-trip"
+                                aria-selected=" true ">
+                                Aug&#039;25
+                            </button>
+                        </li>
+                        <li class="nav-item package-item" role="presentation">
+                            <button class="nav-link package-nav " id="commny-trip-tab" data-bs-toggle="pill"
+                                data-bs-target="#commny-trip-2" role="tab" aria-controls="commny-trip"
+                                aria-selected=" true ">
+                                Sep&#039;25
+                            </button>
+                        </li>
+                        <li class="nav-item package-item" role="presentation">
+                            <button class="nav-link package-nav " id="commny-trip-tab" data-bs-toggle="pill"
+                                data-bs-target="#commny-trip-3" role="tab" aria-controls="commny-trip"
+                                aria-selected=" true ">
+                                Oct&#039;25
+                            </button>
+                        </li>
+                        <li class="nav-item package-item" role="presentation">
+                            <button class="nav-link package-nav " id="commny-trip-tab" data-bs-toggle="pill"
+                                data-bs-target="#commny-trip-4" role="tab" aria-controls="commny-trip"
+                                aria-selected=" true ">
+                                Nov&#039;25
+                            </button>
+                        </li>
+                        <li class="nav-item package-item" role="presentation">
+                            <button class="nav-link package-nav  " id="commny-trip-tab" data-bs-toggle="pill"
+                                data-bs-target="#commny-trip-5" role="tab" aria-controls="commny-trip"
+                                aria-selected="false ">
+                                Dec&#039;25
+                            </button>
+                        </li>
+                        <li class="nav-item package-item" role="presentation">
+                            <button class="nav-link package-nav " id="commny-trip-tab" data-bs-toggle="pill"
+                                data-bs-target="#commny-trip-6" role="tab" aria-controls="commny-trip"
+                                aria-selected=" true ">
+                                Jan&#039;25
+                            </button>
+                        </li>
+                        <li class="nav-item package-item" role="presentation">
+                            <button class="nav-link package-nav " id="commny-trip-tab" data-bs-toggle="pill"
+                                data-bs-target="#commny-trip-7" role="tab" aria-controls="commny-trip"
+                                aria-selected=" true ">
+                                Feb&#039;25
+                            </button>
+                        </li>
+                        <li class="nav-item package-item" role="presentation">
+                            <button class="nav-link package-nav " id="commny-trip-tab" data-bs-toggle="pill"
+                                data-bs-target="#commny-trip-8" role="tab" aria-controls="commny-trip"
+                                aria-selected=" true ">
+                                Mar&#039;25
+                            </button>
+                        </li>
+                        <li class="nav-item package-item" role="presentation">
+                            <button class="nav-link package-nav " id="commny-trip-tab" data-bs-toggle="pill"
+                                data-bs-target="#commny-trip-9" role="tab" aria-controls="commny-trip"
+                                aria-selected=" true ">
+                                Apr&#039;25
+                            </button>
+                        </li>
+                    </ul>
+                    <div class="tab-content" id="pills-tabContent">
+                        <div class="tab-pane fade  show active" id="commny-trip-0" role="tabpanel"
+                            aria-labelledby="commny-trip-tab">
+                            <div class="row g-4">
+                                <div class="col-xl-3 col-lg-4 col-sm-6">
+                                    <div class="">
+                                        <a class="package-card" href="thailand.html">
+                                            <img src="./tour images/thailand/4b06574ed0ca92b0d55bcedb06237cdd.jpg"
+                                                class="outer-img" alt="dartdigitalagency">
+                                            <div class="image-badge">
+                                                <div class="d-flex gap-10">
+                                                    <p class="pera"><b>₹9,867/-</b></p>
+                                                    <p class="light-pera">onwards</p>
+                                                </div>
+                                            </div>
+                                            <div class="package-content">
+                                                <h4 class="area-name pb-3">
+                                                    Thailand Luxury Getaway
+                                                </h4>
+                                                <div class="packages-person">
+                                                    <div class="count">
+                                                        <i class="fa-regular fa-clock"></i>
+                                                        <p class="pera">5N/6D</p>
+                                                    </div>
+                                                    <div class="count">
+                                                        <i class="fa-regular fa-calendar"></i>
+                                                        <p class="pera">
+
+
+                                                            <span>25 Jul</span>
+                                                            ,
+                                                            <span>1 Aug</span>
+
+                                                        </p>
+                                                    </div>
+                                                </div>
+
+                                                <div class="price-review justify-content-between">
+                                                    <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                        <i class="fa-solid fa-location-dot"></i>
+                                                        <div class="name">India - Thailand</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="col-xl-3 col-lg-4 col-sm-6">
+                                    <div class="">
+                                        <a class="package-card" href="bali.html">
+                                            <img src="./tour images/bali/44ae2176608db2d91353aa516a983f61.jpg"
+                                                class="outer-img" alt="dartdigitalagency">
+                                            <div class="image-badge">
+                                                <div class="d-flex gap-10">
+                                                    <p class="pera"><b>₹12,543/-</b></p>
+                                                    <p class="light-pera">onwards</p>
+                                                </div>
+                                            </div>
+                                            <div class="package-content">
+                                                <h4 class="area-name pb-3">
+                                                    Bali: Island of the Gods
+                                                </h4>
+                                                <div class="packages-person">
+                                                    <div class="count">
+                                                        <i class="fa-regular fa-clock"></i>
+                                                        <p class="pera">5N/6D</p>
+                                                    </div>
+                                                    <div class="count">
+                                                        <i class="fa-regular fa-calendar"></i>
+                                                        <p class="pera">
+
+
+                                                            <span>25 Jul</span>
+                                                            ,
+                                                            <span>31 Jul</span>
+
+                                                        </p>
+                                                    </div>
+                                                </div>
+
+                                                <div class="price-review justify-content-between">
+                                                    <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                        <i class="fa-solid fa-location-dot"></i>
+                                                        <div class="name">India - Bali</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="col-xl-3 col-lg-4 col-sm-6">
+                                    <div class="">
+                                        <a class="package-card" href="vietnam.html">
+                                            <img src="./tour images/vietnam/246d45205de97337471ce82f857ad175.jpg"
+                                                class="outer-img" alt="dartdigitalagency">
+                                            <div class="image-badge">
+                                                <div class="d-flex gap-10">
+                                                    <p class="pera"><b>₹12,954/-</b></p>
+                                                    <p class="light-pera">onwards</p>
+                                                </div>
+                                            </div>
+                                            <div class="package-content">
+                                                <h4 class="area-name pb-3">
+                                                    Vietnam Discovery
+                                                </h4>
+                                                <div class="packages-person">
+                                                    <div class="count">
+                                                        <i class="fa-regular fa-clock"></i>
+                                                        <p class="pera">5N/6D</p>
+                                                    </div>
+                                                    <div class="count">
+                                                        <i class="fa-regular fa-calendar"></i>
+                                                        <p class="pera">
+
+
+                                                            <span>25 Jul</span>
+                                                            ,
+                                                            <span>2 Aug</span>
+
+                                                        </p>
+                                                    </div>
+                                                </div>
+
+                                                <div class="price-review justify-content-between">
+                                                    <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                        <i class="fa-solid fa-location-dot"></i>
+                                                        <div class="name">India - Vietnam</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="col-xl-3 col-lg-4 col-sm-6">
+                                    <div class="">
+                                        <a class="package-card" href="dubai.html">
+                                            <img src="./tour images/dubai/2db13beb61e4968c8a164e1dd8853017.jpg"
+                                                class="outer-img" alt="dartdigitalagency">
+                                            <div class="image-badge">
+                                                <div class="d-flex gap-10">
+                                                    <p class="pera"><b>₹15,667/-</b></p>
+                                                    <p class="light-pera">onwards</p>
+                                                </div>
+                                            </div>
+                                            <div class="package-content">
+                                                <h4 class="area-name pb-3">
+                                                    Dubai Ultra-Luxe Escape
+                                                </h4>
+                                                <div class="packages-person">
+                                                    <div class="count">
+                                                        <i class="fa-regular fa-clock"></i>
+                                                        <p class="pera">5N/6D</p>
+                                                    </div>
+                                                    <div class="count">
+                                                        <i class="fa-regular fa-calendar"></i>
+                                                        <p class="pera">
+
+
+                                                            <span>25 Jul</span>
+                                                            ,
+                                                            <span>2 Aug</span>
+
+                                                        </p>
+                                                    </div>
+                                                </div>
+
+                                                <div class="price-review justify-content-between">
+                                                    <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                        <i class="fa-solid fa-location-dot"></i>
+                                                        <div class="name">India - Dubai</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                                <!-- <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="">
+                                    <a class="package-card"
+                                        href="https://www.way4travels.com/trip/spiti-summer-package">
+                                        <img src="https://www.way4travels.com/storage/602/01J9HPBEG2WPRMHNWFPN07GTP7.webp"
+                                            class="outer-img" alt="dartdigitalagency">
+                                        <div class="image-badge">
+                                            <div class="d-flex gap-10">
+                                                <p class="pera"><b>₹16,999/-</b></p>
+                                                <p class="light-pera">onwards</p>
+                                            </div>
+                                        </div>
+                                        <div class="package-content">
+                                            <h4 class="area-name pb-3">
+                                                Spiti Summer
+                                            </h4>
+                                            <div class="packages-person">
+                                                <div class="count">
+                                                     <i class="fa-regular fa-clock"></i>
+                                                    <p class="pera">4N/5D</p>
+                                                </div>
+                                                <div class="count">
+                                                   <i class="fa-regular fa-calendar"></i>
+                                                    <p class="pera">
+
+
+                                                        <span>25 Jul</span>
+
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="price-review justify-content-between">
+                                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                   <i class="fa-solid fa-location-dot"></i>
+                                                    <div class="name">Delhi - Delhi</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div> -->
+                            </div>
+                        </div>
+                        <div class="tab-pane fade " id="commny-trip-1" role="tabpanel"
+                            aria-labelledby="commny-trip-tab">
+                            <div class="row g-4">
+                                <p class="text-center">No available packages for this month.</p>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade " id="commny-trip-2" role="tabpanel"
+                            aria-labelledby="commny-trip-tab">
+                            <div class="row g-4">
+                                <p class="text-center">No available packages for this month.</p>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade " id="commny-trip-3" role="tabpanel"
+                            aria-labelledby="commny-trip-tab">
+                            <div class="row g-4">
+                                <p class="text-center">No available packages for this month.</p>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade " id="commny-trip-4" role="tabpanel"
+                            aria-labelledby="commny-trip-tab">
+                            <div class="row g-4">
+                                <p class="text-center">No available packages for this month.</p>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade " id="commny-trip-5" role="tabpanel"
+                            aria-labelledby="commny-trip-tab">
+                            <div class="row g-4">
+                                <p class="text-center">No available packages for this month.</p>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade " id="commny-trip-6" role="tabpanel"
+                            aria-labelledby="commny-trip-tab">
+                            <div class="row g-4">
+                                <p class="text-center">No available packages for this month.</p>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade " id="commny-trip-7" role="tabpanel"
+                            aria-labelledby="commny-trip-tab">
+                            <div class="row g-4">
+                                <p class="text-center">No available packages for this month.</p>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade " id="commny-trip-8" role="tabpanel"
+                            aria-labelledby="commny-trip-tab">
+                            <div class="row g-4">
+                                <p class="text-center">No available packages for this month.</p>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade " id="commny-trip-9" role="tabpanel"
+                            aria-labelledby="commny-trip-tab">
+                            <div class="row g-4">
+                                <p class="text-center">No available packages for this month.</p>
+                            </div>
+                        </div>
+
+                        <!-- <div class="tab-pane fade " id="commny-trip-6" role="tabpanel" aria-labelledby="commny-trip-tab">
+                        <div class="row g-4">
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="">
+                                    <a class="package-card"
+                                        href="https://www.way4travels.com/trip/manali-tsomoriri-srinagar">
+                                        <img src="https://www.way4travels.com/storage/1113/01JKAYJXPGVDJBSP5CCA84RY7D.webp"
+                                            class="outer-img" alt="dartdigitalagency">
+                                        <div class="image-badge">
+                                            <div class="d-flex gap-10">
+                                                <p class="pera"><b>₹9,867/-</b></p>
+                                                <p class="light-pera">onwards</p>
+                                            </div>
+                                        </div>
+                                        <div class="package-content">
+                                            <h4 class="area-name pb-3">
+                                                Thailand Luxury Getaway
+                                            </h4>
+                                            <div class="packages-person">
+                                                <div class="count">
+                                                     <i class="fa-regular fa-clock"></i>
+                                                    <p class="pera">8N/9D</p>
+                                                </div>
+                                                <div class="count">
+                                                   <i class="fa-regular fa-calendar"></i>
+                                                    <p class="pera">
+
+
+                                                        <span>25 Jul</span>
+                                                        ,
+                                                        <span>1 Aug</span>
+
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="price-review justify-content-between">
+                                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                   <i class="fa-solid fa-location-dot"></i>
+                                                    <div class="name">Delhi - Srinagar</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="">
+                                    <a class="package-card" href="https://www.way4travels.com/trip/manali-leh-srinagar">
+                                        <img src="https://www.way4travels.com/storage/1115/01JKFKY2F03EK3GY1KG3XR1D5V.webp"
+                                            class="outer-img" alt="dartdigitalagency">
+                                        <div class="image-badge">
+                                            <div class="d-flex gap-10">
+                                                <p class="pera"><b>₹12,543/-</b></p>
+                                                <p class="light-pera">onwards</p>
+                                            </div>
+                                        </div>
+                                        <div class="package-content">
+                                            <h4 class="area-name pb-3">
+                                                Bali: Island of the Gods
+                                            </h4>
+                                            <div class="packages-person">
+                                                <div class="count">
+                                                     <i class="fa-regular fa-clock"></i>
+                                                    <p class="pera">9N/10D</p>
+                                                </div>
+                                                <div class="count">
+                                                   <i class="fa-regular fa-calendar"></i>
+                                                    <p class="pera">
+
+
+                                                        <span>24 Jul</span>
+                                                        ,
+                                                        <span>31 Jul</span>
+
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="price-review justify-content-between">
+                                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                   <i class="fa-solid fa-location-dot"></i>
+                                                    <div class="name">Delhi - Srinagar</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="">
+                                    <a class="package-card"
+                                        href="https://www.way4travels.com/trip/srinagar-leh-hanle-manali">
+                                        <img src="https://www.way4travels.com/storage/1117/01JKFQH43F940YYKZM1T7N4BRK.webp"
+                                            class="outer-img" alt="dartdigitalagency">
+                                        <div class="image-badge">
+                                            <div class="d-flex gap-10">
+                                                <p class="pera"><b>₹12,954/-</b></p>
+                                                <p class="light-pera">onwards</p>
+                                            </div>
+                                        </div>
+                                        <div class="package-content">
+                                            <h4 class="area-name pb-3">
+                                               Vietnam Discovery 
+                                            </h4>
+                                            <div class="packages-person">
+                                                <div class="count">
+                                                     <i class="fa-regular fa-clock"></i>
+                                                    <p class="pera">5N/6D</p>
+                                                </div>
+                                                <div class="count">
+                                                   <i class="fa-regular fa-calendar"></i>
+                                                    <p class="pera">
+
+
+                                                        <span>25 Jul</span>
+                                                        ,
+                                                        <span>2 Aug</span>
+
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="price-review justify-content-between">
+                                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                   <i class="fa-solid fa-location-dot"></i>
+                                                    <div class="name">Srinagar - Delhi</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="">
+                                    <a class="package-card"
+                                        href="https://www.way4travels.com/trip/spiti-circuit-biking-trip-8d">
+                                        <img src="https://www.way4travels.com/storage/472/01J9GZQXAH8SMM2T4SXY9VJTVE.webp"
+                                            class="outer-img" alt="dartdigitalagency">
+                                        <div class="image-badge">
+                                            <div class="d-flex gap-10">
+                                                <p class="pera"><b>₹15,667/-</b></p>
+                                                <p class="light-pera">onwards</p>
+                                            </div>
+                                        </div>
+                                        <div class="package-content">
+                                            <h4 class="area-name pb-3">
+                                                Dubai Ultra-Luxe Escape
+                                            </h4>
+                                            <div class="packages-person">
+                                                <div class="count">
+                                                     <i class="fa-regular fa-clock"></i>
+                                                    <p class="pera">7N/8D</p>
+                                                </div>
+                                                <div class="count">
+                                                   <i class="fa-regular fa-calendar"></i>
+                                                    <p class="pera">
+
+
+                                                        <span>26 Jul</span>
+                                                        ,
+                                                        <span>2 Aug</span>
+
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="price-review justify-content-between">
+                                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                   <i class="fa-solid fa-location-dot"></i>
+                                                    <div class="name">Delhi - Delhi</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="">
+                                    <a class="package-card" href="https://www.way4travels.com/trip/kashmir-summer">
+                                        <img src="https://www.way4travels.com/storage/1139/01JMYH726SBY238RZC8VMKP5CB.webp"
+                                            class="outer-img" alt="dartdigitalagency">
+                                        <div class="image-badge">
+                                            <div class="d-flex gap-10">
+                                                <p class="pera"><b>₹24,499/-</b></p>
+                                                <p class="light-pera">onwards</p>
+                                            </div>
+                                        </div>
+                                        <div class="package-content">
+                                            <h4 class="area-name pb-3">
+                                                Summer Backpacking r Tour Package
+                                            </h4>
+                                            <div class="packages-person">
+                                                <div class="count">
+                                                     <i class="fa-regular fa-clock"></i>
+                                                    <p class="pera">5N/6D</p>
+                                                </div>
+                                                <div class="count">
+                                                   <i class="fa-regular fa-calendar"></i>
+                                                    <p class="pera">
+
+
+                                                        <span>12 Aug</span>
+                                                        ,
+                                                        <span>15 Aug</span>
+
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="price-review justify-content-between">
+                                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                   <i class="fa-solid fa-location-dot"></i>
+                                                    <div class="name">Srinagar - Srinagar</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+                        <!-- <div class="tab-pane fade " id="commny-trip-7" role="tabpanel" aria-labelledby="commny-trip-tab">
+                        <div class="row g-4">
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="">
+                                    <a class="package-card"
+                                        href="https://www.way4travels.com/trip/manali-tsomoriri-srinagar">
+                                        <img src="https://www.way4travels.com/storage/1113/01JKAYJXPGVDJBSP5CCA84RY7D.webp"
+                                            class="outer-img" alt="dartdigitalagency">
+                                        <div class="image-badge">
+                                            <div class="d-flex gap-10">
+                                                <p class="pera"><b>₹9,867/-</b></p>
+                                                <p class="light-pera">onwards</p>
+                                            </div>
+                                        </div>
+                                        <div class="package-content">
+                                            <h4 class="area-name pb-3">
+                                                Thailand Luxury Getaway
+                                            </h4>
+                                            <div class="packages-person">
+                                                <div class="count">
+                                                     <i class="fa-regular fa-clock"></i>
+                                                    <p class="pera">8N/9D</p>
+                                                </div>
+                                                <div class="count">
+                                                   <i class="fa-regular fa-calendar"></i>
+                                                    <p class="pera">
+
+
+                                                        <span>25 Jul</span>
+                                                        ,
+                                                        <span>1 Aug</span>
+
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="price-review justify-content-between">
+                                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                   <i class="fa-solid fa-location-dot"></i>
+                                                    <div class="name">Delhi - Srinagar</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="">
+                                    <a class="package-card" href="https://www.way4travels.com/trip/manali-leh-srinagar">
+                                        <img src="https://www.way4travels.com/storage/1115/01JKFKY2F03EK3GY1KG3XR1D5V.webp"
+                                            class="outer-img" alt="dartdigitalagency">
+                                        <div class="image-badge">
+                                            <div class="d-flex gap-10">
+                                                <p class="pera"><b>₹12,543/-</b></p>
+                                                <p class="light-pera">onwards</p>
+                                            </div>
+                                        </div>
+                                        <div class="package-content">
+                                            <h4 class="area-name pb-3">
+                                                Bali: Island of the Gods
+                                            </h4>
+                                            <div class="packages-person">
+                                                <div class="count">
+                                                     <i class="fa-regular fa-clock"></i>
+                                                    <p class="pera">9N/10D</p>
+                                                </div>
+                                                <div class="count">
+                                                   <i class="fa-regular fa-calendar"></i>
+                                                    <p class="pera">
+
+
+                                                        <span>24 Jul</span>
+                                                        ,
+                                                        <span>31 Jul</span>
+
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="price-review justify-content-between">
+                                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                   <i class="fa-solid fa-location-dot"></i>
+                                                    <div class="name">Delhi - Srinagar</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="">
+                                    <a class="package-card"
+                                        href="https://www.way4travels.com/trip/srinagar-leh-hanle-manali">
+                                        <img src="https://www.way4travels.com/storage/1117/01JKFQH43F940YYKZM1T7N4BRK.webp"
+                                            class="outer-img" alt="dartdigitalagency">
+                                        <div class="image-badge">
+                                            <div class="d-flex gap-10">
+                                                <p class="pera"><b>₹12,954/-</b></p>
+                                                <p class="light-pera">onwards</p>
+                                            </div>
+                                        </div>
+                                        <div class="package-content">
+                                            <h4 class="area-name pb-3">
+                                                Vietnam Discovery
+                                            </h4>
+                                            <div class="packages-person">
+                                                <div class="count">
+                                                     <i class="fa-regular fa-clock"></i>
+                                                    <p class="pera">10N/11D</p>
+                                                </div>
+                                                <div class="count">
+                                                   <i class="fa-regular fa-calendar"></i>
+                                                    <p class="pera">
+
+
+                                                        <span>26 Jul</span>
+                                                        ,
+                                                        <span>2 Aug</span>
+
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="price-review justify-content-between">
+                                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                   <i class="fa-solid fa-location-dot"></i>
+                                                    <div class="name">Srinagar - Delhi</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="">
+                                    <a class="package-card"
+                                        href="https://www.way4travels.com/trip/spiti-circuit-biking-trip-8d">
+                                        <img src="https://www.way4travels.com/storage/472/01J9GZQXAH8SMM2T4SXY9VJTVE.webp"
+                                            class="outer-img" alt="dartdigitalagency">
+                                        <div class="image-badge">
+                                            <div class="d-flex gap-10">
+                                                <p class="pera"><b>₹15,667/-</b></p>
+                                                <p class="light-pera">onwards</p>
+                                            </div>
+                                        </div>
+                                        <div class="package-content">
+                                            <h4 class="area-name pb-3">
+                                                Dubai Ultra-Luxe Escape 
+                                            </h4>
+                                            <div class="packages-person">
+                                                <div class="count">
+                                                     <i class="fa-regular fa-clock"></i>
+                                                    <p class="pera">7N/8D</p>
+                                                </div>
+                                                <div class="count">
+                                                   <i class="fa-regular fa-calendar"></i>
+                                                    <p class="pera">
+
+
+                                                        <span>26 Jul</span>
+                                                        ,
+                                                        <span>2 Aug</span>
+
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="price-review justify-content-between">
+                                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                   <i class="fa-solid fa-location-dot"></i>
+                                                    <div class="name">Delhi - Delhi</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="">
+                                    <a class="package-card" href="https://www.way4travels.com/trip/kashmir-summer">
+                                        <img src="https://www.way4travels.com/storage/1139/01JMYH726SBY238RZC8VMKP5CB.webp"
+                                            class="outer-img" alt="dartdigitalagency">
+                                        <div class="image-badge">
+                                            <div class="d-flex gap-10">
+                                                <p class="pera"><b>₹24,499/-</b></p>
+                                                <p class="light-pera">onwards</p>
+                                            </div>
+                                        </div>
+                                        <div class="package-content">
+                                            <h4 class="area-name pb-3">
+                                                Summer Backpacking - 6 Days Kashmir Tour Package
+                                            </h4>
+                                            <div class="packages-person">
+                                                <div class="count">
+                                                     <i class="fa-regular fa-clock"></i>
+                                                    <p class="pera">5N/6D</p>
+                                                </div>
+                                                <div class="count">
+                                                   <i class="fa-regular fa-calendar"></i>
+                                                    <p class="pera">
+
+
+                                                        <span>12 Aug</span>
+                                                        ,
+                                                        <span>15 Aug</span>
+
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="price-review justify-content-between">
+                                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                   <i class="fa-solid fa-location-dot"></i>
+                                                    <div class="name">Srinagar - Srinagar</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+                        <!-- <div class="tab-pane fade " id="commny-trip-8" role="tabpanel" aria-labelledby="commny-trip-tab">
+                        <div class="row g-4">
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="">
+                                    <a class="package-card" href="https://www.way4travels.com/trip/kashmir-summer">
+                                        <img src="https://www.way4travels.com/storage/1139/01JMYH726SBY238RZC8VMKP5CB.webp"
+                                            class="outer-img" alt="dartdigitalagency">
+                                        <div class="image-badge">
+                                            <div class="d-flex gap-10">
+                                                <p class="pera"><b>₹24,499/-</b></p>
+                                                <p class="light-pera">onwards</p>
+                                            </div>
+                                        </div>
+                                        <div class="package-content">
+                                            <h4 class="area-name pb-3">
+                                                Summer Backpacking - 6 Days Kashmir Tour Package
+                                            </h4>
+                                            <div class="packages-person">
+                                                <div class="count">
+                                                     <i class="fa-regular fa-clock"></i>
+                                                    <p class="pera">5N/6D</p>
+                                                </div>
+                                                <div class="count">
+                                                   <i class="fa-regular fa-calendar"></i>
+                                                    <p class="pera">
+
+
+                                                        <span>12 Aug</span>
+                                                        ,
+                                                        <span>15 Aug</span>
+
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="price-review justify-content-between">
+                                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                   <i class="fa-solid fa-location-dot"></i>
+                                                    <div class="name">Srinagar - Srinagar</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+                        <!-- <div class="tab-pane fade " id="commny-trip-9" role="tabpanel" aria-labelledby="commny-trip-tab">
+                        <div class="row g-4">
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="">
+                                    <a class="package-card" href="https://www.way4travels.com/trip/kashmir-summer">
+                                        <img src="https://www.way4travels.com/storage/1139/01JMYH726SBY238RZC8VMKP5CB.webp"
+                                            class="outer-img" alt="dartdigitalagency">
+                                        <div class="image-badge">
+                                            <div class="d-flex gap-10">
+                                                <p class="pera"><b>₹24,499/-</b></p>
+                                                <p class="light-pera">onwards</p>
+                                            </div>
+                                        </div>
+                                        <div class="package-content">
+                                            <h4 class="area-name pb-3">
+                                                Summer Backpacking - 6 Days Kashmir Tour Package
+                                            </h4>
+                                            <div class="packages-person">
+                                                <div class="count">
+                                                     <i class="fa-regular fa-clock"></i>
+                                                    <p class="pera">5N/6D</p>
+                                                </div>
+                                                <div class="count">
+                                                   <i class="fa-regular fa-calendar"></i>
+                                                    <p class="pera">
+
+
+                                                        <span>12 Aug</span>
+                                                        ,
+                                                        <span>15 Aug</span>
+
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="price-review justify-content-between">
+                                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                   <i class="fa-solid fa-location-dot"></i>
+                                                    <div class="name">Srinagar - Srinagar</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+                    </div>
+                </div>
+            </section>
+            <!--/ End of Packages -->
+
+
+
+
+
+
+
+            <!-- journey section  -->
+
+
+            <section class="section-padding2 mb-5">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="section-title text-center position-relative z-3">
+                                <h4 class="title">
+                                    JOURNEY IN FRAMES
+                                </h4>
+                                <h5>Pictures Perfect Moments</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-4 px-3">
+                        <div class="position-relative">
+                            <div class="joLgbM"></div>
+                            <div class="swiper gallery-phdik">
+                                <div class="swiper-wrapper">
+                                    <div class="swiper-slide">
+                                        <div class="gallery-card">
+                                            <div class="image">
+                                                <img src="./tour images/thailand/db18a2a248a59af9f191201a25d7b753.jpg"
+                                                    alt="dartdigitalagency">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                        <div class="gallery-card">
+                                            <div class="image">
+                                                <img src="./imagefolder/2.jpg" alt="dartdigitalagency">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                        <div class="gallery-card">
+                                            <div class="image">
+                                                <img src="./imagefolder/7.jpg" alt="dartdigitalagency">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                        <div class="gallery-card">
+                                            <div class="image">
+                                                <img src="./imagefolder/6.jpg" alt="dartdigitalagency">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                        <div class="gallery-card">
+                                            <div class="image">
+                                                <img src="./tour images/bali/44ae2176608db2d91353aa516a983f61.jpg"
+                                                    alt="dartdigitalagency">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-button-next show">
+                                   <i class="fa-solid fa-angle-right"></i>
+                                </div>
+                                <div class="swiper-button-prev show">
+                                  <i class="fa-solid fa-angle-left"></i>
+                                </div>
+                            </div>
+                            <div class="gurywD"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- journey section  -->
+
+            <!-- Feature S t a r t -->
+            <section class="explore-area section-padding2">
+                <div class="container">
+                    <div class="row justify-content-center position-relative z-10">
+                        <div class="col-xl-7 col-lg-7">
+                            <div class="section-title mx-auto text-center">
+                                <span class="highlights fancy-font font-400" style="color: #4CAFAD;">Explore</span>
+                                <h4 class="title">
+                                    Explore the best for you
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-4 position-relative z-10 px-3">
+                        <div class="swiper favSwiper-active">
+                            <div class="swiper-wrapper">
+
+                                <div class="swiper-slide">
+                                    <div class="explore-card h-100">
+                                        <div class="explore-vdo imgEffect4 h-100">
+                                            <a href="https://www.way4travels.com/weekend-getaways"
+                                                class="position-relative explore-links h-100">
+                                                <video loop="" class="w-100 explore-video h-100" playsinline="" muted
+                                                    poster="https://images.pexels.com/photos/1439251/pexels-photo-1439251.jpeg">
+                                                    <source
+                                                        src="https://player.vimeo.com/progressive_redirect/playback/930566831/rendition/720p/file.mp4?loc=external&amp;signature=ba174c27ed5201dbc2036ff5b8e0f435c350bc0b2a0d14da3f22e5e1c11f477f"
+                                                        type="video/mp4">
+                                                </video>
+
+                                            </a>
+                                            <div class="text-center">
+                                                <h4>Romantic Escapes</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="explore-card h-100">
+                                        <div class="explore-vdo imgEffect4 h-100">
+                                            <a href="/international-trips"
+                                                class="position-relative explore-links h-100">
+                                                <video loop="" class="w-100 explore-video h-100" playsinline="" muted
+                                                    poster="https://images.pexels.com/photos/162031/dubai-tower-arab-khalifa-162031.jpeg">
+                                                    <source
+                                                        src="https://player.vimeo.com/progressive_redirect/playback/930560668/rendition/720p/file.mp4?loc=external&signature=a08fde6409d26c08a5fe10e447264c398e34a2eb2446db8e5cfb16171b8a6fdf"
+                                                        type="video/mp4">
+                                                </video>
+
+                                            </a>
+                                            <div class="text-center">
+                                                <h4>International Trips</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="explore-card h-100">
+                                        <div class="explore-vdo imgEffect4 h-100">
+                                            <a href="/india-trips" class="position-relative explore-links h-100">
+                                                <video loop="" class="w-100 explore-video h-100" playsinline="" muted
+                                                    poster="https://images.pexels.com/photos/15196861/pexels-photo-15196861.jpeg">
+                                                    <source
+                                                        src="https://player.vimeo.com/progressive_redirect/playback/930566096/rendition/720p/file.mp4?loc=external&signature=30dfa806d083960f98c36a22fa8774a1823da0e6e41726f96b26369a08a608ad"
+                                                        type="video/mp4">
+                                                </video>
+                                            </a>
+                                            <div class="text-center">
+                                                <h4>Explore India</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="explore-card h-100">
+                                        <div class="explore-vdo imgEffect4 h-100">
+                                            <a href="/weekend-getaways" class="position-relative explore-links h-100">
+                                                <video loop="" class="w-100 explore-video h-100" playsinline="" muted
+                                                    poster="https://images.pexels.com/photos/132429/pexels-photo-132429.jpeg">
+                                                    <source
+                                                        src="https://player.vimeo.com/progressive_redirect/playback/930566851/rendition/720p/file.mp4?loc=external&signature=15ad866c9b64dce05862b46192428e1c66dac5814a730ccf0ca7a1726ac1739c"
+                                                        type="video/mp4">
+                                                </video>
+
+                                            </a>
+                                            <div class="text-center">
+                                                <h4>Weekend Trips</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="explore-card h-100">
+                                        <div class="explore-vdo imgEffect4 h-100">
+                                            <a href="/backpacking-trips" class="position-relative explore-links h-100">
+                                                <video loop="" class="w-100 explore-video h-100" playsinline="" muted
+                                                    poster="https://images.pexels.com/photos/9943049/pexels-photo-9943049.jpeg">
+                                                    <source
+                                                        src="https://player.vimeo.com/progressive_redirect/playback/930566808/rendition/720p/file.mp4?loc=external&signature=f2bcd5d40d47897e544b76d6affad3ef53dfa9fb03faf0b90f0a1b959e7c285d"
+                                                        type="video/mp4">
+                                                </video>
+
+                                            </a>
+                                            <div class="text-center">
+                                                <h4>Group Trips</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                            <div class="swiper-button-next">
+                               <i class="fa-solid fa-angle-right"></i>
+                            </div>
+                            <div class="swiper-button-prev">
+                               <i class="fa-solid fa-angle-left"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!--/ End of Feature -->
+
+
+
+            <!-- Testimonial S t a r t -->
+            <section class="testimonial-area-three position-relative section-bg-before-two top-padding">
+                <div class="container">
+                    <div class="row justify-content-center position-relative">
+                        <div class="col-xl-7 col-lg-7">
+                            <div class="section-title mx-auto text-center">
+                                <span class="highlights fancy-font font-400" style="color: #4CAFAD;">Testimonial</span>
+                                <h4 class="title">
+                                    What People Have Said About Our Service
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-4 align-items-center">
+                        <div class="col-xl-12 col-lg-12 col-md-12">
+                            <div class="swiper testimonialThree-active">
+                                <div class="swiper-wrapper">
+                                    <div class="swiper-slide testimonial-card">
+                                        <div class="testimonial-header">
+                                            <div class="user-info">
+                                                <p class="name">SHWETA SINGH</p>
+                                                <p class="designation">Traveller</p>
+                                            </div>
+                                        </div>
+                                        <div class="rattings">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
+                                        <div class="testimonial-body">
+                                            <p class="pera line-clamp-3">
+                                                I had a seamless booking experience! I’ll definitely recommend this
+                                                service
+                                                to my family and friends for their future travels.
+                                            </p>
+                                        </div>
+                                        <!-- <div class="testimonial-footer">
+                                        <div class="logo">
+                                            <img src="/assets/images/logo/logotemppng.png" alt="dartdigitalagency"
+                                                class="changeLogo">
+                                        </div>
+                                    </div> -->
+                                    </div>
+                                    <div class="swiper-slide testimonial-card">
+                                        <div class="testimonial-header">
+                                            <div class="user-info">
+                                                <p class="name">Amit Kapoor</p>
+                                                <p class="designation">Traveller</p>
+                                            </div>
+                                        </div>
+                                        <div class="rattings">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
+                                        <div class="testimonial-body">
+                                            <p class="pera line-clamp-3">
+                                                We had an incredible international trip! Everything was perfectly
+                                                planned,
+                                                and our driver was always there to help. Thank you!
+                                            </p>
+                                        </div>
+                                        <!-- <div class="testimonial-footer">
+                                        <div class="logo">
+                                            <img src="/assets/images/logo/logotemppng.png" alt="dartdigitalagency"
+                                                class="changeLogo">
+                                        </div>
+                                    </div> -->
+                                    </div>
+                                    <div class="swiper-slide testimonial-card">
+                                        <div class="testimonial-header">
+                                            <div class="user-info">
+                                                <p class="name">Rahul Sharma</p>
+                                                <p class="designation">Traveller</p>
+                                            </div>
+                                        </div>
+                                        <div class="rattings">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
+                                        <div class="testimonial-body">
+                                            <p class="pera line-clamp-3">
+                                                Thank you for an unforgettable New Year trip! I highly recommend this
+                                                service to anyone looking for a hassle-free vacation experience.
+                                            </p>
+                                        </div>
+                                        <!-- <div class="testimonial-footer">
+                                        <div class="logo w-10">
+                                            <img src="/assets/images/logo/logotemppng.png" alt="dartdigitalagency"
+                                                class="changeLogo">
+                                        </div>
+                                    </div> -->
+                                    </div>
+                                    <div class="swiper-slide testimonial-card">
+                                        <div class="testimonial-header">
+                                            <div class="user-info">
+                                                <p class="name">Rohit Sharma</p>
+                                                <p class="designation">Traveller</p>
+                                            </div>
+                                        </div>
+                                        <div class="rattings">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+
+
+                                        </div>
+                                        <div class="testimonial-body">
+                                            <p class="pera line-clamp-3">
+                                                Our family trip was fantastic! Everything was well-organized and
+                                                stress-free. Highly recommend for anyone wanting a smooth vacation!
+                                            </p>
+                                        </div>
+                                        <!-- <div class="testimonial-footer">
+                                        <div class="logo w-10">
+                                            <img src="/assets/images/logo/logotemppng.png" alt="dartdigitalagency"
+                                                class="changeLogo">
+                                        </div>
+                                    </div> -->
+                                    </div>
+                                    <div class="swiper-slide testimonial-card">
+                                        <div class="testimonial-header">
+                                            <div class="user-info">
+                                                <p class="name">Shivani</p>
+                                                <p class="designation">Traveller</p>
+                                            </div>
+                                        </div>
+                                        <div class="rattings">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
+                                        <div class="testimonial-body">
+                                            <p class="pera line-clamp-3">
+                                                Thanks for an unforgettable getaway! The planning was perfect, and we
+                                                had an
+                                                amazing time. Highly recommend for a worry-free experience!
+                                            </p>
+                                        </div>
+                                        <!-- <div class="testimonial-footer">
+                                        <div class="logo w-10">
+                                            <img src="/assets/images/logo/logotemppng.png" alt="dartdigitalagency"
+                                                class="changeLogo">
+                                        </div>
+                                    </div> -->
+                                    </div>
+                                </div>
+                                <!-- <div class="swiper-pagination"></div> -->
+                            </div>
+                        </div>
+                        <!-- <div class="col-xl-6 col-lg-6 col-md-6">
+                        <div class="hero-banner imgEffect2 o-hidden radius-20">
+                             <img src="/assets/images/hero/testimonial-three-banner.png" alt="dartdigitalagency">
+                           
+                            <div class="shape">
+                                <img src="/assets/images/icon/feature-shape.png" alt="dartdigitalagency">
+                            </div>
+                            <a href="#" data-fancybox="video-gallery" class="wow bounceIn" data-wow-delay=".2s">
+                                <div class="video-player">
+                                    <i class="ri-play-fill"></i>
+                                </div>
+                            </a> 
+                            <img src="https://odishaheritage.com/wp-content/uploads/2023/09/Lord_Jagannath_temple_at_night.jpg" alt="dartdigitalagency">
+                        </div>
+                    </div> -->
+                        <!-- / End Slider -->
+                    </div>
+                </div>
+                <!-- <div class="shape-testimonial">
+                <img src="/assets/images/icon/graphic.png" alt="dartdigitalagency">
+            </div> -->
+            </section>
+            <!--/ End of Testimonial -->
+
+
+
+
+            <!-- Special area S t a r t -->
+            <section class="special-area section-padding2">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-xl-7 col-lg-7">
+                            <div class="section-title mx-auto text-center">
+                                <span class="highlights fancy-font font-400">special offers</span>
+                                <h4 class="title">
+                                    Winter Our Big Offers to Inspire You
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-lg-6 col-md-6">
+                            <a href="#" class="offer-banner imgEffect4 wow fadeInLeft" data-wow-delay="0.0s">
+                                <img src="./spacial-offer-1.jpg" alt="50%">
+                                <div class="offer-content">
+                                    <p class="highlights-text">Save Upto</p>
+                                    <h4 class="title">50%</h4>
+                                    <p class="pera">Let’s Explore The World</p>
+                                    <div class="location">
+                                       <i class="fa-solid fa-location-dot"></i>
+                                        <p class="name">Bangkok, Thailand</p>
+                                    </div>
+                                    <div class="btn-secondary-sm radius-30"> Book Now </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-lg-6 col-md-6">
+                            <a href="#" class="offer-banner imgEffect4 wow fadeInLeft" data-wow-delay="0.0s">
+                                <img src="./special-offer-2.jpg" alt="Nearby Hotel">
+                                <div class="offer-content">
+                                    <h4 class="title">Nearby Hotel</h4>
+                                    <p class="pera">Up to <span class="highlights-text">50%</span> Off The Best Hotels
+                                        Near
+                                    </p>
+                                    <div class="location">
+                                       <i class="fa-solid fa-location-dot"></i>
+                                        <p class="name">Bangkok, Thailand</p>
+                                    </div>
+                                    <div class="btn-secondary-sm radius-30"> Book Now </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!--/ End-of special-->
+
+
+
+            <!-- News S t a r t -->
+            <section class="news-area section-padding2">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-xl-7 col-lg-7">
+                            <div class="section-title text-center mx-605 mx-auto position-relative mb-60">
+                                <span class="highlights" style="color: #4CAFAD;">Odisha Travel Journal</span>
+                                <h4 class="title">
+                                    Discover the Soul of Odisha
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-4">
+                        <!-- Puri Rath Yatra Article -->
+                        <div class="col-xl-4 col-lg-4 col-sm-6">
+                            <article class="news-card-two">
+                                <figure class="news-banner-two imgEffect">
+                                    <a href="singlepost1.html">
+                                        <img src="https://cdn.britannica.com/77/273877-050-8E0D677D/ratha-chariot-hindu-rathayatra-festival-puri-odisha-india-hinduism.jpg"
+                                            alt="Puri Rath Yatra Festival">
+                                    </a>
+                                </figure>
+                                <div class="news-content">
+                                    <h4 class="title">
+                                        <a href="singlepost1.html">Puri Rath Yatra: Your Ultimate Festival
+                                            Experience Guide</a>
+                                    </h4>
+                                    <div class="blog-tags" style="color: #4CAFAD;">
+                                        <span class="tagshi">Puri Rath Yatra</span>
+                                        <span class="tagshi">Jagannath Temple</span>
+                                        <!-- <span class="tagshi">Odisha Festivals</span>
+                                    <span class="tagshi">Cultural Travel</span> -->
+                                    </div>
+                                    <div class="news-info">
+                                        <p class="date">18 Jul, 2025</p>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- Chilika Lake Article -->
+                        <div class="col-xl-4 col-lg-4 col-sm-6">
+                            <article class="news-card-two">
+                                <figure class="news-banner-two imgEffect">
+                                    <a href="./singlepost2.html">
+                                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEidY8thRyBSmfXRDKrDN1ikJMZb-77Fc58Z0IlvZZkPGXQc8v7GX2idATBao62v3W32559oWhJuW8a8c09bdFLhPRjSbiSXJ3UWLaC_WRh8sx00i7KGXe68j_bS5fmAjXW5B6Wz-JrIyIS-/s1600/DSC_0261.JPG"
+                                            alt="Chilika Lake Sunset">
+                                    </a>
+                                </figure>
+                                <div class="news-content">
+                                    <h4 class="title">
+                                        <a href="./singlepost2.html">Chilika Lake: Flamingos, Boat Rides & Sunset
+                                            Magic</a>
+                                    </h4>
+                                    <div class="blog-tags" style="color: #4CAFAD;">
+                                        <span class="tagshi">Chilika Lake</span>
+                                        <span class="tagshi">Bird Watching</span>
+                                        <!-- <span class="tagshi">Odisha Nature</span>
+                                    <span class="tagshi">Sunset Cruises</span> -->
+                                    </div>
+                                    <div class="news-info">
+                                        <p class="date">21 Jul, 2025</p>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- Temple Trail Article -->
+                        <div class="col-xl-4 col-lg-4 col-sm-6">
+                            <article class="news-card-two">
+                                <figure class="news-banner-two imgEffect">
+                                    <a href="./singlepost3.html">
+                                        <img src="https://upload.wikimedia.org/wikipedia/commons/4/47/Konarka_Temple.jpg"
+                                            alt="Lingaraj Temple Architecture">
+                                    </a>
+                                </figure>
+                                <div class="news-content">
+                                    <h4 class="title">
+                                        <a href="./singlepost3.html">Sacred Architecture: Odisha's Temple Trail
+                                            Revealed</a>
+                                    </h4>
+                                    <div class="blog-tags" style="color: #4CAFAD;">
+                                        <span class="tagshi">Lingaraj Temple</span>
+                                        <span class="tagshi">Alarnath Temple</span>
+                                        <!-- <span class="tagshi">Spiritual Journeys</span>
+                                    <span class="tagshi">Odisha Heritage</span> -->
+                                    </div>
+                                    <div class="news-info">
+                                        <p class="date">24 Jul, 2025</p>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                    <div class="col-12 text-center pb-5">
+                        <div class="section-button d-inline-block" style="color: #4CAFAD;">
+                            <a href="/blogs" style="color: #4CAFAD;">
+                                <div class="btn-primary-icon-sm" style="color: #4CAFAD;">
+                                    <p class="pera">View All Travel Guides</p>
+                                    <i class="ri-arrow-right-up-line"></i>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!--/ End of News -->
+            <!--/ End of News -->
+
+
+
+
+
+
+
+        </main>
+
+        <section>
+            <div class="section-hsosje " style="margin-top: -80px;">
+                <!-- <div class="gaxKaO">
+                <img alt="" src=""
+                    style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent; ">
+            </div> -->
+                <!-- <div class="dbnAnN">
+                <img alt="" src="cta-banner-phn.jpg"
+                    style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent;">
+            </div> -->
+                <div class="sc-62cb8aa3-1 fkRjzg rounded-2xl mt-0 " style="border-radius: 100px;">
+                    <div style="width: 100%;">
+                        <div class="gbcnKf">Didn’t find what you were looking for?</div>
+                        <div class="gDCPMA">Connect with our experts! Get the best itineraries and offers!</div>
+                    </div>
+                    <button class="fezNqc" data-bs-target="#requestQuoteModal" data-bs-toggle="modal"
+                        style="background-color: white; color: #4CAFAD;">Connect Now</button>
+                </div>
+            </div>
+        </section>
+
+        
+        <div id="footer"></div>
+
+    </div>
+
+    <!--<a href="https://wa.link/ef6qnj" target="_blank" rel="nofollow" class="whatsapp_link">-->
+       
+    <!--    <i class="fa-brands fa-whatsapp"></i>-->
+    <!--</a>-->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="tourType" aria-labelledby="tourTypeLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tourTypeLabel">Tour Type</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div>
+                <div class="row pt-5">
+                    <div class="col-md-4 mb-70">
+                        <a href="https://www.way4travels.com/type/adventure-tour" class="tour-type-link">
+                            <div class="card tour-type-card">
+                                <div class="card-header">
+                                    <div class="header-img">
+                                        <img src="https://www.way4travels.com/storage/142/01J7D97ACCD0WNCTFPSEAX9486.png"
+                                            alt="" width="40">
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    Adventure Tour
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-70">
+                        <a href="https://www.way4travels.com/type/honeymoon" class="tour-type-link">
+                            <div class="card tour-type-card">
+                                <div class="card-header">
+                                    <div class="header-img">
+                                        <img src="https://www.way4travels.com/storage/309/01J90WMZSZSZRJYFWDGFQ8K2S7.png"
+                                            alt="" width="40">
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    Honeymoon
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-70">
+                        <a href="https://www.way4travels.com/type/bali-honeymoon" class="tour-type-link">
+                            <div class="card tour-type-card">
+                                <div class="card-header">
+                                    <div class="header-img">
+                                        <img src="https://www.way4travels.com/storage/315/01J916Q7CFDXFKQTH4KN14WVZ3.png"
+                                            alt="" width="40">
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    Bali Honeymoon
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade request-quote-mod" id="requestQuoteModal" aria-hidden="true"
+        aria-labelledby="requestQuoteLabel" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content">
+                <div class="close-btn">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="row m-0">
+                        <div class="col-md-7 d-none d-md-block bg-modal">
+                            <img src="/assets/images/form-svg.svg" class="w-100" alt="Travel">
+                            <div class="pt-4 d-flex align-items-center flex-column">
+                                <h3>
+                                    Where do you want to go next?
+                                </h3>
+                                <h5>Make your move, full out your details now!</h5>
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="quote-card">
+                                <form class="contact-form" action="https://www.way4travels.com/enquiry" method="POST">
+                                    <input type="hidden" name="_token" value="ncnjK3GpUKsbLuFZ1Ap149vWu193fVipcO7CXxA9"
+                                        autocomplete="off">
+                                    <div class="row g-3">
+                                        <div class="col-sm-12">
+                                            <label for="" class="form-label">Your Name *</label>
+                                            <input class="custom-form" type="text" placeholder="Enter your name"
+                                                name="name">
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <label for="" class="form-label">Email Id *</label>
+                                            <input class="custom-form" type="text" placeholder="Enter your email id"
+                                                name="email">
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <label for="" class="form-label">Phone *</label>
+                                            <input class="custom-form" type="number"
+                                                placeholder="Enter your 10 digit number" name="phone">
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <label for="" class="form-label">Message</label>
+                                            <textarea class="custom-form-textarea" id="exampleFormControlTextarea1"
+                                                rows="2" placeholder="Write your message" name="message"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="mt-20">
+                                        <button type="submit" class="send-btn w-100">Submit</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Scroll Up  -->
+    <!-- Scroll Up Button -->
+  <div class="progressParent fixed bottom-4 right-4 z-50 cursor-pointer w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center" id="back-top">
+    <i class="fas fa-arrow-up text-xl text-black"></i>
+  </div>
+
+    <!-- Add an search-overlay element -->
+    <div class="search-overlay"></div>
+    <!-- jquery-->
+
+    <!-- Login Modal -->
+    <!-- <div class="modal fade" id="loginBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="loginBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form class="modal-content" action="https://www.way4travels.com/login" method="post">
+                <input type="hidden" name="_token" value="ncnjK3GpUKsbLuFZ1Ap149vWu193fVipcO7CXxA9" autocomplete="off">                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="loginBackdropLabel">Login</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body bg-white">
+                    <div class="position-relative contact-form mb-24">
+                        <label class="contact-label">Email </label>
+                        <input class="form-control contact-input" type="email" name="email" value="" placeholder="Enter Your Email">
+                    </div>
+
+                    <div class="contact-form mb-24">
+                        <div class="position-relative ">
+                            <div class="d-flex justify-content-between aligin-items-center">
+                                <label class="contact-label">Password</label>
+                                <a href="https://www.way4travels.com/forgot-password"><span class="text-primary text-15"> Forgot
+                                        password? </span></a>
+                            </div>
+                            <input type="password" class="form-control contact-input password-input"
+                                id="txtPasswordLogin" name="password" placeholder="Enter Password">
+                            <i class="toggle-password ri-eye-line"></i>
+                        </div>
+                    </div>
+                    <div class="login-footer">
+                        <div class="create-account">
+                            <p>
+                                Don’t have an account?
+                                <a href="https://www.way4travels.com/register">
+                                    <span class="text-primary">Register</span>
+                                </a>
+                            </p>
+                        </div>
+                        <a href="https://www.way4travels.com/auth/google"
+                            class="login-btn d-flex align-items-center justify-content-center gap-10">
+                            <img src="/assets/images/icon/google-icon.png" alt="img" class="m-0">
+                            <span> Login with Google</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </div>
+            </form>
+        </div>
+    </div> -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.js"
+        integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    <script src="https://www.way4travels.com/assets/js/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.co/gsap@3/dist/gsap.min.js"></script>
+    <!-- Plugin -->
+    <script src="https://www.way4travels.com/assets/js/plugin.js"></script>
+    <!-- Main js-->
+    <script src="https://www.way4travels.com/assets/js/main.js"></script>
+    <script src="https://www.way4travels.com/assets/js/gsap.js"></script>
+    <script src="https://www.way4travels.com/assets/js/custom.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+    <script>
+
+        // Dynamically load header.html into the #header div
+
+        fetch('header.html')
+
+            .then(response => response.text())
+
+            .then(data => {
+
+                document.getElementById('header').innerHTML = data;
+
+            })
+
+            .catch(error => console.error('Error loading header:', error));
+
+
+            // Dynamically load footer.html into the #header div
+
+        fetch('footer.html')
+
+            .then(response => response.text())
+
+            .then(data => {
+
+                document.getElementById('footer').innerHTML = data;
+
+            })
+
+            .catch(error => console.error('Error loading header:', error));
+
+    </script>
+
+
+
+
+
+    <script>
+        $(document).ready(function () {
+            // Remove any existing submit event listeners to avoid duplicates
+            $('.contact-form').off('submit').on('submit', function (e) {
+                e.preventDefault();
+
+                // Disable further submissions immediately
+                if ($(this).data('submitted') === true) {
+                    return;  // Prevent duplicate submissions
+                }
+
+                let form = $(this);
+                let submitButton = form.find('button[type="submit"]');
+
+                // Disable the submit button and mark form as submitted
+                submitButton.prop('disabled', true).text('Submitting...');
+                form.data('submitted', true);
+
+                let formData = form.serialize();
+                $.ajax({
+                    url: form.attr('action'),
+                    type: 'POST',
+                    data: formData,
+                    success: function (response) {
+                        // Redirect to thank you page on success
+                        window.location.href = "https://way4travels.com/thankyou";
+                    },
+                    error: function (xhr) {
+                        let errors = xhr.responseJSON.errors;
+
+                        if (errors) {
+                            if (errors.name) {
+                                form.find('input[name="name"]').after(
+                                    '<span class="error-message text-danger">' + errors.name + '</span>');
+                            }
+                            if (errors.email) {
+                                form.find('input[name="email"]').after(
+                                    '<span class="error-message text-danger">' + errors.email + '</span>');
+                            }
+                            if (errors.phone) {
+                                form.find('input[name="phone"]').after(
+                                    '<span class="error-message text-danger">' + errors.phone + '</span>');
+                            }
+                            if (errors.message) {
+                                form.find('textarea[name="message"]').after(
+                                    '<span class="error-message text-danger">' + errors.message + '</span>');
+                            }
+                        }
+
+                        submitButton.prop('disabled', false).text('Submit');
+                        form.data('submitted', false);  // Reset submission state in case of error
+                    }
+                });
+            });
+
+        });
+    </script>
+
+
+
+    <!-- Add this in your main HTML pages -->
+    <!-- <div id="loader-container"></div> -->
+
+    <script>
+        window.addEventListener("DOMContentLoaded", () => {
+            setTimeout(() => {
+                const loader = document.getElementById("loader1");
+                loader.classList.add("fade-out");
+
+                // Wait for the fade-out transition to complete before hiding
+                loader.addEventListener("transitionend", () => {
+                    loader.style.display = "none";
+                    document.getElementById("content").style.display = "block";
+                });
+            }, 2000); // 3 seconds
+        });
+    </script>
+
+
+</body>
+
+</html>

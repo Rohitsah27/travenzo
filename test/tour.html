@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="zxx" dir="lrt">
+
+<head>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+    <style>
+        .wishlist-btn {
+            background-color: black;
+            color: white;
+            padding: 10px 20px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .wishlist-btn:hover {
+            background-color: white;
+            color: black;
+            border-color: black;
+        }
+
+        .swal2-timer-progress-bar {
+  background: lightgreen !important; /* your custom color */
+}
+
+   /* Make carousel super wide */
+    .custom-carousel {
+      max-width: 2000px;
+      margin: auto;
+    }
+
+    .custom-carousel .item {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .custom-carousel .item img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 20px; /* rounded corners */
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    /* Side images smaller */
+    .owl-item:not(.center) .item img {
+      opacity: 0.5;
+      transform: scale(0.85);
+    }
+
+    /* Center image bigger */
+    .owl-item.center .item img {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+   
+    .owl-item.center .download-btn {
+      opacity: 1;
+    }
+
+    /* Nav arrows close to center image */
+    .owl-nav button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: #7d5fff;
+      color: white;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.3s ease;
+      z-index: 5;
+    }
+    /* Position them closer to center item */
+    .owl-nav button.owl-prev {
+      left: 30%;
+    }
+    .owl-nav button.owl-next {
+      right: 30%;
+    }
+    .owl-nav button:hover {
+      background-color: #5a3ec8;
+    }
+    </style>
+    <script>
+        const setTheme = (theme) => {
+            theme ??= localStorage.theme || "light";
+            document.documentElement.dataset.theme = theme;
+            localStorage.theme = theme;
+        };
+        setTheme();
+    </script>
+    <meta logo="./images/logo (1).png">
+    <meta white-logo="./images/logo (1).png">
+
+    <meta charset="UTF-8">
+
+    <!-- Title -->
+    <title>travenzogo</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" />
+  <!-- Font Awesome for download icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" sizes="20x20" href="./images/logo (1).png">
+
+    <!-- Bootstrap CSS (Use local if available) -->
+    <!-- Replace if hosted locally, e.g., /assets/css/bootstrap.min.css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/remixicon.css">
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/plugin.css">
+
+    <!-- Main Style -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/main-style.css">
+    <link rel="stylesheet" type="text/css" href="./assets/css/custom.css">
+
+    <!-- Font Awesome (Replace if hosted locally) -->
+    <!-- Example of replacing: <link rel="stylesheet" href="/assets/css/fontawesome.min.css"> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+
+
+<body>
+
+
+    <div id="header"></div>
+    <main>
+        <!-- Breadcrumbs S t a r t -->
+        <section class="breadcrumbs-area breadcrumb-bg">
+            <div class="container">
+                <div class="breadcrumb-text">
+                    <nav aria-label="breadcrumb" class="breadcrumb-nav wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="d-flex">
+                            <ul class="breadcrumb listing">
+                                <li class="breadcrumb-item single-list"><a href="/" class="single">Home</a></li>
+                                <li class="breadcrumb-item single-list" aria-current="page">
+                                    <a href="javascript:void(0)" class="single active" id="breadCrumb"></a>
+                                </li>
+                            </ul>
+                        </div>
+                    </nav>
+                </div>
+            </div>
+        </section>
+        <!--/ End-of Breadcrumbs-->
+
+        <!-- Destination area S t a r t -->
+        <section class="tour-details-section section-padding2">
+            <div class="tour-details-area">
+
+                <!-- Details Banner Slider -->
+                <!-- <div class="tour-details-banner">
+                    <div class="swiper tourSwiper-active">
+                        <div class="swiper-wrapper" id="imgCrousel">
+
+                            
+
+                        </div>
+                        <div class="swiper-button-next"><i class="fa-solid fa-angle-right"></i></div>
+                        <div class="swiper-button-prev"><i class="fa-solid fa-angle-left"></i></div>
+                    </div>
+                </div> -->
+
+
+
+            <div class="custom-carousel owl-carousel" id="imgCrousel">
+  <!-- Images will be injected here -->
+</div>
+                <!-- / Slider-->
+
+                <div class="tour-details-container">
+                    <div class="container">
+
+                        <!-- Details Heading -->
+                        <div class="details-heading">
+                            <div class="d-flex flex-column">
+                                <h4 class="title" id="packageName"></h4>
+                                <div class="d-flex flex-wrap align-items-center gap-30 mt-16">
+                                    <div class="location">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                        <div>
+                                            <!-- <div class="pickup_drop">Pickup & Drop</div> -->
+                                            <div class="name" id="Place"></div>
+                                        </div>
+                                    </div>
+                                    <div class="divider"></div>
+                                    <div class="d-flex align-items-center flex-wrap gap-20">
+                                        <div class="count">
+                                            <i class="fa-regular fa-clock"></i>
+                                            <p class="pera" id="Duration"></p>
+                                        </div>
+                                        <div class="divider"></div>
+                                        <div class="count">
+                                            <i class="fa-solid fa-user"></i>
+                                            <p class="pera" id="Person"></p>
+                                        </div>
+                                        <div class="divider"></div>
+                                        <div>
+                                            <button class="wishlist-btn" id="wishlistbtn" onclick="wishlistbtn()">Add to Wishlist</button>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- / Details Heading -->
+
+                        <div class="mt-30">
+                            <div class="row g-4">
+                                <!-- Left content -->
+                                <div class="col-xl-8 col-lg-7">
+
+                                    <!-- About tour -->
+                                    <div class="tour-details-content">
+                                        <h4 class="title">Overview & Highlights</h4>
+                                        <div class="pera" id="Description">
+                                            
+                                        </div>
+                                    </div>
+                                    <!-- / About tour -->
+
+                                    <!-- Tour Plan accordion-->
+                                    <div class="tour-details-content mb-30">
+                                        <h4 class="title">Itinerary</h4>
+                                        <div class="destination-accordion">
+                                            <div class="accordion" id="accordionPanelsStayOpenExample">
+
+                                                <!-- FAQ content will load here -->
+                                                <h5></h5>
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <style>
+                                        .designing ul li {
+                                            position: relative;
+                                            font-size: 16px;
+                                            font-weight: 400;
+                                            color: var(--primary-paragraph);
+                                            line-height: 1.5;
+                                            padding-left: 22px;
+                                            padding-bottom: 16px;
+                                        }
+                                    </style>
+
+                                    <!-- / Tour Plan accordion-->
+
+                                    <!-- Tour Include Exclude -->
+                                    <!-- Inclusions -->
+                                    <div class="tour-include-include radius-6 package-content-box-shadow">
+                                        <div class="includ-include-point">
+                                            <h4 class="title">Inclusions</h4>
+                                            <div id="Inclusions" class="designing"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Exclusions -->
+                                    <div class="tour-include-exclude radius-6 package-content-box-shadow">
+                                        <div class="includ-exclude-point">
+                                            <h4 class="title">Exclusions</h4>
+                                            <div id="Exclusions" class="designing"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- / Tour Include Exclude -->
+
+                                </div>
+
+                                <!-- Right content -->
+                                <div class="col-xl-4 col-lg-5 d-none d-md-block">
+                                    <div class="position-sticky top-80">
+                                        <div class="date-travel-card">
+                                            <div class="price-review">
+                                                <div class="d-flex flex-column">
+                                                    <p class="light-pera">Starting from</p>
+                                                    <p class="pera" id="Price">/- <span>per
+                                                            person</span></p>
+                                                </div>
+                                            </div>
+                                            <!-- <button id="bookBtn"
+                                                class="btn-primary-icon-sm dates-costing">
+                                                <p class="pera">Book Now</p>
+                                            </button> -->
+
+                                              
+
+
+                                                       <div class="col-sm-12">
+                                                <div class="position-relative input-set-wrapper pb-0">
+                                                    <label><i class="fas fa-calendar-alt me-2"></i>Start Date</label>
+                                                    <input type="date" class="form-control" id="toursdata">
+                                                </div>
+                                            </div>
+                                            <br>
+
+                                               <div class="col-sm-12">
+                                                <div class="position-relative input-set-wrapper pb-0">
+                                                    <label><i class="fas fa-calendar-alt me-2"></i>End Date</label>
+                                                    <input type="date" class="form-control" id="touredate">
+                                                </div>
+                                            </div>
+
+                                            <br>
+
+                                           <div class="col-sm-12">
+                                                <div class="position-relative input-set-wrapper pb-0">
+                                                    <label><i class="fas fa-users me-2"></i>Adults</label>
+                                                    <select class="form-select" id="tour-adults">
+                                                        <option value="1">1 Adult</option>
+                                                        <option value="2">2 Adults</option>
+                                                        <option value="3">3 Adults</option>
+                                                        <option value="4">4 Adults</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <br>
+                                            <div class="col-sm-12">
+                                                <div class="position-relative input-set-wrapper pb-0">
+                                                    <label><i class="fas fa-child me-2"></i>Children</label>
+                                                    <select class="form-select" id="tour-children">
+                                                        <option value="0">0 Children</option>
+                                                        <option value="1">1 Child</option>
+                                                        <option value="2">2 Children</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <br>
+                                            <div class="col-sm-12">
+                                                <div class="position-relative input-set-wrapper pb-0">
+                                                    <label><i class="fas fa-bed me-2"></i>Accommodation</label>
+                                                    <select class="form-select" id="tour-accommodation">
+                                                        <option value="3star">3 Star Hotels</option>
+                                                        <option value="4star">4 Star Hotels</option>
+                                                        <option value="5star">5 Star Hotels</option>
+                                                        <option value="resort">Luxury Resorts</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <br>
+
+
+                                            <div class="col-sm-12">
+                                                <div class="position-relative input-set-wrapper pb-0">
+                                                    <label><i class="fas fa-utensils me-2"></i>Meal Plan</label>
+                                                    <select class="form-select" id="tour-meal-plan">
+                                                        <option value="breakfast">Breakfast Only</option>
+                                                        <option value="half-board">Half Board</option>
+                                                        <option value="full-board">Full Board</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <br><br>
+
+                                                      
+
+
+                                            <button id="bookBtn">Book Now</button>
+                                        </div>
+                                      
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--/ End-of Destination -->
+
+
+        <!-- Testimonial S t a r t -->
+        <section class="testimonial-area-three position-relative section-bg-before-two top-padding">
+            <div class="container">
+                <div class="row justify-content-center position-relative">
+                    <div class="col-xl-7 col-lg-7">
+                        <div class="section-title mx-auto text-center">
+                            <span class="highlights fancy-font font-400" style="color: #4CAFAD;">Testimonial</span>
+                            <h4 class="title">
+                                What People Have Said About Our Service
+                            </h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-4 align-items-center">
+                    <div class="col-xl-12 col-lg-12 col-md-12">
+                        <div class="swiper testimonialThree-active">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide testimonial-card">
+                                    <div class="testimonial-header">
+                                        <div class="user-info">
+                                            <p class="name">SHWETA SINGH</p>
+                                            <p class="designation">Traveller</p>
+                                        </div>
+                                    </div>
+                                    <div class="rattings">
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                    </div>
+                                    <div class="testimonial-body">
+                                        <p class="pera line-clamp-3">
+                                            I had a seamless booking experience! I’ll definitely recommend this service
+                                            to my family and friends for their future travels.
+                                        </p>
+                                    </div>
+                                    <!-- <div class="testimonial-footer">
+                                        <div class="logo">
+                                            <img src="/assets/images/logo/logotemppng.png" alt="dartdigitalagency"
+                                                class="changeLogo">
+                                        </div>
+                                    </div> -->
+                                </div>
+                                <div class="swiper-slide testimonial-card">
+                                    <div class="testimonial-header">
+                                        <div class="user-info">
+                                            <p class="name">Amit Kapoor</p>
+                                            <p class="designation">Traveller</p>
+                                        </div>
+                                    </div>
+                                    <div class="rattings">
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                    </div>
+                                    <div class="testimonial-body">
+                                        <p class="pera line-clamp-3">
+                                            We had an incredible international trip! Everything was perfectly planned,
+                                            and our driver was always there to help. Thank you!
+                                        </p>
+                                    </div>
+                                    <!-- <div class="testimonial-footer">
+                                        <div class="logo">
+                                            <img src="/assets/images/logo/logotemppng.png" alt="dartdigitalagency"
+                                                class="changeLogo">
+                                        </div>
+                                    </div> -->
+                                </div>
+                                <div class="swiper-slide testimonial-card">
+                                    <div class="testimonial-header">
+                                        <div class="user-info">
+                                            <p class="name">Rahul Sharma</p>
+                                            <p class="designation">Traveller</p>
+                                        </div>
+                                    </div>
+                                    <div class="rattings">
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                    </div>
+                                    <div class="testimonial-body">
+                                        <p class="pera line-clamp-3">
+                                            Thank you for an unforgettable New Year trip! I highly recommend this
+                                            service to anyone looking for a hassle-free vacation experience.
+                                        </p>
+                                    </div>
+                                    <!-- <div class="testimonial-footer">
+                                        <div class="logo w-10">
+                                            <img src="/assets/images/logo/logotemppng.png" alt="dartdigitalagency"
+                                                class="changeLogo">
+                                        </div>
+                                    </div> -->
+                                </div>
+                                <div class="swiper-slide testimonial-card">
+                                    <div class="testimonial-header">
+                                        <div class="user-info">
+                                            <p class="name">Rohit Sharma</p>
+                                            <p class="designation">Traveller</p>
+                                        </div>
+                                    </div>
+                                    <div class="rattings">
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+
+
+                                    </div>
+                                    <div class="testimonial-body">
+                                        <p class="pera line-clamp-3">
+                                            Our family trip was fantastic! Everything was well-organized and
+                                            stress-free. Highly recommend for anyone wanting a smooth vacation!
+                                        </p>
+                                    </div>
+                                    <!-- <div class="testimonial-footer">
+                                        <div class="logo w-10">
+                                            <img src="/assets/images/logo/logotemppng.png" alt="dartdigitalagency"
+                                                class="changeLogo">
+                                        </div>
+                                    </div> -->
+                                </div>
+                                <div class="swiper-slide testimonial-card">
+                                    <div class="testimonial-header">
+                                        <div class="user-info">
+                                            <p class="name">Shivani</p>
+                                            <p class="designation">Traveller</p>
+                                        </div>
+                                    </div>
+                                    <div class="rattings">
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                    </div>
+                                    <div class="testimonial-body">
+                                        <p class="pera line-clamp-3">
+                                            Thanks for an unforgettable getaway! The planning was perfect, and we had an
+                                            amazing time. Highly recommend for a worry-free experience!
+                                        </p>
+                                    </div>
+                                    <!-- <div class="testimonial-footer">
+                                        <div class="logo w-10">
+                                            <img src="/assets/images/logo/logotemppng.png" alt="dartdigitalagency"
+                                                class="changeLogo">
+                                        </div>
+                                    </div> -->
+                                </div>
+                            </div>
+                            <!-- <div class="swiper-pagination"></div> -->
+                        </div>
+                    </div>
+                    <!-- <div class="col-xl-6 col-lg-6 col-md-6">
+                        <div class="hero-banner imgEffect2 o-hidden radius-20">
+                             <img src="/assets/images/hero/testimonial-three-banner.png" alt="dartdigitalagency">
+                           
+                            <div class="shape">
+                                <img src="/assets/images/icon/feature-shape.png" alt="dartdigitalagency">
+                            </div>
+                            <a href="#" data-fancybox="video-gallery" class="wow bounceIn" data-wow-delay=".2s">
+                                <div class="video-player">
+                                    <i class="ri-play-fill"></i>
+                                </div>
+                            </a> 
+                            <img src="https://odishaheritage.com/wp-content/uploads/2023/09/Lord_Jagannath_temple_at_night.jpg" alt="dartdigitalagency">
+                        </div>
+                    </div> -->
+                    <!-- / End Slider -->
+                </div>
+            </div>
+            <!-- <div class="shape-testimonial">
+                <img src="/assets/images/icon/graphic.png" alt="dartdigitalagency">
+            </div> -->
+        </section>
+        <!--/ End of Testimonial -->
+
+        <!--/ End of Packages -->
+        <section class="pricing-mob-section d-md-none">
+            <div class="pricing-mob-inner">
+                <div class="price-review">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex flex-column">
+                            <p class="light-pera">Starting from</p>
+                            <p class="pera">₹35,999/- <span>per person</span></p>
+                        </div>
+                        <a class="btn-primary-icon-sm"
+                            href="https://www.way4travels.com/book/manali-tsomoriri-srinagar">
+                            <p class="pera">Dates & Costing</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modal -->
+        <div class="modal fade calendar-modal" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-fullscreen"> <!-- Make modal full width -->
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">Select a Date</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="calendar"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section>
+        <div class="section-hsosje">
+            <!-- <div class="gaxKaO">
+                <img alt="" src=""
+                    style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent; ">
+            </div> -->
+            <!-- <div class="dbnAnN">
+                <img alt="" src="cta-banner-phn.jpg"
+                    style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent;">
+            </div> -->
+            <div class="sc-62cb8aa3-1 fkRjzg rounded-2xl" style="border-radius: 100px;">
+                <div style="width: 100%;">
+                    <div class="gbcnKf">Didn’t find what you were looking for?</div>
+                    <div class="gDCPMA">Connect with our experts! Get the best itineraries and offers!</div>
+                </div>
+                <a href="contact.html" class="fezNqc" 
+                    style="background-color: white; color: #4CAFAD;">Connect Now</a>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer"></div>
+    <a href="https://wa.link/ef6qnj" target="_blank" rel="nofollow" class="whatsapp_link">
+        <i class="ri-whatsapp-line"></i>
+    </a>
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="tourType" aria-labelledby="tourTypeLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tourTypeLabel">Tour Type</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div>
+                <div class="row pt-5">
+                    <div class="col-md-4 mb-70">
+                        <a href="https://www.way4travels.com/type/adventure-tour" class="tour-type-link">
+                            <div class="card tour-type-card">
+                                <div class="card-header">
+                                    <div class="header-img">
+                                        <img src="https://www.way4travels.com/storage/142/01J7D97ACCD0WNCTFPSEAX9486.png"
+                                            alt="" width="40">
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    Adventure Tour
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-70">
+                        <a href="https://www.way4travels.com/type/honeymoon" class="tour-type-link">
+                            <div class="card tour-type-card">
+                                <div class="card-header">
+                                    <div class="header-img">
+                                        <img src="https://www.way4travels.com/storage/309/01J90WMZSZSZRJYFWDGFQ8K2S7.png"
+                                            alt="" width="40">
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    Honeymoon
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-70">
+                        <a href="https://www.way4travels.com/type/bali-honeymoon" class="tour-type-link">
+                            <div class="card tour-type-card">
+                                <div class="card-header">
+                                    <div class="header-img">
+                                        <img src="https://www.way4travels.com/storage/315/01J916Q7CFDXFKQTH4KN14WVZ3.png"
+                                            alt="" width="40">
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    Bali Honeymoon
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+
+
+    <!-- Scroll Up  -->
+    <div class="progressParent" id="back-top">
+        <svg class="backCircle svg-inner" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+        </svg>
+    </div>
+    <!-- Add an search-overlay element -->
+    <div class="search-overlay"></div>
+    <!-- jquery-->
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="loginBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form class="modal-content" action="https://www.way4travels.com/login" method="post">
+                <input type="hidden" name="_token" value="5hSTm1TeSwc9LRraKwIDF7avLbkBgHHIXRwyZuHi" autocomplete="off">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="loginBackdropLabel">Login</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body bg-white">
+                    <div class="position-relative contact-form mb-24">
+                        <label class="contact-label">Email </label>
+                        <input class="form-control contact-input" type="email" name="email" value=""
+                            placeholder="Enter Your Email">
+                    </div>
+
+                    <div class="contact-form mb-24">
+                        <div class="position-relative ">
+                            <div class="d-flex justify-content-between aligin-items-center">
+                                <label class="contact-label">Password</label>
+                                <a href="https://www.way4travels.com/forgot-password"><span
+                                        class="text-primary text-15"> Forgot
+                                        password? </span></a>
+                            </div>
+                            <input type="password" class="form-control contact-input password-input"
+                                id="txtPasswordLogin" name="password" placeholder="Enter Password">
+                            <i class="toggle-password ri-eye-line"></i>
+                        </div>
+                    </div>
+                    <div class="login-footer">
+                        <div class="create-account">
+                            <p>
+                                Don’t have an account?
+                                <a href="https://www.way4travels.com/register">
+                                    <span class="text-primary">Register</span>
+                                </a>
+                            </p>
+                        </div>
+                        <a href="https://www.way4travels.com/auth/google"
+                            class="login-btn d-flex align-items-center justify-content-center gap-10">
+                            <img src="/assets/images/icon/google-icon.png" alt="img" class="m-0">
+                            <span> Login with Google</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+    <!-- <h1 id="packageName">Loading...</h1> -->
+    <p id="tripType"></p>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+
+    <script src="https://www.way4travels.com/assets/js/jquery-3.7.0.min.js"></script>
+    <script src="https://www.way4travels.com/assets/js/popper.min.js"></script>
+    <script src="https://www.way4travels.com/assets/js/bootstrap-5.3.0.min.js"></script>
+    <script src="https://unpkg.co/gsap@3/dist/gsap.min.js"></script>
+    <!-- Plugin -->
+    <script src="https://www.way4travels.com/assets/js/plugin.js"></script>
+    <!-- Main js-->
+    <script src="https://www.way4travels.com/assets/js/main.js"></script>
+    <script src="https://www.way4travels.com/assets/js/gsap.js"></script>
+    <script src="https://www.way4travels.com/assets/js/custom.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+
+
+
+
+
+
+    <script>
+
+
+      
+
+
+        // Firebase config
+        const firebaseConfig = {
+            apiKey: "AIzaSyA77UnI7njc3Lyg2P2XUjMjYpCJEGQ0BgQ",
+            authDomain: "travenzo.firebaseapp.com",
+            databaseURL: "https://travenzo-default-rtdb.firebaseio.com",
+            projectId: "travenzo",
+            storageBucket: "travenzo.appspot.com",
+            messagingSenderId: "284571894827",
+            appId: "1:284571894827:web:25457cc673c3659a97566e"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+
+        // Get ID from URL
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+
+        // Get DOM elements
+        const nameEl = document.getElementById('packageName');
+        const placeEl = document.getElementById('Place');
+        const durationEl = document.getElementById('Duration');
+        const personEl = document.getElementById('Person');
+        const descriptionEl = document.getElementById('Description');
+        const faqContainer = document.getElementById("accordionPanelsStayOpenExample");
+        const inclusions = document.getElementById("Inclusions");
+        const exclusions = document.getElementById("Exclusions");
+        const price = document.getElementById("Price");
+        const breadcrumb = document.getElementById("breadCrumb");
+        const imgcrousel = document.getElementById("imgCrousel");
+        const tripTypeEl = document.getElementById('tripType');
+
+
+
+        
+    // const adults = document.getElementById("tour-adults").value;
+    // const children = document.getElementById("tour-children").value;
+    // const accommodation = document.getElementById("tour-accommodation").value;
+    // const mealPlan = document.getElementById("tour-meal-plan").value;
+    //   const startDate = document.getElementById("toursdata").value;
+    // const endDate = document.getElementById("touredata").value;
+
+    
+
+  
+
+
+   
+
+
+
+
+
+// Function to check if user is logged in (based on your session system)
+function isUserLoggedIn() {
+    const sessionId = getCookie('sessionId');
+    return sessionId !== null;
+}
+
+// Function to get user email from session
+function getUserEmail() {
+    return new Promise((resolve) => {
+        const sessionId = getCookie('sessionId');
+        
+        if (sessionId) {
+            // Check if session is valid in Firebase
+            firebase.database().ref('activeSessions/' + sessionId).once('value')
+                .then((snapshot) => {
+                    if (snapshot.exists()) {
+                        const sessionData = snapshot.val();
+                        resolve(sessionData.email);
+                    } else {
+                        resolve(null);
+                    }
+                })
+                .catch((error) => {
+                    console.error('Error checking session:', error);
+                    resolve(null);
+                });
+        } else {
+            resolve(null);
+        }
+    });
+}
+
+// Booking function
+async function handleBooking() {
+    try {
+        // Get form values INSIDE the function when the button is clicked
+        const adults = document.getElementById("tour-adults").value;
+        const children = document.getElementById("tour-children").value;
+        const accommodation = document.getElementById("tour-accommodation").value;
+        const mealPlan = document.getElementById("tour-meal-plan").value;
+        const startDate = document.getElementById("toursdata").value;
+        const endDate = document.getElementById("touredate").value;
+        
+        // Date validation
+        if (!startDate || !endDate) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Date Required',
+                text: 'Please select both start and end dates.',
+                confirmButtonText: 'OK'
+            });
+            return;
+        }
+
+        if (new Date(endDate) < new Date(startDate)) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Invalid Dates',
+                text: 'End date cannot be earlier than start date.',
+                confirmButtonText: 'OK'
+            });
+            return;
+        }
+        
+        if (!isUserLoggedIn()) {
+            // Redirect to register page if not logged in
+            Swal.fire({
+                icon: 'warning',
+                title: 'Authentication Required',
+                text: 'Please log in or register to book this package.',
+                confirmButtonText: 'OK'
+            }).then(() => {
+                window.location.href = 'register.html';
+            });
+            return;
+        }
+        
+        // Get user email from session
+        const userEmail = await getUserEmail();
+        
+        if (!userEmail) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Session Expired',
+                text: 'Your session has expired. Please log in again.',
+                confirmButtonText: 'OK'
+            }).then(() => {
+                window.location.href = 'register.html';
+            });
+            return;
+        }
+        
+        // Check if package is already booked by this user
+        const bookingsRef = firebase.database().ref('book_tour');
+        const bookingsSnapshot = await bookingsRef.once('value');
+        const bookingsData = bookingsSnapshot.val();
+        
+        let alreadyBooked = false;
+        if (bookingsData) {
+            for (let key in bookingsData) {
+                const booking = bookingsData[key];
+                if (booking.userEmail === userEmail && booking.packageId === id) {
+                    alreadyBooked = true;
+                    break;
+                }
+            }
+        }
+        
+        if (alreadyBooked) {
+            Swal.fire({
+                icon: 'info',
+                title: 'Already Booked',
+                text: 'You have already booked this package.',
+                confirmButtonText: 'OK'
+            });
+            return;
+        }
+        
+        // Get package details
+        const packageName = nameEl.textContent;
+        const place = placeEl.textContent;
+        const duration = durationEl.textContent;
+        const persons = personEl.textContent;
+        const packagePrice = price.textContent;
+        const tripType = tripTypeEl.textContent.replace('Trip Type: ', '');
+        
+        // Create booking data object
+        const bookingData = {
+            userEmail: userEmail,
+            packageId: id,
+            packageName,
+            startDate,
+            endDate,
+            adults,
+            children,
+            accommodation,
+            mealPlan,
+            tripType,
+            bookingDate: new Date().toISOString(),
+            status: 'pending'
+        };
+        
+        // Save to Firebase
+        const bookingRef = firebase.database().ref('book_tour').push();
+        await bookingRef.set(bookingData);
+        
+        // Remove from wishlist if it exists there
+        const wishlistRef = firebase.database().ref('wishlist');
+        const wishlistSnapshot = await wishlistRef.once('value');
+        const wishlistData = wishlistSnapshot.val();
+        
+        if (wishlistData) {
+            for (let key in wishlistData) {
+                const wishlistItem = wishlistData[key];
+                if (wishlistItem.userEmail === userEmail && wishlistItem.packageId === id) {
+                    await firebase.database().ref('wishlist/' + key).remove();
+                    console.log("Removed from wishlist:", key);
+                    break;
+                }
+            }
+        }
+        
+        // Show success message
+        Swal.fire({
+            icon: 'success',
+            title: 'Booking Successful!',
+            text: 'Your booking has been confirmed and the package has been removed from your wishlist.',
+            confirmButtonText: 'OK'
+        });
+        
+        console.log("Booking saved:", bookingData);
+    } catch (error) {
+        console.error('Error in booking process:', error);
+        Swal.fire({
+            icon: 'error',
+            title: 'Booking Failed',
+            text: 'There was an error processing your booking. Please try again.',
+            confirmButtonText: 'OK'
+        });
+    }
+}
+
+// Add event listener to the book button
+document.getElementById('bookBtn').addEventListener('click', handleBooking);
+
+// Function to get cookie value (copy from your auth.js if not already available)
+function getCookie(name) {
+    const nameEQ = name + "=";
+    const ca = document.cookie.split(';');
+    for(let i = 0; i < ca.length; i++) {
+        let c = ca[i];
+        while (c.charAt(0) === ' ') c = c.substring(1);
+        if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length);
+    }
+    return null;
+}
+
+
+
+
+
+async function wishlistbtn() {
+    try {
+         if (!isUserLoggedIn()) {
+            // Redirect to register page if not logged in
+            Swal.fire({
+                icon: 'warning',
+                title: 'Authentication Required',
+                text: 'Please log in or register to book this package.',
+                confirmButtonText: 'OK'
+            }).then(() => {
+                window.location.href = 'register.html';
+            });
+            return;
+        }
+
+        // Get user email from session
+        const userEmail = await getUserEmail();
+        
+        if (!userEmail) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Session Expired',
+                text: 'Your session has expired. Please log in again.',
+                confirmButtonText: 'OK'
+            }).then(() => {
+                window.location.href = 'register.html';
+            });
+            return;
+        }
+
+
+            // window.location.href = `wishlist.html?id=${encodeURIComponent(id)}`;
+
+           
+            //      const wishData =  firebase.database().ref('wishlist');
+
+            // wishData.on('value', snapshot => {
+            //     const data = snapshot.val();
+            //     for (let key in data) {
+            //         console.log(data);
+            //         if (data[key].userEmail === userEmail && data[key].packageId === id) {
+                       
+            //             Swal.fire({
+            //                 icon: 'info',
+            //                 title: 'Already in Wishlist',
+            //                 text: 'This package is already in your wishlist.',
+            //                 confirmButtonText: 'OK'
+            //             });
+            //             return; 
+            //         }
+            //     }
+            // });
+                
+
+              // Reference to wishlist
+        const wishData = firebase.database().ref('wishlist');
+        const snapshot = await wishData.once('value');
+        const data = snapshot.val();
+
+        let alreadyExists = false;
+
+             if (data) {
+            for (let key in data) {
+                if (data[key].userEmail === userEmail && data[key].packageId === id) {
+                    alreadyExists = true;
+                    break;
+                }
+            }
+        }
+
+
+         if (alreadyExists) {
+            // Already in wishlist
+            Swal.fire({
+                icon: 'info',
+                title: 'Already in Wishlist',
+                text: 'This package is already in your wishlist.',
+                confirmButtonText: 'OK'
+            });
+        }else {
+            // Add new wishlist entry
+            const wishlistData = {
+                userEmail: userEmail,
+                packageId: id,
+            };
+
+            const wishlistRef = firebase.database().ref('wishlist').push();
+            await wishlistRef.set(wishlistData);
+
+            // Success toast (slide-in)
+            Swal.fire({
+                toast: true,
+                icon: 'success',
+                title: 'Added to Wishlist!',
+                position: 'top-end',
+                showConfirmButton: false,
+                background: '#000',
+                color: '#fff',
+                timer: 3000,
+                timerProgressBar: true,
+                showClass: {
+                    popup: 'animate__animated animate__slideInRight'
+                },
+                hideClass: {
+                    popup: 'animate__animated animate__slideOutRight'
+                }
+            });
+        }
+          
+
+         
+                
+
+
+
+           
+
+           
+
+
+
+
+               // Create booking data object
+        // const wishlistData= {
+        //     userEmail: userEmail,
+        //     packageId: id,
+        // };
+        
+        // Save to Firebase
+        // const wishlistRef= firebase.database().ref('wishlist').push();
+        // await wishlistRef.set(wishlistData);
+
+
+
+             
+     
+
+        
+    } catch (error) {
+         console.error('Error in booking process:', error);
+        Swal.fire({
+            icon: 'error',
+            title: 'Booking Failed',
+            text: 'There was an error processing your booking. Please try again.',
+            confirmButtonText: 'OK'
+        });
+    }
+}
+      
+
+
+
+ 
+
+
+  
+
+
+
+
+
+   
+
+
+
+
+
+        
+
+        // Fetch package data from Firebase
+        firebase.database().ref('packages/' + id).once('value')
+            .then(snapshot => {
+                const packageData = snapshot.val();
+                const faqs = packageData.faq;
+
+                if (packageData && faqs && faqs.length > 0) {
+                    faqContainer.innerHTML = ""; // clear existing content if any
+                    faqs.forEach((faq, index) => {
+                        const faqItem = `
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="panelsStayOpen-heading${index}">
+          <button class="accordion-button ${index !== 0 ? 'collapsed' : ''}" type="button" data-bs-toggle="collapse"
+            data-bs-target="#panelsStayOpen-collapse${index}" aria-expanded="${index === 0 ? 'true' : 'false'}"
+            aria-controls="panelsStayOpen-collapse${index}">
+            ${faq.question}
+          </button>
+        </h2>
+        <div id="panelsStayOpen-collapse${index}" class="accordion-collapse collapse ${index === 0 ? 'show' : ''}"
+          aria-labelledby="panelsStayOpen-heading${index}">
+          <div class="accordion-body">
+            ${faq.answer}
+          </div>
+        </div>
+      </div>`;
+                        faqContainer.insertAdjacentHTML("beforeend", faqItem);
+                    });
+                } else {
+                    faqContainer.innerHTML = "<p class='text-gray-500'>No FAQs available for this package.</p>";
+                }
+
+
+                // ------------------------------------image coursel-------------------------------------------------
+
+                const images = packageData.galleryUrls;
+  
+
+  if (packageData && images && images.length > 0) {
+    imgcrousel.innerHTML = ""; // Clear any existing slides
+
+    images.forEach((image) => {
+      const box = document.createElement("div");
+      box.className = "item";
+      box.innerHTML = `<img src="${image}" alt="Package Image">`;
+      imgcrousel.appendChild(box);
+    });
+
+    // Initialize Owl Carousel after adding slides
+    $("#imgCrousel").owlCarousel({
+      loop: true,
+      center: true,
+      margin: 20,
+      nav: true,
+      dots: false,
+      autoplay: false,
+      navText: [
+        '<i class="fa fa-chevron-left"></i>',
+        '<i class="fa fa-chevron-right"></i>'
+      ],
+      responsive: {
+        0: { items: 1 },
+        768: { items: 3 }
+      }
+    });
+
+  } else {
+    imgcrousel.innerHTML = "<p class='text-gray-500'>No images available for this package.</p>";
+  }
+
+
+                const swiper = new Swiper('.tourSwiper-active', {
+                    loop: true,
+                    autoplay: { delay: 3000 },
+                    pagination: { el: '.swiper-pagination', clickable: true },
+                });
+
+                // ------------------------------------image coursel-------------------------------------------------
+
+
+                if (packageData) {
+                    nameEl.textContent = packageData.title || "No name found";
+                    placeEl.textContent = packageData.place || "No place found";
+                    durationEl.textContent = packageData.duration || "No duration found";
+                    personEl.textContent = packageData.persons || "No person found";
+                    descriptionEl.innerHTML = packageData.description || "No description found";
+                    inclusions.innerHTML = packageData.inclusions || "No inclusions found";
+                    exclusions.innerHTML = packageData.exclusions || "No inclusions found";
+                    price.textContent = `₹ ${packageData.cost} /- per person` || "No inclusions found";
+                    breadcrumb.textContent = packageData.title || "No name found";
+                    tripTypeEl.textContent = `Trip Type: ${packageData.tripTypeName || "N/A"}`;
+
+
+                    console.log("Package Data:", packageData); // Debugging line
+
+
+                    
+
+                } else {
+                    nameEl.textContent = "No data found for this package.";
+                }
+            })
+            .catch(error => {
+                nameEl.textContent = "Error loading package data.";
+                console.error("Firebase error:", error);
+            });
+    </script>
+
+
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+
+    <script>
+        function loadComponent(url, containerId, callback) {
+            fetch(url)
+                .then(response => response.text())
+                .then(html => {
+                    const container = document.getElementById(containerId);
+                    container.innerHTML = html;
+
+                    // Execute any inline scripts inside the loaded HTML
+                    const scripts = container.querySelectorAll('script');
+                    scripts.forEach(oldScript => {
+                        const newScript = document.createElement('script');
+                        if (oldScript.src) {
+                            newScript.src = oldScript.src;
+                        } else {
+                            newScript.textContent = oldScript.textContent;
+                        }
+                        document.body.appendChild(newScript);
+                    });
+
+                    // Run callback after component is injected
+                    if (callback) callback();
+                })
+                .catch(error => console.error(`Error loading ${url}:`, error));
+        }
+
+        // Load header and THEN initialize Firebase logic
+        loadComponent('header.html', 'header', () => {
+            // ✅ Firebase logic ONLY runs after header is loaded and #internationaltrip exists
+
+            // Firebase config
+            const firebaseConfig = {
+                apiKey: "AIzaSyA77UnI7njc3Lyg2P2XUjMjYpCJEGQ0BgQ",
+                authDomain: "travenzo.firebaseapp.com",
+                databaseURL: "https://travenzo-default-rtdb.firebaseio.com",
+                projectId: "travenzo",
+                storageBucket: "travenzo.appspot.com",
+                messagingSenderId: "284571894827",
+                appId: "1:284571894827:web:25457cc673c3659a97566e"
+            };
+
+          
+            firebase.initializeApp(firebaseConfig);
+            const db = firebase.database();
+            const todosRef = db.ref('packages');
+
+            const internationaltrip = document.getElementById('internationaltrip');
+            const indiantrip = document.getElementById('indiantrip');
+            if (!internationaltrip || !indiantrip) {
+                console.error("#trip not found after header load.");
+                return;
+            }
+
+            // Load Todos from Firebase
+            todosRef.on('value', snapshot => {
+                internationaltrip.innerHTML = "";
+                indiantrip.innerHTML = "";
+                const data = snapshot.val();
+
+                if (data) {
+                    let hasInternationalTrip = false;
+                    let hasIndianTrip = false;
+
+                    Object.entries(data).forEach(([id, todo]) => {
+                        if (todo.tripTypeName === "international trip" && todo.status === "active") {
+                            hasInternationalTrip = true;
+
+                            const li = document.createElement('li');
+                            li.className = "flex justify-between items-center bg-gray-50 p-1 rounded";
+                            li.innerHTML = `<a href="tour.html?id=${encodeURIComponent(id)}">${todo.name}</a>`;
+                            internationaltrip.appendChild(li);
+                        } else if (todo.tripTypeName === "indian trip" && todo.status === "active") {
+                            hasIndianTrip = true;
+
+                            const li = document.createElement('li');
+                            li.className = "flex justify-between items-center bg-gray-50 p-1 rounded";
+                            li.innerHTML = `<a href="tour.html?id=${encodeURIComponent(id)}">${todo.name}</a>`;
+                            indiantrip.appendChild(li);
+                        }
+                    });
+
+                    if (!hasInternationalTrip) {
+                        internationaltrip.innerHTML = "<li class='text-center text-gray-400'>No international trips found!</li>";
+                    }
+
+                    if (!hasIndianTrip) {
+                        indiantrip.innerHTML = "<li class='text-center text-gray-400'>No indian trips found!</li>";
+                    }
+
+                } else {
+                    internationaltrip.innerHTML = "<li class='text-center text-gray-400'>No tasks yet!</li>";
+                    indiantrip.innerHTML = "<li class='text-center text-gray-400'>No tasks yet!</li>";
+                }
+            });
+
+        });
+
+        // Load footer (no Firebase logic needed here)
+        loadComponent('footer.html', 'footer');
+    </script>
+
+
+<!-- jQuery & Owl Carousel JS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+
+
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+
+
+
+
+
+</body>
+
+</html>

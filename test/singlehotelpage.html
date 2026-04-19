@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zxx" dir="lrt">
+
+<head>
+    <style>
+        /* Optional: Add some styling for captions */
+        .gallery-caption {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            text-align: center;
+        }
+        
+        /* Spinner styling */
+        .spinner-border {
+            display: inline-block;
+            width: 2rem;
+            height: 2rem;
+            vertical-align: text-bottom;
+            border: 0.25em solid currentColor;
+            border-right-color: transparent;
+            border-radius: 50%;
+            animation: spinner-border .75s linear infinite;
+        }
+        
+        @keyframes spinner-border {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Hotel specific styles */
+        .hotel-hero {
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .hotel-hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+        }
+        
+        .room-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .room-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .star-rating {
+            color: #FFD700;
+            font-size: 1.2rem;
+        }
+        
+        .amenity-badge {
+            background-color: #f1f5f9;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+        
+        .booking-widget {
+            background-color: #f8fafc;
+            border-radius: 8px;
+            padding: 20px;
+            position: sticky;
+            top: 20px;
+        }
+    </style>
+    <script>
+        const setTheme = (theme) => {
+            theme ??= localStorage.theme || "light";
+            document.documentElement.dataset.theme = theme;
+            localStorage.theme = theme;
+        };
+        setTheme();
+    </script>
+    <meta logo="./images/logo (1).png">
+    <meta white-logo="./images/logo (1).png">
+
+    <meta charset="UTF-8">
+
+    <!-- Title -->
+    <title>Travenzogo - Hotel Details</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" sizes="20x20" href="./images/logo (1).png">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/remixicon.css">
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/plugin.css">
+
+    <!-- Main Style -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/main-style.css">
+    <link rel="stylesheet" type="text/css" href="./assets/css/custom.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+
+<body>
+   
+   <div id="header"></div>
+   
+    <main>
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="d-flex justify-content-center align-items-center py-5">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+        
+        <!-- Hotel Details Section (initially hidden) -->
+        <div id="hotelDetails" class="d-none">
+            <!-- Hero Section -->
+            <section class="hotel-hero" id="hotelHero">
+                <div class="hotel-hero-overlay">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-8 text-white">
+                                <h1 id="hotelName" class="display-4 fw-bold mb-3" style="color: white;"></h1>
+                                <div id="hotelRating" class="star-rating mb-3"></div>
+                                <p id="hotelLocation" class="lead mb-0" style="color: white;"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Main Content -->
+            <section class="py-5">
+                <div class="container">
+                    <div class="row">
+                        <!-- Hotel Info -->
+                        <div class="col-lg-8">
+                             <div class="mb-5">
+                                <h2 class="mb-4">Price</h2>
+                                <p id="hotelprice" class="lead"></p>
+                            </div>
+
+                            <div class="mb-5">
+                                <h2 class="mb-4">About the Hotel</h2>
+                                <p id="hotelDescription" class="lead"></p>
+                            </div>
+                            
+                            <!-- Amenities -->
+                            <div class="mb-5">
+                                <h2 class="mb-4">Amenities</h2>
+                                <div id="hotelAmenities"></div>
+                            </div>
+                            
+                            <!-- Room Types -->
+                            <div class="mb-5">
+                                <h2 class="mb-4">Room Types</h2>
+                                <div id="roomTypes" class="row"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Booking Widget -->
+                        <div class="col-lg-4">
+                            <div class="booking-widget">
+                                <h3 class="mb-4">Book Hotel</h3>
+                                <form id="bookingForm">
+                                    <div class="mb-3">
+                                        <label for="checkIn" class="form-label">Check-in Date</label>
+                                        <input type="date" class="form-control" id="checkIn" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="checkOut" class="form-label">Check-out Date</label>
+                                        <input type="date" class="form-control" id="checkOut" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="guests" class="form-label">Guests</label>
+                                        <select class="form-select" id="guests">
+                                            <option value="1">1 Guest</option>
+                                            <option value="2" selected>2 Guests</option>
+                                            <option value="3">3 Guests</option>
+                                            <option value="4">4 Guests</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="roomType" class="form-label">Room Type</label>
+                                        <select class="form-select" id="roomType" required>
+                                            <option value="">Select a room type</option>
+                                        </select>
+                                    </div>
+                                    <div class="d-grid">
+                                        <button type="submit" class="btn btn-primary btn-lg">Book Hotel</button>
+                                    </div>
+                                </form>
+                                
+                                <div class="mt-4 pt-3 border-top">
+                                    <h4>Need help with booking?</h4>
+                                    <p class="mb-2">Call our customer services team on the number below to speak to one of our advisors who will help you with all of your holiday needs.</p>
+                                    <a href="tel:+11234567890" class="fw-bold text-decoration-none">+1 (123) 456-7890</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <!-- Error Message (initially hidden) -->
+        <div id="errorMessage" class="d-none">
+            <section class="py-5">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8 text-center">
+                            <i class="fas fa-exclamation-circle display-1 text-danger mb-4"></i>
+                            <h2 class="mb-3">Hotel Not Found</h2>
+                            <p class="lead mb-4">We're sorry, but the hotel you're looking for doesn't exist or may have been removed.</p>
+                            <a href="index.html" class="btn btn-primary">Back to Home</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <section>
+        <div class="section-hsosje">
+            <div class="sc-62cb8aa3-1 fkRjzg rounded-2xl" style="border-radius: 100px;">
+                <div style="width: 100%;">
+                    <div class="gbcnKf">Didn't find what you were looking for?</div>
+                    <div class="gDCPMA">Connect with our experts! Get the best itineraries and offers!</div>
+                </div>
+                <a href="contact.html" class="fezNqc" 
+                    style="background-color: white; color: #4CAFAD;">Connect Now</a>
+            </div>
+        </div>
+    </section>
+    
+    <div id="footer"></div>
+    
+    <a href="https://wa.link/ef6qnj" target="_blank" rel="nofollow" class="whatsapp_link">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+   
+    <!-- Scroll Up  -->
+    <div class="progressParent" id="back-top">
+        <svg class="backCircle svg-inner" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"
+                style="transition: stroke-dashoffset 10ms linear; stroke-dasharray: 307.919, 307.919; stroke-dashoffset: 228.787;">
+            </path>
+        </svg>
+    </div>
+    
+    <!-- Add an search-overlay element -->
+    <div class="search-overlay"></div>
+    
+    <!-- jquery-->
+    <script src="https://code.jquery.com/jquery-3.7.1.js"
+        integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    <script src="https://www.way4travels.com/assets/js/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.co/gsap@3/dist/gsap.min.js"></script>
+    
+    <!-- Plugin -->
+    <script src="https://www.way4travels.com/assets/js/plugin.js"></script>
+    
+    <!-- Main js-->
+    <script src="https://www.way4travels.com/assets/js/main.js"></script>
+    <script src="https://www.way4travels.com/assets/js/gsap.js"></script>
+    <script src="https://www.way4travels.com/assets/js/custom.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+
+    <!-- <script>
+        // Firebase config
+        const firebaseConfig = {
+            apiKey: "AIzaSyA77UnI7njc3Lyg2P2XUjMjYpCJEGQ0BgQ",
+            authDomain: "travenzo.firebaseapp.com",
+            databaseURL: "https://travenzo-default-rtdb.firebaseio.com",
+            projectId: "travenzo",
+            storageBucket: "travenzo.appspot.com",
+            messagingSenderId: "284571894827",
+            appId: "1:284571894827:web:25457cc673c3659a97566e"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+        
+        // Get hotel ID from URL parameters
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+        
+        // Function to load header and footer
+        function loadComponent(url, containerId, callback) {
+            fetch(url)
+                .then(response => response.text())
+                .then(html => {
+                    const container = document.getElementById(containerId);
+                    container.innerHTML = html;
+
+                    // Execute any inline scripts inside the loaded HTML
+                    const scripts = container.querySelectorAll('script');
+                    scripts.forEach(oldScript => {
+                        const newScript = document.createElement('script');
+                        if (oldScript.src) {
+                            newScript.src = oldScript.src;
+                        } else {
+                            newScript.textContent = oldScript.textContent;
+                        }
+                        document.body.appendChild(newScript);
+                    });
+
+                    // Run callback after component is injected
+                    if (callback) callback();
+                })
+                .catch(error => console.error(`Error loading ${url}:`, error));
+        }
+        
+        // Function to display star rating
+        function renderStarRating(rating) {
+            let stars = '';
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 !== 0;
+            
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i class="fas fa-star"></i>';
+            }
+            
+            if (hasHalfStar) {
+                stars += '<i class="fas fa-star-half-alt"></i>';
+            }
+            
+            const emptyStars = 5 - Math.ceil(rating);
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '<i class="far fa-star"></i>';
+            }
+            
+            return stars;
+        }
+        
+        // Function to fetch and display hotel details
+        function loadHotelDetails() {
+            if (!id) {
+                showError();
+                return;
+            }
+            
+            const hotelRef = db.ref('hotels/' + id);
+            
+            hotelRef.once('value')
+                .then(snapshot => {
+                    const hotel = snapshot.val();
+                    
+                    if (hotel) {
+                        displayHotelDetails(hotel);
+                    } else {
+                        showError();
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching hotel details:', error);
+                    showError();
+                });
+        }
+        
+        // Function to display hotel details
+        function displayHotelDetails(hotel) {
+            // Hide spinner and show hotel details
+            document.getElementById('loadingSpinner').classList.add('d-none');
+            document.getElementById('hotelDetails').classList.remove('d-none');
+            
+            // Set hotel name
+            document.getElementById('hotelName').textContent = hotel.hotelName || 'Luxury Hotel';
+            
+            // Set star rating
+            const rating = hotel.starRating || 0;
+            document.getElementById('hotelRating').innerHTML = renderStarRating(rating) + 
+                `<span class="ms-2">${rating.toFixed(1)}</span>`;
+            
+            // Set location
+            document.getElementById('hotelLocation').textContent = 
+                `${hotel.location.city || ''}, ${hotel.location.state || ''}`.replace(/^, , /, '');
+            
+            // Set background image if available
+            if (hotel.imageUrl) {
+                document.getElementById('hotelHero').style.backgroundImage = `url('${hotel.imageUrl}')`;
+            }
+
+            // Set price
+            document.getElementById('hotelprice').textContent = 
+                `₹${hotel.price}/Per Person` || 'N/A';
+            
+            // Set description
+            document.getElementById('hotelDescription').textContent = 
+                hotel.description || 'A luxurious hotel offering premium amenities and exceptional service.';
+            
+            // Render amenities if available
+            const amenitiesContainer = document.getElementById('hotelAmenities');
+            if (hotel.amenities && Array.isArray(hotel.amenities)) {
+                hotel.amenities.forEach(amenity => {
+                    const badge = document.createElement('span');
+                    badge.className = 'amenity-badge';
+                    badge.innerHTML = `<i class="fas fa-check me-1 text-success"></i> ${amenity}`;
+                    amenitiesContainer.appendChild(badge);
+                });
+            } else {
+                amenitiesContainer.innerHTML = '<p>No amenities listed.</p>';
+            }
+            
+            // Render room types
+            const roomTypesContainer = document.getElementById('roomTypes');
+            const roomTypeSelect = document.getElementById('roomType');
+            
+            if (hotel.roomTypes && Array.isArray(hotel.roomTypes)) {
+                hotel.roomTypes.forEach((room, index) => {
+                    // Create room card
+                    const roomCol = document.createElement('div');
+                    roomCol.className = 'col-md-6 mb-4';
+                    
+                    roomCol.innerHTML = `
+                        <div class="room-card h-100">
+                            <div class="p-4">
+                                <h4>${room.type || 'Room'}</h4>
+                                <p class="text-muted">${room.description || 'Comfortable room with all essential amenities'}</p>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <span class="fw-bold fs-5">₹${room.price || 0}/night</span>
+                                   
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    roomTypesContainer.appendChild(roomCol);
+                    
+                    // Add to room type select
+                    const option = document.createElement('option');
+                    option.value = index;
+                    option.textContent = `${room.type} - ₹${room.price}/night`;
+                    roomTypeSelect.appendChild(option);
+                });
+            } else {
+                roomTypesContainer.innerHTML = '<p class="text-muted">No room types available.</p>';
+            }
+            
+            // Set up booking form submission
+            document.getElementById('bookingForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const checkIn = document.getElementById('checkIn').value;
+                const checkOut = document.getElementById('checkOut').value;
+                const guests = document.getElementById('guests').value;
+                const roomTypeIndex = document.getElementById('roomType').value;
+                
+                if (!checkIn || !checkOut || roomTypeIndex === '') {
+                    Swal.fire('Error', 'Please fill all required fields', 'error');
+                    return;
+                }
+                
+                // In a real application, you would process the booking here
+                Swal.fire(
+                    'Availability Checked!',
+                    'We will contact you shortly to confirm your booking details.',
+                    'success'
+                );
+            });
+        }
+        
+        // Function to show error message
+        function showError() {
+            document.getElementById('loadingSpinner').classList.add('d-none');
+            document.getElementById('errorMessage').classList.remove('d-none');
+        }
+        
+        // Load header and then initialize the page
+        loadComponent('header.html', 'header', () => {
+            // Load hotel details after header is loaded
+            loadHotelDetails();
+        });
+        
+        // Load footer
+        loadComponent('footer.html', 'footer');
+    </script> -->
+<script>
+    // Firebase config
+    const firebaseConfig = {
+        apiKey: "AIzaSyA77UnI7njc3Lyg2P2XUjMjYpCJEGQ0BgQ",
+        authDomain: "travenzo.firebaseapp.com",
+        databaseURL: "https://travenzo-default-rtdb.firebaseio.com",
+        projectId: "travenzo",
+        storageBucket: "travenzo.appspot.com",
+        messagingSenderId: "284571894827",
+        appId: "1:284571894827:web:25457cc673c3659a97566e"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    // Get hotel ID from URL parameters
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+
+    // Function to get cookie value
+    function getCookie(name) {
+        const value = `; ${document.cookie}`;
+        const parts = value.split(`; ${name}=`);
+        if (parts.length === 2) return parts.pop().split(';').shift();
+        return null;
+    }
+
+    // Function to check if user is logged in
+    function isUserLoggedIn() {
+        const sessionId = getCookie('sessionId');
+        return sessionId !== null;
+    }
+
+    // Function to get user email from session
+    function getUserEmail() {
+        return new Promise((resolve) => {
+            const sessionId = getCookie('sessionId');
+            
+            if (sessionId) {
+                // Check if session is valid in Firebase
+                firebase.database().ref('activeSessions/' + sessionId).once('value')
+                    .then((snapshot) => {
+                        if (snapshot.exists()) {
+                            const sessionData = snapshot.val();
+                            resolve(sessionData.email);
+                        } else {
+                            resolve(null);
+                        }
+                    })
+                    .catch((error) => {
+                        console.error('Error checking session:', error);
+                        resolve(null);
+                    });
+            } else {
+                resolve(null);
+            }
+        });
+    }
+
+    // Function to load header and footer
+    function loadComponent(url, containerId, callback) {
+        fetch(url)
+            .then(response => response.text())
+            .then(html => {
+                const container = document.getElementById(containerId);
+                container.innerHTML = html;
+
+                // Execute any inline scripts inside the loaded HTML
+                const scripts = container.querySelectorAll('script');
+                scripts.forEach(oldScript => {
+                    const newScript = document.createElement('script');
+                    if (oldScript.src) {
+                        newScript.src = oldScript.src;
+                    } else {
+                        newScript.textContent = oldScript.textContent;
+                    }
+                    document.body.appendChild(newScript);
+                });
+
+                // Run callback after component is injected
+                if (callback) callback();
+            })
+            .catch(error => console.error(`Error loading ${url}:`, error));
+    }
+
+    // Function to display star rating
+    function renderStarRating(rating) {
+        let stars = '';
+        const fullStars = Math.floor(rating);
+        const hasHalfStar = rating % 1 !== 0;
+
+        for (let i = 0; i < fullStars; i++) {
+            stars += '<i class="fas fa-star"></i>';
+        }
+
+        if (hasHalfStar) {
+            stars += '<i class="fas fa-star-half-alt"></i>';
+        }
+
+        const emptyStars = 5 - Math.ceil(rating);
+        for (let i = 0; i < emptyStars; i++) {
+            stars += '<i class="far fa-star"></i>';
+        }
+
+        return stars;
+    }
+
+    // Function to fetch and display hotel details
+    function loadHotelDetails() {
+        if (!id) {
+            showError();
+            return;
+        }
+
+        const hotelRef = db.ref('hotels/' + id);
+
+        hotelRef.once('value')
+            .then(snapshot => {
+                const hotel = snapshot.val();
+
+                if (hotel) {
+                    displayHotelDetails(hotel);
+                } else {
+                    showError();
+                }
+            })
+            .catch(error => {
+                console.error('Error fetching hotel details:', error);
+                showError();
+            });
+    }
+
+    // Function to display hotel details
+    function displayHotelDetails(hotel) {
+        // Hide spinner and show hotel details
+        document.getElementById('loadingSpinner').classList.add('d-none');
+        document.getElementById('hotelDetails').classList.remove('d-none');
+
+        // Set hotel name
+        document.getElementById('hotelName').textContent = hotel.hotelName || 'Luxury Hotel';
+
+        // Set star rating
+        const rating = hotel.starRating || 0;
+        document.getElementById('hotelRating').innerHTML = renderStarRating(rating) +
+            `<span class="ms-2">${rating.toFixed(1)}</span>`;
+
+        // Set location
+        document.getElementById('hotelLocation').textContent =
+            `${hotel.location.city || ''}, ${hotel.location.state || ''}`.replace(/^, , /, '');
+
+        // Set background image if available
+        if (hotel.imageUrl) {
+            document.getElementById('hotelHero').style.backgroundImage = `url('${hotel.imageUrl}')`;
+        }
+
+        // Set price
+        document.getElementById('hotelprice').textContent =
+            `₹${hotel.price || 'N/A'}/Per Person`;
+
+        // Set description
+        document.getElementById('hotelDescription').textContent =
+            hotel.description || 'A luxurious hotel offering premium amenities and exceptional service.';
+
+        // Render amenities if available
+        const amenitiesContainer = document.getElementById('hotelAmenities');
+        if (hotel.amenities && Array.isArray(hotel.amenities)) {
+            hotel.amenities.forEach(amenity => {
+                const badge = document.createElement('span');
+                badge.className = 'amenity-badge';
+                badge.innerHTML = `<i class="fas fa-check me-1 text-success"></i> ${amenity}`;
+                amenitiesContainer.appendChild(badge);
+            });
+        } else {
+            amenitiesContainer.innerHTML = '<p>No amenities listed.</p>';
+        }
+
+        // Render room types
+        const roomTypesContainer = document.getElementById('roomTypes');
+        const roomTypeSelect = document.getElementById('roomType');
+
+        if (hotel.roomTypes && Array.isArray(hotel.roomTypes)) {
+            hotel.roomTypes.forEach((room, index) => {
+                // Create room card
+                const roomCol = document.createElement('div');
+                roomCol.className = 'col-md-6 mb-4';
+
+                roomCol.innerHTML = `
+                    <div class="room-card h-100">
+                        <div class="p-4">
+                            <h4>${room.type || 'Room'}</h4>
+                            <p class="text-muted">${room.description || 'Comfortable room with all essential amenities'}</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="fw-bold fs-5">₹${room.price || 0}/night</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                roomTypesContainer.appendChild(roomCol);
+
+                // Add to room type select
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = `${room.type} - ₹${room.price}/night`;
+                roomTypeSelect.appendChild(option);
+            });
+        } else {
+            roomTypesContainer.innerHTML = '<p class="text-muted">No room types available.</p>';
+        }
+
+        // Set up booking form submission
+        document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Check if user is logged in
+            if (!isUserLoggedIn()) {
+                // Redirect to register page if not logged in
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Authentication Required',
+                    text: 'Please log in or register to book this hotel.',
+                    confirmButtonText: 'OK'
+                }).then(() => {
+                    window.location.href = 'register.html';
+                });
+                return;
+            }
+
+            // Get user email from session
+            const userEmail = await getUserEmail();
+            
+            if (!userEmail) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Session Expired',
+                    text: 'Your session has expired. Please log in again.',
+                    confirmButtonText: 'OK'
+                }).then(() => {
+                    window.location.href = 'register.html';
+                });
+                return;
+            }
+
+            const checkIn = document.getElementById('checkIn').value;
+            const checkOut = document.getElementById('checkOut').value;
+            const guests = document.getElementById('guests').value;
+            const roomTypeIndex = document.getElementById('roomType').value;
+
+            if (!checkIn || !checkOut || roomTypeIndex === '') {
+                Swal.fire('Error', 'Please fill all required fields', 'error');
+                return;
+            }
+
+            // Prepare booking data
+            const bookingData = {
+                checkin_date: checkIn,
+                checkout_date: checkOut,
+                city: hotel.location.city || '',
+                created_at: new Date().toISOString(),
+                guests: parseInt(guests),
+                hotel: hotel.hotelName || 'Luxury Hotel',
+                rooms: hotel.roomTypes && hotel.roomTypes[roomTypeIndex] ? hotel.roomTypes[roomTypeIndex].type : 'Unknown',
+                star_rating: hotel.starRating || 0,
+                state: hotel.location.state || '',
+                status: 'pending', // Default status, adjust as needed
+                updatedAt: new Date().toISOString(),
+                userEmail: userEmail // Add user email to booking data
+            };
+
+            // Push booking data to Firebase
+            db.ref('book_hotel').push(bookingData)
+                .then(() => {
+                    Swal.fire(
+                        'Booking Submitted!',
+                        'Your booking has been successfully submitted. We will contact you shortly to confirm your booking details.',
+                        'success'
+                    );
+                })
+                .catch(error => {
+                    console.error('Error submitting booking:', error);
+                    Swal.fire('Error', 'Failed to submit booking. Please try again later.', 'error');
+                });
+        });
+    }
+
+    // Function to show error message
+    function showError() {
+        document.getElementById('loadingSpinner').classList.add('d-none');
+        document.getElementById('errorMessage').classList.remove('d-none');
+    }
+
+    // Load header and then initialize the page
+    loadComponent('header.html', 'header', () => {
+        // Load hotel details after header is loaded
+        loadHotelDetails();
+    });
+
+    // Load footer
+    loadComponent('footer.html', 'footer');
+</script>
+</body>
+
+</html>

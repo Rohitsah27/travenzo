@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 10px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 font-sans overflow-hidden">
+    <!-- Sidebar will be inserted here by JavaScript -->
+
+    <!-- Main Content -->
+    <div class="flex-1 md:ml-64 flex flex-col h-screen overflow-hidden">
+        <!-- Scrollable Main Content Area -->
+        <main class="flex-1 overflow-y-auto p-6 custom-scrollbar">
+            <!-- Admin Dashboard Header -->
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                <!-- Total Submissions -->
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-gray-500 text-sm font-medium">Total Submissions</p>
+                            <h3 class="text-2xl font-bold mt-1" id="totalSubmissions">0</h3>
+                        </div>
+                        <div class="p-3 rounded-lg bg-primary-100 text-primary-600">
+                            <i class="fas fa-file-alt text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pending Reviews -->
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-gray-500 text-sm font-medium">Pending Reviews</p>
+                            <h3 class="text-2xl font-bold mt-1" id="pendingReviews">0</h3>
+                        </div>
+                        <div class="p-3 rounded-lg bg-yellow-100 text-yellow-600">
+                            <i class="fas fa-clock text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Approved Posts -->
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-gray-500 text-sm font-medium">Approved Posts</p>
+                            <h3 class="text-2xl font-bold mt-1" id="approvedPosts">0</h3>
+                        </div>
+                        <div class="p-3 rounded-lg bg-green-100 text-green-600">
+                            <i class="fas fa-check-circle text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rejected Posts -->
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-gray-500 text-sm font-medium">Rejected Posts</p>
+                            <h3 class="text-2xl font-bold mt-1" id="rejectedPosts">0</h3>
+                        </div>
+                        <div class="p-3 rounded-lg bg-red-100 text-red-600">
+                            <i class="fas fa-times-circle text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All Submissions Table -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 mb-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-lg font-bold">All Submissions</h3>
+                    <div class="flex space-x-3">
+                        <select id="filterStatus" class="form-select border-gray-300 rounded-lg text-sm">
+                            <option value="all">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                        <input type="text" id="searchInput" placeholder="Search..."
+                            class="form-input border-gray-300 rounded-lg text-sm">
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Influencer</th>
+                                <th scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Destination</th>
+                                <th scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Submitted</th>
+                                <th scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Status</th>
+                                <th scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Views</th>
+                                <th scope="col"
+                                    class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200" id="submissionsTableBody">
+                            <!-- Data will be loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex items-center justify-between mt-4">
+                    <div class="text-sm text-gray-500" id="paginationInfo">
+                        Showing 0 to 0 of 0 entries
+                    </div>
+                    <div class="flex space-x-2">
+                        <button id="prevPage" class="px-3 py-1 border rounded text-sm disabled:opacity-50"
+                            disabled>Previous</button>
+                        <button id="nextPage" class="px-3 py-1 border rounded text-sm disabled:opacity-50"
+                            disabled>Next</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Required Scripts -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+        <script>
+            // Initialize Firebase
+            const firebaseConfig = {
+                apiKey: "AIzaSyA77UnI7njc3Lyg2P2XUjMjYpCJEGQ0BgQ",
+                authDomain: "travenzo.firebaseapp.com",
+                projectId: "travenzo",
+                storageBucket: "travenzo.firebasestorage.app",
+                messagingSenderId: "284571894827",
+                appId: "1:284571894827:web:25457cc673c3659a97566e",
+                measurementId: "G-JERJBMZ40P",
+                databaseURL: "https://travenzo-default-rtdb.firebaseio.com/"
+            };
+
+            firebase.initializeApp(firebaseConfig);
+            const database = firebase.database();
+
+            // Pagination variables
+            let currentPage = 1;
+            const itemsPerPage = 10;
+            let allSubmissions = [];
+            let filteredSubmissions = [];
+
+            // Load all submissions when page loads
+            document.addEventListener('DOMContentLoaded', function () {
+                loadAllSubmissions();
+
+                // Set up event listeners
+                document.getElementById('filterStatus').addEventListener('change', filterSubmissions);
+                document.getElementById('searchInput').addEventListener('input', filterSubmissions);
+                document.getElementById('prevPage').addEventListener('click', goToPrevPage);
+                document.getElementById('nextPage').addEventListener('click', goToNextPage);
+            });
+
+            // Function to load all submissions from Firebase
+            function loadAllSubmissions() {
+                database.ref('collaborations').orderByChild('createdAt').once('value')
+                    .then(snapshot => {
+                        allSubmissions = [];
+                        snapshot.forEach(childSnapshot => {
+                            const submission = childSnapshot.val();
+                            submission.id = childSnapshot.key;
+                            allSubmissions.unshift(submission); // Newest first
+                        });
+
+                        // Initialize filtered submissions
+                        filteredSubmissions = [...allSubmissions];
+
+                        // Update stats
+                        updateStats();
+
+                        // Render table
+                        renderTable();
+                    })
+                    .catch(error => {
+                        console.error('Error loading submissions:', error);
+                        showError('Failed to load submissions. Please try again.');
+                    });
+            }
+
+            // Function to filter submissions based on status and search
+            function filterSubmissions() {
+                const statusFilter = document.getElementById('filterStatus').value;
+                const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+
+                filteredSubmissions = allSubmissions.filter(submission => {
+                    // Status filter
+                    const statusMatch = statusFilter === 'all' ||
+                        (submission.status && submission.status.toLowerCase() === statusFilter);
+
+                    // Search filter
+                    const searchMatch = !searchTerm ||
+                        (submission.placeName && submission.placeName.toLowerCase().includes(searchTerm)) ||
+                        (submission.location && submission.location.toLowerCase().includes(searchTerm)) ||
+                        (submission.userEmail && submission.userEmail.toLowerCase().includes(searchTerm));
+
+                    return statusMatch && searchMatch;
+                });
+
+                // Reset to first page
+                currentPage = 1;
+                renderTable();
+            }
+
+            // Function to render the table with pagination
+            function renderTable() {
+                const startIndex = (currentPage - 1) * itemsPerPage;
+                const endIndex = startIndex + itemsPerPage;
+                const paginatedSubmissions = filteredSubmissions.slice(startIndex, endIndex);
+                const tbody = document.getElementById('submissionsTableBody');
+
+                // Clear existing rows
+                tbody.innerHTML = '';
+
+                if (paginatedSubmissions.length === 0) {
+                    tbody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="px-6 py-4 text-center text-gray-500">
+                        No submissions found
+                    </td>
+                </tr>
+            `;
+                } else {
+                    // Add rows for each submission
+                    paginatedSubmissions.forEach(submission => {
+                        const row = document.createElement('tr');
+                        row.className = 'hover:bg-gray-50';
+
+                        row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 h-10 w-10 bg-gray-200 rounded-full flex items-center justify-center">
+                                <i class="fas fa-user text-gray-400"></i>
+                            </div>
+                            <div class="ml-4">
+                                <div class="text-sm font-medium text-gray-900">${submission.userEmail || 'Unknown User'}</div>
+                                <div class="text-sm text-gray-500">${formatCategory(submission.category)}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm font-medium text-gray-900">${submission.placeName || 'Untitled'}</div>
+                        <div class="text-sm text-gray-500">${submission.location || 'Unknown location'}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        ${submission.createdAt ? formatFirebaseTimestamp(submission.createdAt) : 'N/A'}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${getStatusBadgeClass(submission.status)}">
+                            ${formatStatus(submission.status)}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                        ${submission.views ? submission.views.toLocaleString() : '0'}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                        <button onclick="viewSubmission('${submission.id}')" class="text-primary-600 hover:text-primary-900 mr-3">View</button>
+                        <button onclick="editSubmissionStatus('${submission.id}')" class="text-blue-600 hover:text-blue-900 mr-3">Edit</button>
+                        <button onclick="deleteSubmission('${submission.id}')" class="text-red-600 hover:text-red-900">Delete</button>
+                    </td>
+                `;
+
+                        tbody.appendChild(row);
+                    });
+                }
+
+                // Update pagination info
+                updatePaginationInfo();
+
+                // Update pagination buttons
+                document.getElementById('prevPage').disabled = currentPage === 1;
+                document.getElementById('nextPage').disabled = endIndex >= filteredSubmissions.length;
+            }
+
+            // Function to update pagination information
+            function updatePaginationInfo() {
+                const startItem = ((currentPage - 1) * itemsPerPage) + 1;
+                const endItem = Math.min(currentPage * itemsPerPage, filteredSubmissions.length);
+                const totalItems = filteredSubmissions.length;
+
+                document.getElementById('paginationInfo').textContent =
+                    `Showing ${startItem} to ${endItem} of ${totalItems} entries`;
+            }
+
+            // Function to go to previous page
+            function goToPrevPage() {
+                if (currentPage > 1) {
+                    currentPage--;
+                    renderTable();
+                }
+            }
+
+            // Function to go to next page
+            function goToNextPage() {
+                if ((currentPage * itemsPerPage) < filteredSubmissions.length) {
+                    currentPage++;
+                    renderTable();
+                }
+            }
+
+            // Function to update stats cards
+            function updateStats() {
+                document.getElementById('totalSubmissions').textContent = allSubmissions.length;
+
+                const pending = allSubmissions.filter(s => s.status === 'pending').length;
+                const approved = allSubmissions.filter(s => s.status === 'approved').length;
+                const rejected = allSubmissions.filter(s => s.status === 'rejected').length;
+
+                document.getElementById('pendingReviews').textContent = pending;
+                document.getElementById('approvedPosts').textContent = approved;
+                document.getElementById('rejectedPosts').textContent = rejected;
+            }
+
+            // Helper function to format Firebase timestamp
+            function formatFirebaseTimestamp(timestamp) {
+                if (!timestamp) return 'N/A';
+                const date = new Date(timestamp);
+                return date.toLocaleDateString() + ' ' + date.toLocaleTimeString();
+            }
+
+            // Helper function to format category
+            function formatCategory(category) {
+                const categoryMap = {
+                    'micro': 'Micro Influencer',
+                    'large': 'Large Influencer',
+                    'student': 'Student Ambassador',
+                    'photographer': 'Photographer / Traveller',
+                    'crew': 'Travenzo Crew Member'
+                };
+                return categoryMap[category] || category || 'N/A';
+            }
+
+            // Helper function to format status
+            function formatStatus(status) {
+                if (!status) return 'Pending';
+                return status.charAt(0).toUpperCase() + status.slice(1);
+            }
+
+            // Helper function to get badge class based on status
+            function getStatusBadgeClass(status) {
+                if (!status) return 'bg-gray-100 text-gray-800';
+
+                const statusLower = status.toLowerCase();
+                const statusClasses = {
+                    'approved': 'bg-green-100 text-green-800',
+                    'pending': 'bg-yellow-100 text-yellow-800',
+                    'rejected': 'bg-red-100 text-red-800'
+                };
+                return statusClasses[statusLower] || 'bg-gray-100 text-gray-800';
+            }
+
+            // Function to load active coupons from Firebase
+            async function loadActiveCoupons() {
+                try {
+                    const snapshot = await database.ref('coupons').once('value');
+                    const coupons = [];
+                    snapshot.forEach(childSnapshot => {
+                        const coupon = childSnapshot.val();
+                        coupon.id = childSnapshot.key;
+                        if ((!coupon.expiresAt || coupon.expiresAt > Date.now())) {
+                            coupons.push(coupon);
+                        }
+                    });
+                    return coupons;
+                } catch (error) {
+                    console.error('Error loading coupons:', error);
+                    showError('Failed to load coupons. Please try again.');
+                    return [];
+                }
+            }
+
+            // View Submission Details
+            function viewSubmission(submissionId) {
+                const submission = allSubmissions.find(s => s.id === submissionId);
+                if (!submission) {
+                    showError('Submission not found');
+                    return;
+                }
+
+                const modalContent = `
+        <div class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <h4 class="font-medium text-gray-700">Influencer Info</h4>
+                    <p>${submission.userEmail || 'Unknown'}</p>
+                    <p class="text-sm text-gray-500">${formatCategory(submission.category)}</p>
+                </div>
+                <div>
+                    <h4 class="font-medium text-gray-700">Status</h4>
+                    <span class="px-2 py-1 rounded-full ${getStatusBadgeClass(submission.status)}">
+                        ${formatStatus(submission.status)}
+                    </span>
+                </div>
+            </div>
+
+            <div class="border-t pt-4">
+                <h4 class="font-medium text-gray-700">Travel Details</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                    <div>
+                        <p class="text-sm text-gray-500">Place Name</p>
+                        <p>${submission.placeName || 'N/A'}</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Location</p>
+                        <p>${submission.location || 'N/A'}</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Travel Date</p>
+                        <p>${submission.travelDate || 'N/A'}</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Group Size</p>
+                        <p>${submission.groupSize || 'N/A'}</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Transportation</p>
+                        <p>${formatTransport(submission.transport)}</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Submitted On</p>
+                        <p>${formatFirebaseTimestamp(submission.createdAt)}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t pt-4">
+                <h4 class="font-medium text-gray-700">Experience Description</h4>
+                <div class="bg-gray-50 p-3 rounded-lg mt-2">
+                    <p class="whitespace-pre-line">${submission.description || 'No description provided'}</p>
+                </div>
+            </div>
+
+            ${submission.tags && submission.tags.length > 0 ? `
+            <div class="border-t pt-4">
+                <h4 class="font-medium text-gray-700">Tags</h4>
+                <div class="flex flex-wrap gap-2 mt-2">
+                    ${submission.tags.map(tag => `
+                        <span class="px-2 py-1 bg-gray-100 text-gray-800 text-xs rounded-full">${tag}</span>
+                    `).join('')}
+                </div>
+            </div>
+            ` : ''}
+
+            ${submission.images && submission.images.length > 0 ? `
+            <div class="border-t pt-4">
+                <h4 class="font-medium text-gray-700">Images (${submission.images.length})</h4>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-2">
+                    ${submission.images.map(img => `
+                        <a href="${img}" target="_blank" class="group">
+                            <img src="${img}" alt="Travel photo" 
+                                class="rounded-lg object-cover h-32 w-full group-hover:opacity-75 transition">
+                        </a>
+                    `).join('')}
+                </div>
+            </div>
+            ` : ''}
+
+            ${submission.socialLinks ? `
+            <div class="border-t pt-4">
+                <h4 class="font-medium text-gray-700">Social Links</h4>
+                <div class="space-y-2 mt-2">
+                    ${submission.socialLinks.instagram ? `
+                        <div class="flex items-center">
+                            <i class="fab fa-instagram text-pink-600 mr-2"></i>
+                            <a href="${ensureHttps(submission.socialLinks.instagram)}" target="_blank" 
+                               class="text-blue-600 hover:underline break-all">
+                               ${submission.socialLinks.instagram}
+                            </a>
+                        </div>
+                    ` : ''}
+                    ${submission.socialLinks.youtube ? `
+                        <div class="flex items-center">
+                            <i class="fab fa-youtube text-red-600 mr-2"></i>
+                            <a href="${ensureHttps(submission.socialLinks.youtube)}" target="_blank" 
+                               class="text-blue-600 hover:underline break-all">
+                               ${submission.socialLinks.youtube}
+                            </a>
+                        </div>
+                    ` : ''}
+                    ${submission.socialLinks.other ? `
+                        <div class="flex items-center">
+                            <i class="fas fa-link text-gray-600 mr-2"></i>
+                            <a href="${ensureHttps(submission.socialLinks.other)}" target="_blank" 
+                               class="text-blue-600 hover:underline break-all">
+                               ${submission.socialLinks.other}
+                            </a>
+                        </div>
+                    ` : ''}
+                </div>
+            </div>
+            ` : ''}
+        </div>
+    `;
+
+                Swal.fire({
+                    title: 'Submission Details',
+                    html: modalContent,
+                    width: '800px',
+                    showCloseButton: true,
+                    showConfirmButton: false,
+                    customClass: {
+                        container: 'max-h-screen overflow-y-auto'
+                    }
+                });
+            }
+
+            // Edit Submission Status with Coupon Selection
+async function editSubmissionStatus(submissionId) {
+    const submission = allSubmissions.find(s => s.id === submissionId);
+    if (!submission) {
+        showError('Submission not found');
+        return;
+    }
+
+    // Load active coupons
+    const activeCoupons = await loadActiveCoupons();
+
+    // Prepare coupon options
+    let couponOptions = '<option value="">Select a coupon (optional)</option>';
+    activeCoupons.forEach(coupon => {
+        couponOptions += `<option value="${coupon.id}" ${submission.couponId === coupon.id ? 'selected' : ''}>${coupon.code} (${coupon.discountPercent}% off, expires ${formatFirebaseTimestamp(coupon.
+expiryDate)})</option>`;
+    });
+
+    Swal.fire({
+        title: 'Edit Submission Status',
+        html: `
+            <div class="text-left">
+                <div class="mb-4">
+                    <label class="block text-gray-700 mb-2">Current Status</label>
+                    <span class="px-3 py-1 rounded-full ${getStatusBadgeClass(submission.status)}">
+                        ${formatStatus(submission.status)}
+                    </span>
+                </div>
+                <div class="mb-4">
+                    <label for="statusSelect" class="block text-gray-700 mb-2">New Status</label>
+                    <select id="statusSelect" class="w-full border rounded p-2">
+                        <option value="pending" ${submission.status === 'pending' ? 'selected' : ''}>Pending</option>
+                        <option value="approved" ${submission.status === 'approved' ? 'selected' : ''}>Approved</option>
+                        <option value="rejected" ${submission.status === 'rejected' ? 'selected' : ''}>Rejected</option>
+                    </select>
+                </div>
+                <div id="rejectionReasonContainer" class="hidden">
+                    <label for="rejectionReason" class="block text-gray-700 mb-2">Rejection Reason</label>
+                    <textarea id="rejectionReason" class="w-full border rounded p-2" 
+                              placeholder="Optional reason for rejection">${submission.rejectionReason || ''}</textarea>
+                </div>
+                <div id="couponContainer" class="mt-4">
+                    <label for="couponSelect" class="block text-gray-700 mb-2">Assign Coupon</label>
+                    <select id="couponSelect" class="w-full border rounded p-2">
+                        ${couponOptions}
+                    </select>
+                </div>
+            </div>
+        `,
+        focusConfirm: false,
+        preConfirm: () => {
+            const newStatus = document.getElementById('statusSelect').value;
+            const rejectionReason = document.getElementById('rejectionReason')?.value || '';
+            const selectedCouponId = document.getElementById('couponSelect').value;
+
+            return {
+                status: newStatus,
+                rejectionReason: newStatus === 'rejected' ? rejectionReason : null,
+                couponId: selectedCouponId || null
+            };
+        },
+        didOpen: () => {
+            // Show/hide rejection reason and coupon based on current status
+            const statusSelect = document.getElementById('statusSelect');
+            const rejectionContainer = document.getElementById('rejectionReasonContainer');
+            const couponContainer = document.getElementById('couponContainer');
+            
+            // Initial visibility based on current status
+            rejectionContainer.classList.toggle('hidden', statusSelect.value !== 'rejected');
+            couponContainer.classList.toggle('hidden', statusSelect.value !== 'approved');
+            
+            // Add event listener for status changes
+            statusSelect.addEventListener('change', function() {
+                rejectionContainer.classList.toggle('hidden', this.value !== 'rejected');
+                couponContainer.classList.toggle('hidden', this.value !== 'approved');
+            });
+        }
+    }).then((result) => {
+        if (result.isConfirmed) {
+            const { status, rejectionReason, couponId } = result.value;
+
+            // Show loading
+            Swal.fire({
+                title: 'Updating...',
+                allowOutsideClick: false,
+                didOpen: () => Swal.showLoading()
+            });
+
+            // Prepare update data
+            const updateData = {
+                status: status,
+                updatedAt: firebase.database.ServerValue.TIMESTAMP
+            };
+
+            // Add rejection reason if applicable
+            if (status === 'rejected' && rejectionReason) {
+                updateData.rejectionReason = rejectionReason;
+            } else {
+                updateData.rejectionReason = null; // Clear rejection reason if not rejected
+            }
+
+            // Add coupon if applicable
+            if (status === 'approved' && couponId) {
+                updateData.couponId = couponId;
+            } else {
+                updateData.couponId = null; // Remove coupon if not approved
+            }
+
+            // Update in Firebase
+            database.ref('collaborations/' + submissionId).update(updateData)
+                .then(() => {
+                    Swal.fire(
+                        'Updated!',
+                        'Submission status has been updated.',
+                        'success'
+                    );
+                    loadAllSubmissions(); // Refresh data
+                })
+                .catch(error => {
+                    console.error('Update error:', error);
+                    Swal.fire(
+                        'Error!',
+                        'Failed to update submission status.',
+                        'error'
+                    );
+                });
+        }
+    });
+}
+
+            // Helper function to format transport
+            function formatTransport(transport) {
+                const transportMap = {
+                    'flight': 'Flight',
+                    'train': 'Train',
+                    'bus': 'Bus',
+                    'car': 'Car',
+                    'bike': 'Bike',
+                    'walking': 'Walking/Hiking'
+                };
+                return transportMap[transport] || transport || 'N/A';
+            }
+
+            // Helper function to ensure URLs have https
+            function ensureHttps(url) {
+                if (!url) return '#';
+                return url.startsWith('http') ? url : `https://${url}`;
+            }
+
+            // Function to delete submission
+            function deleteSubmission(submissionId) {
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        database.ref('collaborations/' + submissionId).remove()
+                            .then(() => {
+                                Swal.fire(
+                                    'Deleted!',
+                                    'The submission has been deleted.',
+                                    'success'
+                                );
+                                loadAllSubmissions(); // Refresh the list
+                            })
+                            .catch(error => {
+                                console.error('Error deleting submission:', error);
+                                Swal.fire(
+                                    'Error!',
+                                    'There was an error deleting the submission.',
+                                    'error'
+                                );
+                            });
+                    }
+                });
+            }
+
+            // Function to show error messages
+            function showError(message) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: message,
+                    confirmButtonText: 'OK'
+                });
+            }
+
+            // Generate random data for demonstration
+            function generateRandomData() {
+                const randomUsers = Math.floor(Math.random() * 5000) + 2000;
+                const randomOrders = Math.floor(Math.random() * 3000) + 1000;
+                const randomRevenue = Math.floor(Math.random() * 50000) + 20000;
+                const randomConversion = (Math.random() * 5 + 1).toFixed(1);
+
+                document.getElementById('totalUsers').textContent = randomUsers.toLocaleString();
+                document.getElementById('totalOrders').textContent = randomOrders.toLocaleString();
+                document.getElementById('totalRevenue').textContent = '$' + randomRevenue.toLocaleString();
+                document.getElementById('conversionRate').textContent = randomConversion + '%';
+
+                const userGrowth = (Math.random() * 15).toFixed(1);
+                const orderGrowth = (Math.random() * 10).toFixed(1);
+                const revenueChange = (Math.random() > 0.5 ? '-' : '') + (Math.random() * 5).toFixed(1);
+                const conversionChange = (Math.random() * 1).toFixed(1);
+
+                document.getElementById('userGrowth').textContent = userGrowth + '%';
+                document.getElementById('orderGrowth').textContent = orderGrowth + '%';
+                document.getElementById('revenueChange').textContent = revenueChange + '%';
+                document.getElementById('conversionChange').textContent = conversionChange + '%';
+
+                document.getElementById('revenueChange').parentElement.className =
+                    revenueChange.startsWith('-') ? 'text-red-500 text-sm mt-2' : 'text-green-500 text-sm mt-2';
+            }
+
+            // Generate sample orders
+            function generateSampleOrders() {
+                const orders = [
+                    { id: '#ORD-1234', customer: 'John Smith', status: 'Completed', amount: '$125.00', date: 'Today, 10:45 AM' },
+                    { id: '#ORD-1233', customer: 'Sarah Johnson', status: 'Processing', amount: '$89.99', date: 'Today, 09:30 AM' },
+                    { id: '#ORD-1232', customer: 'Michael Brown', status: 'Shipped', amount: '$234.50', date: 'Yesterday, 3:20 PM' },
+                    { id: '#ORD-1231', customer: 'Emily Davis', status: 'Cancelled', amount: '$56.99', date: 'Yesterday, 11:15 AM' },
+                    { id: '#ORD-1230', customer: 'Robert Wilson', status: 'Completed', amount: '$189.00', date: 'Jul 28, 2023' },
+                    { id: '#ORD-1229', customer: 'Jennifer Lee', status: 'Completed', amount: '$75.50', date: 'Jul 27, 2023' },
+                    { id: '#ORD-1228', customer: 'David Miller', status: 'Shipped', amount: '$320.00', date: 'Jul 26, 2023' }
+                ];
+
+                const tableBody = document.getElementById('ordersTableBody');
+                tableBody.innerHTML = '';
+
+                orders.forEach(order => {
+                    let statusClass = '';
+                    if (order.status === 'Completed') statusClass = 'bg-green-100 text-green-800';
+                    else if (order.status === 'Processing') statusClass = 'bg-yellow-100 text-yellow-800';
+                    else if (order.status === 'Shipped') statusClass = 'bg-blue-100 text-blue-800';
+                    else if (order.status === 'Cancelled') statusClass = 'bg-red-100 text-red-800';
+
+                    const row = document.createElement('tr');
+                    row.className = 'hover:bg-gray-50';
+                    row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${order.id}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${order.customer}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${statusClass}">${order.status}</span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${order.amount}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${order.date}</td>
+                `;
+                    tableBody.appendChild(row);
+                });
+            }
+
+            // Generate sample activities
+            function generateSampleActivities() {
+                const activities = [
+                    { icon: 'fa-user-plus', color: 'primary', title: 'New user registered', description: 'John Smith - 2 hours ago' },
+                    { icon: 'fa-shopping-cart', color: 'green', title: 'New order received', description: '#ORD-1235 - 4 hours ago' },
+                    { icon: 'fa-truck', color: 'blue', title: 'Order shipped', description: '#ORD-1232 - 1 day ago' },
+                    { icon: 'fa-comment', color: 'purple', title: 'New review received', description: 'Sarah Johnson - 2 days ago' },
+                    { icon: 'fa-exclamation', color: 'yellow', title: 'System update required', description: '3 days ago' },
+                    { icon: 'fa-user-edit', color: 'primary', title: 'Profile updated', description: 'Sarah Johnson - 3 days ago' },
+                    { icon: 'fa-credit-card', color: 'green', title: 'Payment received', description: '#ORD-1228 - 4 days ago' }
+                ];
+
+                const timeline = document.getElementById('activityTimeline');
+                timeline.innerHTML = '';
+
+                activities.forEach(activity => {
+                    const activityEl = document.createElement('div');
+                    activityEl.className = 'flex';
+                    activityEl.innerHTML = `
+                    <div class="flex-shrink-0 mr-3">
+                        <div class="flex items-center justify-center h-8 w-8 rounded-full bg-${activity.color}-100 text-${activity.color}-600">
+                            <i class="fas ${activity.icon} text-sm"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium">${activity.title}</p>
+                        <p class="text-xs text-gray-500">${activity.description}</p>
+                    </div>
+                `;
+                    timeline.appendChild(activityEl);
+                });
+            }
+
+            // Initialize the dashboard with sample data
+            document.addEventListener('DOMContentLoaded', () => {
+                generateRandomData();
+                generateSampleOrders();
+                generateSampleActivities();
+
+                // Simulate data updates every 5 seconds
+                setInterval(generateRandomData, 5000);
+            });
+        </script>
+    </div>
+
+    <!-- Include the sidebar JavaScript -->
+    <script src="components/sidebar.js"></script>
+    <script src="components/header.js"></script>
+</body>
+
+</html>

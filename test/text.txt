@@ -1,0 +1,902 @@
+      <!-- End of Packages -->
+            <section class="package-area section-padding2">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-xl-7 col-lg-7">
+                            <div class="section-title mx-auto text-center">
+                                <h4 class="title">
+                                    Upcoming Community Trips
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                    <ul class="nav nav-pills package-pills" id="pills-tab" role="tablist">
+
+                        <li class="nav-item package-item" role="presentation">
+                            <button style="background-color: #4CAFAD;" class="nav-link package-nav active"
+                                id="commny-trip-tab" data-bs-toggle="pill" data-bs-target="#commny-trip-0" role="tab"
+                                aria-controls="commny-trip" aria-selected=" true ">
+                                Jul&#039;25
+                            </button>
+                        </li>
+                        <li class="nav-item package-item" role="presentation">
+                            <button class="nav-link package-nav " id="commny-trip-tab" data-bs-toggle="pill"
+                                data-bs-target="#commny-trip-1" role="tab" aria-controls="commny-trip"
+                                aria-selected=" true ">
+                                Aug&#039;25
+                            </button>
+                        </li>
+                        <li class="nav-item package-item" role="presentation">
+                            <button class="nav-link package-nav " id="commny-trip-tab" data-bs-toggle="pill"
+                                data-bs-target="#commny-trip-2" role="tab" aria-controls="commny-trip"
+                                aria-selected=" true ">
+                                Sep&#039;25
+                            </button>
+                        </li>
+                        <li class="nav-item package-item" role="presentation">
+                            <button class="nav-link package-nav " id="commny-trip-tab" data-bs-toggle="pill"
+                                data-bs-target="#commny-trip-3" role="tab" aria-controls="commny-trip"
+                                aria-selected=" true ">
+                                Oct&#039;25
+                            </button>
+                        </li>
+                        <li class="nav-item package-item" role="presentation">
+                            <button class="nav-link package-nav " id="commny-trip-tab" data-bs-toggle="pill"
+                                data-bs-target="#commny-trip-4" role="tab" aria-controls="commny-trip"
+                                aria-selected=" true ">
+                                Nov&#039;25
+                            </button>
+                        </li>
+                        <li class="nav-item package-item" role="presentation">
+                            <button class="nav-link package-nav  " id="commny-trip-tab" data-bs-toggle="pill"
+                                data-bs-target="#commny-trip-5" role="tab" aria-controls="commny-trip"
+                                aria-selected="false ">
+                                Dec&#039;25
+                            </button>
+                        </li>
+                        <li class="nav-item package-item" role="presentation">
+                            <button class="nav-link package-nav " id="commny-trip-tab" data-bs-toggle="pill"
+                                data-bs-target="#commny-trip-6" role="tab" aria-controls="commny-trip"
+                                aria-selected=" true ">
+                                Jan&#039;25
+                            </button>
+                        </li>
+                        <li class="nav-item package-item" role="presentation">
+                            <button class="nav-link package-nav " id="commny-trip-tab" data-bs-toggle="pill"
+                                data-bs-target="#commny-trip-7" role="tab" aria-controls="commny-trip"
+                                aria-selected=" true ">
+                                Feb&#039;25
+                            </button>
+                        </li>
+                        <li class="nav-item package-item" role="presentation">
+                            <button class="nav-link package-nav " id="commny-trip-tab" data-bs-toggle="pill"
+                                data-bs-target="#commny-trip-8" role="tab" aria-controls="commny-trip"
+                                aria-selected=" true ">
+                                Mar&#039;25
+                            </button>
+                        </li>
+                        <li class="nav-item package-item" role="presentation">
+                            <button class="nav-link package-nav " id="commny-trip-tab" data-bs-toggle="pill"
+                                data-bs-target="#commny-trip-9" role="tab" aria-controls="commny-trip"
+                                aria-selected=" true ">
+                                Apr&#039;25
+                            </button>
+                        </li>
+                    </ul>
+                    <div class="tab-content" id="pills-tabContent">
+                        <div class="tab-pane fade  show active" id="commny-trip-0" role="tabpanel"
+                            aria-labelledby="commny-trip-tab">
+                            <div class="row g-4">
+                                <div class="col-xl-3 col-lg-4 col-sm-6">
+                                    <div class="">
+                                        <a class="package-card" href="Thailand.html">
+                                            <img src="./tour images/thailand/4b06574ed0ca92b0d55bcedb06237cdd.jpg"
+                                                class="outer-img" alt="dartdigitalagency">
+                                            <div class="image-badge">
+                                                <div class="d-flex gap-10">
+                                                    <p class="pera"><b>₹9,867/-</b></p>
+                                                    <p class="light-pera">onwards</p>
+                                                </div>
+                                            </div>
+                                            <div class="package-content">
+                                                <h4 class="area-name pb-3">
+                                                    Thailand Luxury Getaway
+                                                </h4>
+                                                <div class="packages-person">
+                                                    <div class="count">
+                                                        <i class="fa-regular fa-clock"></i>
+                                                        <p class="pera">5N/6D</p>
+                                                    </div>
+                                                    <div class="count">
+                                                        <i class="fa-regular fa-calendar"></i>
+                                                        <p class="pera">
+
+
+                                                            <span>25 Jul</span>
+                                                            ,
+                                                            <span>1 Aug</span>
+
+                                                        </p>
+                                                    </div>
+                                                </div>
+
+                                                <div class="price-review justify-content-between">
+                                                    <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                        <i class="fa-solid fa-location-dot"></i>
+                                                        <div class="name">India - Thailand</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="col-xl-3 col-lg-4 col-sm-6">
+                                    <div class="">
+                                        <a class="package-card" href="bali.html">
+                                            <img src="./tour images/bali/44ae2176608db2d91353aa516a983f61.jpg"
+                                                class="outer-img" alt="dartdigitalagency">
+                                            <div class="image-badge">
+                                                <div class="d-flex gap-10">
+                                                    <p class="pera"><b>₹12,543/-</b></p>
+                                                    <p class="light-pera">onwards</p>
+                                                </div>
+                                            </div>
+                                            <div class="package-content">
+                                                <h4 class="area-name pb-3">
+                                                    Bali: Island of the Gods
+                                                </h4>
+                                                <div class="packages-person">
+                                                    <div class="count">
+                                                        <i class="fa-regular fa-clock"></i>
+                                                        <p class="pera">5N/6D</p>
+                                                    </div>
+                                                    <div class="count">
+                                                        <i class="fa-regular fa-calendar"></i>
+                                                        <p class="pera">
+
+
+                                                            <span>25 Jul</span>
+                                                            ,
+                                                            <span>31 Jul</span>
+
+                                                        </p>
+                                                    </div>
+                                                </div>
+
+                                                <div class="price-review justify-content-between">
+                                                    <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                        <i class="fa-solid fa-location-dot"></i>
+                                                        <div class="name">India - Bali</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="col-xl-3 col-lg-4 col-sm-6">
+                                    <div class="">
+                                        <a class="package-card" href="vietnam.html">
+                                            <img src="./tour images/vietnam/246d45205de97337471ce82f857ad175.jpg"
+                                                class="outer-img" alt="dartdigitalagency">
+                                            <div class="image-badge">
+                                                <div class="d-flex gap-10">
+                                                    <p class="pera"><b>₹12,954/-</b></p>
+                                                    <p class="light-pera">onwards</p>
+                                                </div>
+                                            </div>
+                                            <div class="package-content">
+                                                <h4 class="area-name pb-3">
+                                                    Vietnam Discovery
+                                                </h4>
+                                                <div class="packages-person">
+                                                    <div class="count">
+                                                        <i class="fa-regular fa-clock"></i>
+                                                        <p class="pera">5N/6D</p>
+                                                    </div>
+                                                    <div class="count">
+                                                        <i class="fa-regular fa-calendar"></i>
+                                                        <p class="pera">
+
+
+                                                            <span>25 Jul</span>
+                                                            ,
+                                                            <span>2 Aug</span>
+
+                                                        </p>
+                                                    </div>
+                                                </div>
+
+                                                <div class="price-review justify-content-between">
+                                                    <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                        <i class="fa-solid fa-location-dot"></i>
+                                                        <div class="name">India - Vietnam</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="col-xl-3 col-lg-4 col-sm-6">
+                                    <div class="">
+                                        <a class="package-card" href="dubai.html">
+                                            <img src="./tour images/dubai/2db13beb61e4968c8a164e1dd8853017.jpg"
+                                                class="outer-img" alt="dartdigitalagency">
+                                            <div class="image-badge">
+                                                <div class="d-flex gap-10">
+                                                    <p class="pera"><b>₹15,667/-</b></p>
+                                                    <p class="light-pera">onwards</p>
+                                                </div>
+                                            </div>
+                                            <div class="package-content">
+                                                <h4 class="area-name pb-3">
+                                                    Dubai Ultra-Luxe Escape
+                                                </h4>
+                                                <div class="packages-person">
+                                                    <div class="count">
+                                                        <i class="fa-regular fa-clock"></i>
+                                                        <p class="pera">5N/6D</p>
+                                                    </div>
+                                                    <div class="count">
+                                                        <i class="fa-regular fa-calendar"></i>
+                                                        <p class="pera">
+
+
+                                                            <span>25 Jul</span>
+                                                            ,
+                                                            <span>2 Aug</span>
+
+                                                        </p>
+                                                    </div>
+                                                </div>
+
+                                                <div class="price-review justify-content-between">
+                                                    <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                        <i class="fa-solid fa-location-dot"></i>
+                                                        <div class="name">India - Dubai</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                                <!-- <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="">
+                                    <a class="package-card"
+                                        href="https://www.way4travels.com/trip/spiti-summer-package">
+                                        <img src="https://www.way4travels.com/storage/602/01J9HPBEG2WPRMHNWFPN07GTP7.webp"
+                                            class="outer-img" alt="dartdigitalagency">
+                                        <div class="image-badge">
+                                            <div class="d-flex gap-10">
+                                                <p class="pera"><b>₹16,999/-</b></p>
+                                                <p class="light-pera">onwards</p>
+                                            </div>
+                                        </div>
+                                        <div class="package-content">
+                                            <h4 class="area-name pb-3">
+                                                Spiti Summer
+                                            </h4>
+                                            <div class="packages-person">
+                                                <div class="count">
+                                                     <i class="fa-regular fa-clock"></i>
+                                                    <p class="pera">4N/5D</p>
+                                                </div>
+                                                <div class="count">
+                                                   <i class="fa-regular fa-calendar"></i>
+                                                    <p class="pera">
+
+
+                                                        <span>25 Jul</span>
+
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="price-review justify-content-between">
+                                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                   <i class="fa-solid fa-location-dot"></i>
+                                                    <div class="name">Delhi - Delhi</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div> -->
+                            </div>
+                        </div>
+                        <div class="tab-pane fade " id="commny-trip-1" role="tabpanel"
+                            aria-labelledby="commny-trip-tab">
+                            <div class="row g-4">
+                                <p class="text-center">No available packages for this month.</p>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade " id="commny-trip-2" role="tabpanel"
+                            aria-labelledby="commny-trip-tab">
+                            <div class="row g-4">
+                                <p class="text-center">No available packages for this month.</p>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade " id="commny-trip-3" role="tabpanel"
+                            aria-labelledby="commny-trip-tab">
+                            <div class="row g-4">
+                                <p class="text-center">No available packages for this month.</p>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade " id="commny-trip-4" role="tabpanel"
+                            aria-labelledby="commny-trip-tab">
+                            <div class="row g-4">
+                                <p class="text-center">No available packages for this month.</p>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade " id="commny-trip-5" role="tabpanel"
+                            aria-labelledby="commny-trip-tab">
+                            <div class="row g-4">
+                                <p class="text-center">No available packages for this month.</p>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade " id="commny-trip-6" role="tabpanel"
+                            aria-labelledby="commny-trip-tab">
+                            <div class="row g-4">
+                                <p class="text-center">No available packages for this month.</p>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade " id="commny-trip-7" role="tabpanel"
+                            aria-labelledby="commny-trip-tab">
+                            <div class="row g-4">
+                                <p class="text-center">No available packages for this month.</p>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade " id="commny-trip-8" role="tabpanel"
+                            aria-labelledby="commny-trip-tab">
+                            <div class="row g-4">
+                                <p class="text-center">No available packages for this month.</p>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade " id="commny-trip-9" role="tabpanel"
+                            aria-labelledby="commny-trip-tab">
+                            <div class="row g-4">
+                                <p class="text-center">No available packages for this month.</p>
+                            </div>
+                        </div>
+
+                        <!-- <div class="tab-pane fade " id="commny-trip-6" role="tabpanel" aria-labelledby="commny-trip-tab">
+                        <div class="row g-4">
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="">
+                                    <a class="package-card"
+                                        href="https://www.way4travels.com/trip/manali-tsomoriri-srinagar">
+                                        <img src="https://www.way4travels.com/storage/1113/01JKAYJXPGVDJBSP5CCA84RY7D.webp"
+                                            class="outer-img" alt="dartdigitalagency">
+                                        <div class="image-badge">
+                                            <div class="d-flex gap-10">
+                                                <p class="pera"><b>₹9,867/-</b></p>
+                                                <p class="light-pera">onwards</p>
+                                            </div>
+                                        </div>
+                                        <div class="package-content">
+                                            <h4 class="area-name pb-3">
+                                                Thailand Luxury Getaway
+                                            </h4>
+                                            <div class="packages-person">
+                                                <div class="count">
+                                                     <i class="fa-regular fa-clock"></i>
+                                                    <p class="pera">8N/9D</p>
+                                                </div>
+                                                <div class="count">
+                                                   <i class="fa-regular fa-calendar"></i>
+                                                    <p class="pera">
+
+
+                                                        <span>25 Jul</span>
+                                                        ,
+                                                        <span>1 Aug</span>
+
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="price-review justify-content-between">
+                                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                   <i class="fa-solid fa-location-dot"></i>
+                                                    <div class="name">Delhi - Srinagar</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="">
+                                    <a class="package-card" href="https://www.way4travels.com/trip/manali-leh-srinagar">
+                                        <img src="https://www.way4travels.com/storage/1115/01JKFKY2F03EK3GY1KG3XR1D5V.webp"
+                                            class="outer-img" alt="dartdigitalagency">
+                                        <div class="image-badge">
+                                            <div class="d-flex gap-10">
+                                                <p class="pera"><b>₹12,543/-</b></p>
+                                                <p class="light-pera">onwards</p>
+                                            </div>
+                                        </div>
+                                        <div class="package-content">
+                                            <h4 class="area-name pb-3">
+                                                Bali: Island of the Gods
+                                            </h4>
+                                            <div class="packages-person">
+                                                <div class="count">
+                                                     <i class="fa-regular fa-clock"></i>
+                                                    <p class="pera">9N/10D</p>
+                                                </div>
+                                                <div class="count">
+                                                   <i class="fa-regular fa-calendar"></i>
+                                                    <p class="pera">
+
+
+                                                        <span>24 Jul</span>
+                                                        ,
+                                                        <span>31 Jul</span>
+
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="price-review justify-content-between">
+                                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                   <i class="fa-solid fa-location-dot"></i>
+                                                    <div class="name">Delhi - Srinagar</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="">
+                                    <a class="package-card"
+                                        href="https://www.way4travels.com/trip/srinagar-leh-hanle-manali">
+                                        <img src="https://www.way4travels.com/storage/1117/01JKFQH43F940YYKZM1T7N4BRK.webp"
+                                            class="outer-img" alt="dartdigitalagency">
+                                        <div class="image-badge">
+                                            <div class="d-flex gap-10">
+                                                <p class="pera"><b>₹12,954/-</b></p>
+                                                <p class="light-pera">onwards</p>
+                                            </div>
+                                        </div>
+                                        <div class="package-content">
+                                            <h4 class="area-name pb-3">
+                                               Vietnam Discovery 
+                                            </h4>
+                                            <div class="packages-person">
+                                                <div class="count">
+                                                     <i class="fa-regular fa-clock"></i>
+                                                    <p class="pera">5N/6D</p>
+                                                </div>
+                                                <div class="count">
+                                                   <i class="fa-regular fa-calendar"></i>
+                                                    <p class="pera">
+
+
+                                                        <span>25 Jul</span>
+                                                        ,
+                                                        <span>2 Aug</span>
+
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="price-review justify-content-between">
+                                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                   <i class="fa-solid fa-location-dot"></i>
+                                                    <div class="name">Srinagar - Delhi</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="">
+                                    <a class="package-card"
+                                        href="https://www.way4travels.com/trip/spiti-circuit-biking-trip-8d">
+                                        <img src="https://www.way4travels.com/storage/472/01J9GZQXAH8SMM2T4SXY9VJTVE.webp"
+                                            class="outer-img" alt="dartdigitalagency">
+                                        <div class="image-badge">
+                                            <div class="d-flex gap-10">
+                                                <p class="pera"><b>₹15,667/-</b></p>
+                                                <p class="light-pera">onwards</p>
+                                            </div>
+                                        </div>
+                                        <div class="package-content">
+                                            <h4 class="area-name pb-3">
+                                                Dubai Ultra-Luxe Escape
+                                            </h4>
+                                            <div class="packages-person">
+                                                <div class="count">
+                                                     <i class="fa-regular fa-clock"></i>
+                                                    <p class="pera">7N/8D</p>
+                                                </div>
+                                                <div class="count">
+                                                   <i class="fa-regular fa-calendar"></i>
+                                                    <p class="pera">
+
+
+                                                        <span>26 Jul</span>
+                                                        ,
+                                                        <span>2 Aug</span>
+
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="price-review justify-content-between">
+                                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                   <i class="fa-solid fa-location-dot"></i>
+                                                    <div class="name">Delhi - Delhi</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="">
+                                    <a class="package-card" href="https://www.way4travels.com/trip/kashmir-summer">
+                                        <img src="https://www.way4travels.com/storage/1139/01JMYH726SBY238RZC8VMKP5CB.webp"
+                                            class="outer-img" alt="dartdigitalagency">
+                                        <div class="image-badge">
+                                            <div class="d-flex gap-10">
+                                                <p class="pera"><b>₹24,499/-</b></p>
+                                                <p class="light-pera">onwards</p>
+                                            </div>
+                                        </div>
+                                        <div class="package-content">
+                                            <h4 class="area-name pb-3">
+                                                Summer Backpacking r Tour Package
+                                            </h4>
+                                            <div class="packages-person">
+                                                <div class="count">
+                                                     <i class="fa-regular fa-clock"></i>
+                                                    <p class="pera">5N/6D</p>
+                                                </div>
+                                                <div class="count">
+                                                   <i class="fa-regular fa-calendar"></i>
+                                                    <p class="pera">
+
+
+                                                        <span>12 Aug</span>
+                                                        ,
+                                                        <span>15 Aug</span>
+
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="price-review justify-content-between">
+                                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                   <i class="fa-solid fa-location-dot"></i>
+                                                    <div class="name">Srinagar - Srinagar</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+                        <!-- <div class="tab-pane fade " id="commny-trip-7" role="tabpanel" aria-labelledby="commny-trip-tab">
+                        <div class="row g-4">
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="">
+                                    <a class="package-card"
+                                        href="https://www.way4travels.com/trip/manali-tsomoriri-srinagar">
+                                        <img src="https://www.way4travels.com/storage/1113/01JKAYJXPGVDJBSP5CCA84RY7D.webp"
+                                            class="outer-img" alt="dartdigitalagency">
+                                        <div class="image-badge">
+                                            <div class="d-flex gap-10">
+                                                <p class="pera"><b>₹9,867/-</b></p>
+                                                <p class="light-pera">onwards</p>
+                                            </div>
+                                        </div>
+                                        <div class="package-content">
+                                            <h4 class="area-name pb-3">
+                                                Thailand Luxury Getaway
+                                            </h4>
+                                            <div class="packages-person">
+                                                <div class="count">
+                                                     <i class="fa-regular fa-clock"></i>
+                                                    <p class="pera">8N/9D</p>
+                                                </div>
+                                                <div class="count">
+                                                   <i class="fa-regular fa-calendar"></i>
+                                                    <p class="pera">
+
+
+                                                        <span>25 Jul</span>
+                                                        ,
+                                                        <span>1 Aug</span>
+
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="price-review justify-content-between">
+                                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                   <i class="fa-solid fa-location-dot"></i>
+                                                    <div class="name">Delhi - Srinagar</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="">
+                                    <a class="package-card" href="https://www.way4travels.com/trip/manali-leh-srinagar">
+                                        <img src="https://www.way4travels.com/storage/1115/01JKFKY2F03EK3GY1KG3XR1D5V.webp"
+                                            class="outer-img" alt="dartdigitalagency">
+                                        <div class="image-badge">
+                                            <div class="d-flex gap-10">
+                                                <p class="pera"><b>₹12,543/-</b></p>
+                                                <p class="light-pera">onwards</p>
+                                            </div>
+                                        </div>
+                                        <div class="package-content">
+                                            <h4 class="area-name pb-3">
+                                                Bali: Island of the Gods
+                                            </h4>
+                                            <div class="packages-person">
+                                                <div class="count">
+                                                     <i class="fa-regular fa-clock"></i>
+                                                    <p class="pera">9N/10D</p>
+                                                </div>
+                                                <div class="count">
+                                                   <i class="fa-regular fa-calendar"></i>
+                                                    <p class="pera">
+
+
+                                                        <span>24 Jul</span>
+                                                        ,
+                                                        <span>31 Jul</span>
+
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="price-review justify-content-between">
+                                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                   <i class="fa-solid fa-location-dot"></i>
+                                                    <div class="name">Delhi - Srinagar</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="">
+                                    <a class="package-card"
+                                        href="https://www.way4travels.com/trip/srinagar-leh-hanle-manali">
+                                        <img src="https://www.way4travels.com/storage/1117/01JKFQH43F940YYKZM1T7N4BRK.webp"
+                                            class="outer-img" alt="dartdigitalagency">
+                                        <div class="image-badge">
+                                            <div class="d-flex gap-10">
+                                                <p class="pera"><b>₹12,954/-</b></p>
+                                                <p class="light-pera">onwards</p>
+                                            </div>
+                                        </div>
+                                        <div class="package-content">
+                                            <h4 class="area-name pb-3">
+                                                Vietnam Discovery
+                                            </h4>
+                                            <div class="packages-person">
+                                                <div class="count">
+                                                     <i class="fa-regular fa-clock"></i>
+                                                    <p class="pera">10N/11D</p>
+                                                </div>
+                                                <div class="count">
+                                                   <i class="fa-regular fa-calendar"></i>
+                                                    <p class="pera">
+
+
+                                                        <span>26 Jul</span>
+                                                        ,
+                                                        <span>2 Aug</span>
+
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="price-review justify-content-between">
+                                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                   <i class="fa-solid fa-location-dot"></i>
+                                                    <div class="name">Srinagar - Delhi</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="">
+                                    <a class="package-card"
+                                        href="https://www.way4travels.com/trip/spiti-circuit-biking-trip-8d">
+                                        <img src="https://www.way4travels.com/storage/472/01J9GZQXAH8SMM2T4SXY9VJTVE.webp"
+                                            class="outer-img" alt="dartdigitalagency">
+                                        <div class="image-badge">
+                                            <div class="d-flex gap-10">
+                                                <p class="pera"><b>₹15,667/-</b></p>
+                                                <p class="light-pera">onwards</p>
+                                            </div>
+                                        </div>
+                                        <div class="package-content">
+                                            <h4 class="area-name pb-3">
+                                                Dubai Ultra-Luxe Escape 
+                                            </h4>
+                                            <div class="packages-person">
+                                                <div class="count">
+                                                     <i class="fa-regular fa-clock"></i>
+                                                    <p class="pera">7N/8D</p>
+                                                </div>
+                                                <div class="count">
+                                                   <i class="fa-regular fa-calendar"></i>
+                                                    <p class="pera">
+
+
+                                                        <span>26 Jul</span>
+                                                        ,
+                                                        <span>2 Aug</span>
+
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="price-review justify-content-between">
+                                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                   <i class="fa-solid fa-location-dot"></i>
+                                                    <div class="name">Delhi - Delhi</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="">
+                                    <a class="package-card" href="https://www.way4travels.com/trip/kashmir-summer">
+                                        <img src="https://www.way4travels.com/storage/1139/01JMYH726SBY238RZC8VMKP5CB.webp"
+                                            class="outer-img" alt="dartdigitalagency">
+                                        <div class="image-badge">
+                                            <div class="d-flex gap-10">
+                                                <p class="pera"><b>₹24,499/-</b></p>
+                                                <p class="light-pera">onwards</p>
+                                            </div>
+                                        </div>
+                                        <div class="package-content">
+                                            <h4 class="area-name pb-3">
+                                                Summer Backpacking - 6 Days Kashmir Tour Package
+                                            </h4>
+                                            <div class="packages-person">
+                                                <div class="count">
+                                                     <i class="fa-regular fa-clock"></i>
+                                                    <p class="pera">5N/6D</p>
+                                                </div>
+                                                <div class="count">
+                                                   <i class="fa-regular fa-calendar"></i>
+                                                    <p class="pera">
+
+
+                                                        <span>12 Aug</span>
+                                                        ,
+                                                        <span>15 Aug</span>
+
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="price-review justify-content-between">
+                                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                   <i class="fa-solid fa-location-dot"></i>
+                                                    <div class="name">Srinagar - Srinagar</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+                        <!-- <div class="tab-pane fade " id="commny-trip-8" role="tabpanel" aria-labelledby="commny-trip-tab">
+                        <div class="row g-4">
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="">
+                                    <a class="package-card" href="https://www.way4travels.com/trip/kashmir-summer">
+                                        <img src="https://www.way4travels.com/storage/1139/01JMYH726SBY238RZC8VMKP5CB.webp"
+                                            class="outer-img" alt="dartdigitalagency">
+                                        <div class="image-badge">
+                                            <div class="d-flex gap-10">
+                                                <p class="pera"><b>₹24,499/-</b></p>
+                                                <p class="light-pera">onwards</p>
+                                            </div>
+                                        </div>
+                                        <div class="package-content">
+                                            <h4 class="area-name pb-3">
+                                                Summer Backpacking - 6 Days Kashmir Tour Package
+                                            </h4>
+                                            <div class="packages-person">
+                                                <div class="count">
+                                                     <i class="fa-regular fa-clock"></i>
+                                                    <p class="pera">5N/6D</p>
+                                                </div>
+                                                <div class="count">
+                                                   <i class="fa-regular fa-calendar"></i>
+                                                    <p class="pera">
+
+
+                                                        <span>12 Aug</span>
+                                                        ,
+                                                        <span>15 Aug</span>
+
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="price-review justify-content-between">
+                                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                   <i class="fa-solid fa-location-dot"></i>
+                                                    <div class="name">Srinagar - Srinagar</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+                        <!-- <div class="tab-pane fade " id="commny-trip-9" role="tabpanel" aria-labelledby="commny-trip-tab">
+                        <div class="row g-4">
+                            <div class="col-xl-3 col-lg-4 col-sm-6">
+                                <div class="">
+                                    <a class="package-card" href="https://www.way4travels.com/trip/kashmir-summer">
+                                        <img src="https://www.way4travels.com/storage/1139/01JMYH726SBY238RZC8VMKP5CB.webp"
+                                            class="outer-img" alt="dartdigitalagency">
+                                        <div class="image-badge">
+                                            <div class="d-flex gap-10">
+                                                <p class="pera"><b>₹24,499/-</b></p>
+                                                <p class="light-pera">onwards</p>
+                                            </div>
+                                        </div>
+                                        <div class="package-content">
+                                            <h4 class="area-name pb-3">
+                                                Summer Backpacking - 6 Days Kashmir Tour Package
+                                            </h4>
+                                            <div class="packages-person">
+                                                <div class="count">
+                                                     <i class="fa-regular fa-clock"></i>
+                                                    <p class="pera">5N/6D</p>
+                                                </div>
+                                                <div class="count">
+                                                   <i class="fa-regular fa-calendar"></i>
+                                                    <p class="pera">
+
+
+                                                        <span>12 Aug</span>
+                                                        ,
+                                                        <span>15 Aug</span>
+
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="price-review justify-content-between">
+                                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                                   <i class="fa-solid fa-location-dot"></i>
+                                                    <div class="name">Srinagar - Srinagar</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+                    </div>
+                </div>
+            </section>
+            <!--/ End of Packages -->

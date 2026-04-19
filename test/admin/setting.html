@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+        .loading-spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top: 4px solid #0ea5e9;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans overflow-hidden">
+    <!-- Main Content -->
+  
+            <!-- Sidebar -->
+           
+  <!-- Main Content -->
+    <div class="flex-1 md:ml-64 flex flex-col h-screen overflow-hidden">
+
+         <!-- Scrollable Main Content Area -->
+         <main class="flex-1 overflow-y-auto p-6 custom-scrollbar">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">Admin Credentials</h2>
+                    <p class="text-gray-600">View and update admin username and password</p>
+                </div>
+
+                <!-- Status Messages -->
+                <div id="statusMessage" class="hidden mb-6 p-4 rounded-lg"></div>
+
+                <!-- Admin Credentials Card -->
+                <div class="bg-white rounded-xl shadow-md p-6 mb-6 card-hover">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-semibold text-gray-800">Admin Information</h3>
+                        <button id="editBtn" class="bg-primary-500 hover:bg-primary-600 text-white py-2 px-4 rounded-lg flex items-center">
+                            <i class="fas fa-edit mr-2"></i> Edit
+                        </button>
+                    </div>
+
+                    <div id="loadingSpinner" class="loading-spinner mx-auto my-8"></div>
+
+                    <form id="adminForm" class="hidden">
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2" for="username">
+                                Username
+                            </label>
+                            <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" 
+                                id="username" type="text" placeholder="Username" required>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 text-sm font-bold mb-2" for="password">
+                                Password
+                            </label>
+                            <div class="relative">
+                                <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" 
+                                    id="password" type="password" placeholder="Password" required>
+                                <button type="button" id="togglePassword" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-600">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-end">
+                            <button id="cancelBtn" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-lg mr-4">
+                                Cancel
+                            </button>
+                            <button class="bg-primary-500 hover:bg-primary-600 text-white font-bold py-2 px-4 rounded-lg flex items-center" type="submit">
+                                <i class="fas fa-save mr-2"></i> Save Changes
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="viewMode" class="hidden">
+                        <div class="mb-4">
+                            <label class="block text-gray-500 text-sm font-bold mb-2">Username</label>
+                            <p id="usernameDisplay" class="text-gray-800 text-lg"></p>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-500 text-sm font-bold mb-2">Password</label>
+                            <div class="flex items-center">
+                                <p id="passwordDisplay" class="text-gray-800 text-lg">••••••••</p>
+                                <button type="button" id="viewPasswordBtn" class="ml-3 text-primary-500 hover:text-primary-700">
+                                    <i class="fas fa-eye mr-1"></i> Show
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info Card -->
+                <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Information</h3>
+                    <p class="text-gray-600 mb-4">This section allows you to update the admin credentials stored in Firebase Realtime Database.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        <span>Changes will be reflected immediately in the database.</span>
+                    </div>
+                </div>
+            </main>
+
+    </div>
+
+    <!-- Include the sidebar JavaScript -->
+    <script src="components/sidebar.js"></script>
+    <script src="components/header.js"></script>
+
+    <script>
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyA77UnI7njc3Lyg2P2XUjMjYpCJEGQ0BgQ",
+            authDomain: "travenzo.firebaseapp.com",
+            databaseURL: "https://travenzo-default-rtdb.firebaseio.com",
+            projectId: "travenzo",
+            storageBucket: "travenzo.appspot.com",
+            messagingSenderId: "284571894827",
+            appId: "1:284571894827:web:25457cc673c3659a97566e",
+            measurementId: "G-JERJBMZ40P"
+        };
+
+        // Initialize Firebase
+        const app = firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // DOM elements
+        const adminForm = document.getElementById('adminForm');
+        const viewMode = document.getElementById('viewMode');
+        const editBtn = document.getElementById('editBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const usernameDisplay = document.getElementById('usernameDisplay');
+        const passwordDisplay = document.getElementById('passwordDisplay');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const statusMessage = document.getElementById('statusMessage');
+        const togglePassword = document.getElementById('togglePassword');
+        const viewPasswordBtn = document.getElementById('viewPasswordBtn');
+
+        // Store the actual password for view mode
+        let actualPassword = '';
+
+        // Firebase reference
+        const adminRef = database.ref('admin');
+
+        // Function to show status message
+        function showStatus(message, isError = false) {
+            statusMessage.textContent = message;
+            statusMessage.className = isError ? 
+                'bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-6' : 
+                'bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-6';
+            statusMessage.classList.remove('hidden');
+            
+            // Auto hide after 5 seconds
+            setTimeout(() => {
+                statusMessage.classList.add('hidden');
+            }, 5000);
+        }
+
+        // Function to toggle password visibility in edit mode
+        function togglePasswordVisibility() {
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                togglePassword.innerHTML = '<i class="fas fa-eye-slash"></i>';
+            } else {
+                passwordInput.type = 'password';
+                togglePassword.innerHTML = '<i class="fas fa-eye"></i>';
+            }
+        }
+
+        // Function to toggle password visibility in view mode
+        function toggleViewPassword() {
+            if (passwordDisplay.textContent === '••••••••') {
+                passwordDisplay.textContent = actualPassword;
+                viewPasswordBtn.innerHTML = '<i class="fas fa-eye-slash mr-1"></i> Hide';
+            } else {
+                passwordDisplay.textContent = '••••••••';
+                viewPasswordBtn.innerHTML = '<i class="fas fa-eye mr-1"></i> Show';
+            }
+        }
+
+        // Function to toggle between view and edit modes
+        function toggleEditMode(isEdit) {
+            if (isEdit) {
+                viewMode.classList.add('hidden');
+                adminForm.classList.remove('hidden');
+                editBtn.classList.add('hidden');
+                
+                // Reset password visibility in edit mode
+                passwordInput.type = 'password';
+                togglePassword.innerHTML = '<i class="fas fa-eye"></i>';
+            } else {
+                adminForm.classList.add('hidden');
+                viewMode.classList.remove('hidden');
+                editBtn.classList.remove('hidden');
+                
+                // Reset password visibility in view mode
+                passwordDisplay.textContent = '••••••••';
+                viewPasswordBtn.innerHTML = '<i class="fas fa-eye mr-1"></i> Show';
+            }
+        }
+
+        // Fetch admin data from Firebase
+        function fetchAdminData() {
+            loadingSpinner.classList.remove('hidden');
+            viewMode.classList.add('hidden');
+            adminForm.classList.add('hidden');
+            
+            adminRef.once('value')
+                .then((snapshot) => {
+                    const adminData = snapshot.val();
+                    if (adminData) {
+                        // Populate form fields
+                        usernameInput.value = adminData.username || '';
+                        passwordInput.value = adminData.password || '';
+                        
+                        // Store the actual password for view mode
+                        actualPassword = adminData.password || '';
+                        
+                        // Populate view fields
+                        usernameDisplay.textContent = adminData.username || 'Not set';
+                        
+                        // Show view mode
+                        loadingSpinner.classList.add('hidden');
+                        viewMode.classList.remove('hidden');
+                        editBtn.classList.remove('hidden');
+                    } else {
+                        loadingSpinner.classList.add('hidden');
+                        showStatus('No admin data found in the database.', true);
+                    }
+                })
+                .catch((error) => {
+                    loadingSpinner.classList.add('hidden');
+                    showStatus('Error fetching admin data: ' + error.message, true);
+                    console.error('Error fetching admin data:', error);
+                });
+        }
+
+        // Update admin data in Firebase
+        function updateAdminData(username, password) {
+            adminRef.set({
+                username: username,
+                password: password
+            })
+            .then(() => {
+                showStatus('Admin credentials updated successfully!');
+                usernameDisplay.textContent = username;
+                actualPassword = password;
+                toggleEditMode(false);
+            })
+            .catch((error) => {
+                showStatus('Error updating admin data: ' + error.message, true);
+                console.error('Error updating admin data:', error);
+            });
+        }
+
+        // Event Listeners
+        editBtn.addEventListener('click', () => {
+            toggleEditMode(true);
+        });
+
+        cancelBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            toggleEditMode(false);
+        });
+
+        adminForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value.trim();
+
+            if (!username || !password) {
+                showStatus('Please fill in all fields.', true);
+                return;
+            }
+            
+            updateAdminData(username, password);
+        });
+
+        togglePassword.addEventListener('click', togglePasswordVisibility);
+        viewPasswordBtn.addEventListener('click', toggleViewPassword);
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', fetchAdminData);
+    </script>
+
+
+     <!-- Include auth check -->
+    <script src="auth-check.js"></script>
+</body>
+</html>

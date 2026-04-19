@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+        <!-- Include auth check -->
+    <script src="auth-check.js"></script>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyA77UnI7njc3Lyg2P2XUjMjYpCJEGQ0BgQ",
+            authDomain: "travenzo.firebaseapp.com",
+            projectId: "travenzo",
+            storageBucket: "travenzo.appspot.com",
+            messagingSenderId: "284571894827",
+            appId: "1:284571894827:web:25457cc673c3659a97566e",
+            measurementId: "G-JERJBMZ40P"
+        };
+
+        // Cloudinary configuration
+        const cloudName = 'dy3igpput';
+        const uploadPreset = 'travenzo_preset';
+    </script>
+    <style>
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+        .loader {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top: 4px solid #0ea5e9;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transform: translateX(200%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .notification.show {
+            transform: translateX(0);
+        }
+        .notification.success {
+            background-color: #10B981;
+        }
+        .notification.error {
+            background-color: #EF4444;
+        }
+        .notification.warning {
+            background-color: #F59E0B;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans overflow-hidden">
+    <!-- Notification System -->
+    <div id="notification" class="notification hidden"></div>
+
+    <!-- Sidebar will be inserted here by JavaScript -->
+    
+    <!-- Main Content -->
+    <div class="flex-1 md:ml-64 flex flex-col h-screen overflow-hidden">
+        <!-- Header will be inserted here by JavaScript -->
+        
+        <!-- Scrollable Main Content Area -->
+        <main class="flex-1 overflow-y-auto p-6 custom-scrollbar">
+            <!-- Welcome Banner -->
+            <div class="bg-gradient-to-r from-primary-500 to-primary-700 rounded-xl p-6 text-white mb-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Welcome back, Admin!</h2>
+                        <p class="opacity-90">Manage your volunteers here.</p>
+                    </div>
+                    <div class="mt-4 md:mt-0 flex space-x-3">
+                        <button class="px-4 py-2 bg-white text-primary-600 rounded-lg font-medium hover:bg-opacity-90 transition">
+                            <i class="fas fa-plus mr-2"></i> Add Volunteer
+                        </button>
+                        <button class="px-4 py-2 bg-white bg-opacity-20 rounded-lg font-medium hover:bg-opacity-30 transition">
+                            <i class="fas fa-cog mr-2"></i> Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Volunteer Management Section -->
+            <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                    <h3 class="text-xl font-semibold text-gray-800">Volunteer Management</h3>
+                    
+                    <div class="mt-4 md:mt-0 flex flex-col md:flex-row space-y-3 md:space-y-0 md:space-x-3 w-full md:w-auto">
+                        <div class="relative">
+                            <input type="text" id="searchInput" placeholder="Search volunteers..." 
+                                   class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent w-full">
+                            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                        </div>
+                        <select id="statusFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                            <option value="all">All Status</option>
+                            <option value="approved">Approved</option>
+                            <option value="pending">Pending</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Loader -->
+                <div id="loader" class="loader" style="display: none;"></div>
+
+                <!-- Volunteers Table -->
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200" id="volunteersTable">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Full Name</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Phone</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">City</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="volunteersTableBody" class="bg-white divide-y divide-gray-200">
+                            <!-- Data will be inserted here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex items-center justify-between mt-6">
+                    <div class="text-sm text-gray-700">
+                        Showing <span id="startItem">1</span> to <span id="endItem">5</span> of <span id="totalItems">0</span> entries
+                    </div>
+                    <div class="flex space-x-2">
+                        <button id="prevPage" class="px-3 py-1 border border-gray-300 rounded-md bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50">
+                            Previous
+                        </button>
+                        <div id="pageNumbers" class="flex space-x-1">
+                            <!-- Page numbers will be inserted here -->
+                        </div>
+                        <button id="nextPage" class="px-3 py-1 border border-gray-300 rounded-md bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50">
+                            Next
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Volunteer Details Modal -->
+    <div id="volunteerModal" class="fixed inset-0 z-50 overflow-y-auto hidden">
+        <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 transition-opacity" aria-hidden="true">
+                <div class="absolute inset-0 bg-gray-500 opacity-75"></div>
+            </div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-4xl sm:w-full">
+                <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                    <div class="sm:flex sm:items-start">
+                        <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
+                            <h3 class="text-lg leading-6 font-medium text-gray-900" id="modalTitle">Volunteer Details</h3>
+                            <div class="mt-2">
+                                <div id="modalContent" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <!-- Volunteer details will be inserted here -->
+                                </div>
+                                <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <h4 class="font-medium text-gray-900 mb-2">Additional Information</h4>
+                                        <div id="additionalInfo" class="space-y-3">
+                                            <!-- Additional info will be inserted here -->
+                                        </div>
+                                        </div>
+                                        <!-- Add this to your existing HTML (replace the documentsContainer part in the modal) -->
+                                        <div class="mt-4">
+                                            <h4 class="font-medium text-gray-900 mb-2">Documents & Images</h4>
+                                            <div class="grid grid-cols-2 md:grid-cols-3 gap-4" id="documentsContainer">
+                                                <!-- Documents and images will be inserted here -->
+                                            </div>
+                                        </div>
+                                        </div>
+                                        </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                    <button type="button" id="approveBtn" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-green-600 text-base font-medium text-white hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 sm:ml-3 sm:w-auto sm:text-sm">
+                        Approve
+                    </button>
+                    <button type="button" id="rejectBtn" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:ml-3 sm:w-auto sm:text-sm">
+                        Reject
+                    </button>
+                    <button type="button" id="closeModal" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="fixed inset-0 z-50 overflow-y-auto hidden">
+        <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 transition-opacity" aria-hidden="true">
+                <div class="absolute inset-0 bg-gray-500 opacity-75"></div>
+            </div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+                <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                    <div class="sm:flex sm:items-start">
+                        <div class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-red-100 sm:mx-0 sm:h-10 sm:w-10">
+                            <i class="fas fa-exclamation text-red-600"></i>
+                        </div>
+                        <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
+                            <h3 class="text-lg leading-6 font-medium text-gray-900" id="confirmationTitle">Delete Volunteer</h3>
+                            <div class="mt-2">
+                                <p class="text-sm text-gray-500" id="confirmationMessage">Are you sure you want to delete this volunteer? This action cannot be undone.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                    <button type="button" id="confirmActionBtn" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:ml-3 sm:w-auto sm:text-sm">
+                        Confirm
+                    </button>
+                    <button type="button" id="cancelActionBtn" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Add this before the closing </body> tag -->
+<div id="pdfViewerModal" class="fixed inset-0 z-50 bg-black bg-opacity-90 hidden">
+    <div class="absolute top-4 right-4">
+        <button onclick="closePdfViewer()" class="text-white text-2xl hover:text-gray-300">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    <div class="flex items-center justify-center h-full">
+        <iframe id="pdfViewerFrame" class="w-full h-full" style="max-width: 90vw; max-height: 90vh;"></iframe>
+    </div>
+    <div class="absolute bottom-4 left-0 right-0 text-center">
+        <a id="pdfDownloadBtn" href="#" download 
+           class="inline-block bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded mr-2">
+            <i class="fas fa-download mr-1"></i> Download PDF
+        </a>
+        <button onclick="printPdf()" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded">
+            <i class="fas fa-print mr-1"></i> Print
+        </button>
+    </div>
+</div>
+
+    <!-- Include the sidebar JavaScript -->
+    <script src="components/sidebar.js"></script>
+    <script src="components/header.js"></script>
+    
+   <script>
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const database = firebase.database();
+    const volunteersRef = database.ref('volunteers');
+
+    // Global variables
+    let allVolunteers = [];
+    let filteredVolunteers = [];
+    let currentPage = 1;
+    const itemsPerPage = 5;
+    let currentVolunteerId = null;
+    let pendingAction = null;
+
+    // DOM elements
+    const volunteersTableBody = document.getElementById('volunteersTableBody');
+    const searchInput = document.getElementById('searchInput');
+    const statusFilter = document.getElementById('statusFilter');
+    const prevPageBtn = document.getElementById('prevPage');
+    const nextPageBtn = document.getElementById('nextPage');
+    const pageNumbersContainer = document.getElementById('pageNumbers');
+    const startItemSpan = document.getElementById('startItem');
+    const endItemSpan = document.getElementById('endItem');
+    const totalItemsSpan = document.getElementById('totalItems');
+    const loader = document.getElementById('loader');
+    const volunteerModal = document.getElementById('volunteerModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalContent = document.getElementById('modalContent');
+    const additionalInfo = document.getElementById('additionalInfo');
+    const documentsContainer = document.getElementById('documentsContainer');
+    const closeModalBtn = document.getElementById('closeModal');
+    const notification = document.getElementById('notification');
+
+    // Event Listeners
+    searchInput.addEventListener('input', filterVolunteers);
+    statusFilter.addEventListener('change', filterVolunteers);
+    prevPageBtn.addEventListener('click', goToPrevPage);
+    nextPageBtn.addEventListener('click', goToNextPage);
+    closeModalBtn.addEventListener('click', () => volunteerModal.classList.add('hidden'));
+
+    // Notification system
+    function showNotification(message, type = 'success') {
+        notification.textContent = message;
+        notification.className = `notification ${type} show`;
+        
+        setTimeout(() => {
+            notification.classList.remove('show');
+        }, 3000);
+    }
+
+    // Fetch volunteers from Firebase
+    function fetchVolunteers() {
+        loader.style.display = 'block';
+        volunteersTableBody.innerHTML = '';
+        
+        volunteersRef.on('value', (snapshot) => {
+            allVolunteers = [];
+            snapshot.forEach((childSnapshot) => {
+                const volunteer = childSnapshot.val();
+                volunteer.id = childSnapshot.key;
+                allVolunteers.push(volunteer);
+            });
+            
+            filterVolunteers();
+            loader.style.display = 'none';
+        }, (error) => {
+            console.error('Error fetching volunteers:', error);
+            loader.style.display = 'none';
+            showNotification('Failed to load volunteers', 'error');
+        });
+    }
+
+    // Filter volunteers
+    function filterVolunteers() {
+        const searchTerm = searchInput.value.toLowerCase();
+        const status = statusFilter.value;
+        
+        filteredVolunteers = allVolunteers.filter(volunteer => {
+            const matchesSearch = 
+                (volunteer.fullName?.toLowerCase().includes(searchTerm) || '') ||
+                (volunteer.email?.toLowerCase().includes(searchTerm) || '') ||
+                (volunteer.phone?.toLowerCase().includes(searchTerm) || '') ||
+                (volunteer.city?.toLowerCase().includes(searchTerm) || '') ||
+                (volunteer.volunteerType?.toLowerCase().includes(searchTerm) || '');
+            
+            const matchesStatus = status === 'all' || volunteer.status === status;
+            
+            return matchesSearch && matchesStatus;
+        });
+        
+        currentPage = 1;
+        updatePagination();
+        renderVolunteers();
+    }
+
+    // Render volunteers to table
+    function renderVolunteers() {
+        volunteersTableBody.innerHTML = '';
+        
+        const startIndex = (currentPage - 1) * itemsPerPage;
+        const endIndex = Math.min(startIndex + itemsPerPage, filteredVolunteers.length);
+        const paginatedVolunteers = filteredVolunteers.slice(startIndex, endIndex);
+        
+        if (paginatedVolunteers.length === 0) {
+            volunteersTableBody.innerHTML = `
+                <tr>
+                    <td colspan="7" class="px-6 py-4 text-center text-gray-500">No volunteers found</td>
+                </tr>
+            `;
+            return;
+        }
+        
+        paginatedVolunteers.forEach(volunteer => {
+            const row = document.createElement('tr');
+            row.className = 'hover:bg-gray-50';
+            
+            let statusClass = '';
+            if (volunteer.status === 'approved') {
+                statusClass = 'bg-green-100 text-green-800';
+            } else if (volunteer.status === 'rejected') {
+                statusClass = 'bg-red-100 text-red-800';
+            } else {
+                statusClass = 'bg-yellow-100 text-yellow-800';
+            }
+            
+            row.innerHTML = `
+                <td class="px-6 py-4 whitespace-nowrap">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 h-10 w-10">
+                            <img class="h-10 w-10 rounded-full" src="https://ui-avatars.com/api/?name=${encodeURIComponent(volunteer.fullName || 'N')}&background=random" alt="${volunteer.fullName}">
+                        </div>
+                        <div class="ml-4">
+                            <div class="text-sm font-medium text-gray-900">${volunteer.fullName || 'N/A'}</div>
+                            <div class="text-sm text-gray-500">${formatDate(volunteer.dob)}</div>
+                        </div>
+                    </div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${volunteer.email || 'N/A'}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${volunteer.phone || 'N/A'}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${volunteer.city || 'N/A'}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${volunteer.volunteerType || 'N/A'}</td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${statusClass}">
+                        ${volunteer.status || 'pending'}
+                    </span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                    <button onclick="viewVolunteer('${volunteer.id}')" class="text-primary-600 hover:text-primary-900 mr-3">
+                        <i class="fas fa-eye"></i> View
+                    </button>
+                    <button onclick="showDeleteConfirmation('${volunteer.id}', '${volunteer.fullName || 'this volunteer'}')" class="text-red-600 hover:text-red-900">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </td>
+            `;
+            
+            volunteersTableBody.appendChild(row);
+        });
+    }
+
+    // View volunteer details
+    function viewVolunteer(id) {
+        currentVolunteerId = id;
+        const volunteer = allVolunteers.find(v => v.id === id);
+        
+        if (!volunteer) return;
+        
+        modalTitle.textContent = `Volunteer Details: ${volunteer.fullName || 'N/A'}`;
+        
+        modalContent.innerHTML = `
+            <div>
+                <p class="text-sm text-gray-500">Full Name</p>
+                <p class="text-gray-900 font-medium">${volunteer.fullName || 'N/A'}</p>
+            </div>
+            <div>
+                <p class="text-sm text-gray-500">Email</p>
+                <p class="text-gray-900 font-medium">${volunteer.email || 'N/A'}</p>
+            </div>
+            <div>
+                <p class="text-sm text-gray-500">Phone</p>
+                <p class="text-gray-900 font-medium">${volunteer.phone || 'N/A'}</p>
+            </div>
+            <div>
+                <p class="text-sm text-gray-500">Date of Birth</p>
+                <p class="text-gray-900 font-medium">${formatDate(volunteer.dob)}</p>
+            </div>
+            <div>
+                <p class="text-sm text-gray-500">City</p>
+                <p class="text-gray-900 font-medium">${volunteer.city || 'N/A'}</p>
+            </div>
+            <div>
+                <p class="text-sm text-gray-500">Country</p>
+                <p class="text-gray-900 font-medium">${volunteer.country || 'N/A'}</p>
+            </div>
+            <div>
+                <p class="text-sm text-gray-500">Volunteer Type</p>
+                <p class="text-gray-900 font-medium">${volunteer.volunteerType || 'N/A'}</p>
+            </div>
+            <div>
+                <p class="text-sm text-gray-500">Availability</p>
+                <p class="text-gray-900 font-medium">${volunteer.availability || 'N/A'}</p>
+            </div>
+            <div>
+                <p class="text-sm text-gray-500">Status</p>
+                <p class="text-gray-900 font-medium">${volunteer.status || 'pending'}</p>
+            </div>
+            <div>
+                <p class="text-sm text-gray-500">Created At</p>
+                <p class="text-gray-900 font-medium">${formatDateTime(volunteer.createdAt)}</p>
+            </div>
+            <div>
+                <p class="text-sm text-gray-500">Updated At</p>
+                <p class="text-gray-900 font-medium">${formatDateTime(volunteer.updatedAt)}</p>
+            </div>
+        `;
+        
+        additionalInfo.innerHTML = `
+            <div>
+                <p class="text-sm text-gray-500">Languages</p>
+                <p class="text-gray-900">${volunteer.languages || 'N/A'}</p>
+            </div>
+            <div>
+                <p class="text-sm text-gray-500">Skills</p>
+                <p class="text-gray-900">${volunteer.skills || 'N/A'}</p>
+            </div>
+            <div>
+                <p class="text-sm text-gray-500">Motivation</p>
+                <p class="text-gray-900">${volunteer.motivation || 'N/A'}</p>
+            </div>
+            <div>
+                <p class="text-sm text-gray-500">References</p>
+                <p class="text-gray-900">${volunteer.references || 'N/A'}</p>
+            </div>
+            <div>
+                <p class="text-sm text-gray-500">Terms Agreement</p>
+                <p class="text-gray-900">${volunteer.termsAgreement ? 'Yes' : 'No'}</p>
+            </div>
+        `;
+        
+        renderDocuments(volunteer.documents);
+        volunteerModal.classList.remove('hidden');
+    }
+
+    // Render documents with download-only functionality
+    function renderDocuments(documents) {
+    documentsContainer.innerHTML = '';
+    
+    if (!documents || !Array.isArray(documents) || documents.length === 0) {
+        documentsContainer.innerHTML = '<p class="text-gray-500 col-span-3">No documents uploaded</p>';
+        return;
+    }
+    
+    documents.forEach((doc, index) => {
+        const isImage = doc.type === 'image' || 
+                       doc.url.match(/\.(jpeg|jpg|gif|png|webp)$/i) !== null;
+        const isPDF = doc.type === 'pdf' || 
+                     doc.url.match(/\.(pdf)$/i) !== null;
+        
+        const docElement = document.createElement('div');
+        docElement.className = 'border rounded-lg overflow-hidden bg-gray-50 flex flex-col';
+        
+        if (isImage) {
+            const imageUrl = doc.url.replace('/upload/', '/upload/w_500,h_300,c_fill/');
+            
+            docElement.innerHTML = `
+                <img src="${imageUrl}" alt="Document ${index + 1}" 
+                     class="w-full h-40 object-cover cursor-pointer"
+                     onclick="openLightbox('${doc.url.replace('/upload/', '/upload/q_auto,f_auto/')}')">
+                <div class="p-2 text-center mt-auto">
+                    <span class="text-xs text-gray-500">Image ${index + 1}</span>
+                </div>
+            `;
+        } else if (isPDF) {
+            const docName = doc.name || `document_${index + 1}.pdf`;
+            
+            docElement.innerHTML = `
+                <div class="h-40 flex flex-col items-center justify-center bg-gray-100 p-4">
+                    <i class="fas fa-file-pdf text-5xl text-red-500 mb-2"></i>
+                    <span class="text-xs text-gray-700 text-center truncate w-full px-2">${docName}</span>
+                </div>
+                <div class="p-2 text-center mt-auto">
+                    <button onclick="downloadPdfFromCloudinary('${doc.url}', '${docName}')" 
+                            class="inline-block bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm">
+                        <i class="fas fa-download mr-1"></i> Download PDF
+                    </button>
+                </div>
+            `;
+        } else {
+            docElement.innerHTML = `
+                <div class="h-40 flex flex-col items-center justify-center bg-gray-100 p-4">
+                    <i class="fas fa-file-alt text-5xl text-gray-400 mb-2"></i>
+                    <span class="text-xs text-gray-700 text-center truncate w-full">${doc.name || 'Document ' + (index + 1)}</span>
+                </div>
+                <div class="p-2 text-center mt-auto">
+                    <a href="${doc.url}" target="_blank" download 
+                       class="inline-block bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm">
+                        <i class="fas fa-download mr-1"></i> Download
+                    </a>
+                </div>
+            `;
+        }
+        
+        documentsContainer.appendChild(docElement);
+    });
+}
+
+function downloadPdfFromCloudinary(cloudinaryUrl, fileName) {
+    // Show loading state
+    const notification = document.getElementById('notification');
+    notification.textContent = 'Preparing download...';
+    notification.className = 'notification show';
+    
+    try {
+        // Check if it's already a direct PDF URL
+        if (cloudinaryUrl.includes('.pdf')) {
+            // Create a temporary anchor tag to trigger download
+            const link = document.createElement('a');
+            link.href = cloudinaryUrl;
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        } else {
+            // For Cloudinary URLs that don't end with .pdf
+            // Extract public ID
+            const publicId = extractPublicIdFromCloudinaryUrl(cloudinaryUrl);
+            if (!publicId) throw new Error('Invalid Cloudinary URL');
+            
+            // Construct the download URL
+            const downloadUrl = `https://res.cloudinary.com/${cloudName}/raw/upload/${publicId}`;
+            
+            // Create a temporary anchor tag to trigger download
+            const link = document.createElement('a');
+            link.href = downloadUrl;
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+        
+        // Show success notification
+        notification.textContent = 'Download started!';
+        notification.className = 'notification success show';
+    } catch (error) {
+        console.error('Download error:', error);
+        notification.textContent = 'Failed to download PDF';
+        notification.className = 'notification error show';
+    }
+    
+    // Hide notification after 3 seconds
+    setTimeout(() => {
+        notification.classList.remove('show');
+    }, 3000);
+}
+
+    // Generate proper Cloudinary PDF URL for download
+    function getCloudinaryPdfUrl(cloudinaryUrl) {
+        if (cloudinaryUrl.includes('.pdf')) {
+            return cloudinaryUrl;
+        }
+        
+        const publicId = extractPublicIdFromCloudinaryUrl(cloudinaryUrl);
+        if (!publicId) return cloudinaryUrl;
+        
+        return `https://res.cloudinary.com/${cloudName}/image/upload/fl_attachment/${publicId}`;
+    }
+
+    // Extract public ID from Cloudinary URL
+    function extractPublicIdFromCloudinaryUrl(url) {
+    // This regex extracts the public ID from Cloudinary URL
+    const matches = url.match(/upload\/(?:v\d+\/)?([^\.]+)/);
+    return matches ? matches[1] : null;
+}
+
+    // Lightbox for images
+    function openLightbox(imageUrl) {
+        const lightbox = document.createElement('div');
+        lightbox.className = 'fixed inset-0 z-50 bg-black bg-opacity-90 flex items-center justify-center';
+        lightbox.innerHTML = `
+            <div class="relative max-w-4xl w-full p-4">
+                <button onclick="this.parentElement.parentElement.remove()" 
+                        class="absolute -top-12 right-0 text-white hover:text-gray-300 text-2xl">
+                    <i class="fas fa-times"></i>
+                </button>
+                <img src="${imageUrl}" class="max-h-screen max-w-full mx-auto" style="max-height: 90vh;">
+            </div>
+        `;
+        document.body.appendChild(lightbox);
+    }
+
+    // Format date
+    function formatDate(dateString) {
+        if (!dateString) return 'N/A';
+        const date = new Date(dateString);
+        return date.toLocaleDateString();
+    }
+
+    // Format date and time
+    function formatDateTime(dateTimeString) {
+        if (!dateTimeString) return 'N/A';
+        const date = new Date(dateTimeString);
+        return date.toLocaleString();
+    }
+
+    // Pagination functions
+    function updatePagination() {
+        const totalPages = Math.ceil(filteredVolunteers.length / itemsPerPage);
+        const startItem = (currentPage - 1) * itemsPerPage + 1;
+        const endItem = Math.min(currentPage * itemsPerPage, filteredVolunteers.length);
+        
+        startItemSpan.textContent = startItem;
+        endItemSpan.textContent = endItem;
+        totalItemsSpan.textContent = filteredVolunteers.length;
+        
+        pageNumbersContainer.innerHTML = '';
+        
+        for (let i = 1; i <= totalPages; i++) {
+            const pageBtn = document.createElement('button');
+            pageBtn.className = `px-3 py-1 border rounded-md ${currentPage === i ? 'bg-primary-500 text-white border-primary-500' : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'}`;
+            pageBtn.textContent = i;
+            pageBtn.addEventListener('click', () => {
+                currentPage = i;
+                renderVolunteers();
+                updatePagination();
+            });
+            pageNumbersContainer.appendChild(pageBtn);
+        }
+        
+        prevPageBtn.disabled = currentPage === 1;
+        nextPageBtn.disabled = currentPage === totalPages;
+    }
+
+    function goToPrevPage() {
+        if (currentPage > 1) {
+            currentPage--;
+            renderVolunteers();
+            updatePagination();
+        }
+    }
+
+    function goToNextPage() {
+        const totalPages = Math.ceil(filteredVolunteers.length / itemsPerPage);
+        if (currentPage < totalPages) {
+            currentPage++;
+            renderVolunteers();
+            updatePagination();
+        }
+    }
+
+    // Initialize the app
+    document.addEventListener('DOMContentLoaded', () => {
+        fetchVolunteers();
+    });
+
+    // Make functions available globally
+    window.viewVolunteer = viewVolunteer;
+    window.openLightbox = openLightbox;
+</script>
+</body>
+</html>

@@ -1,0 +1,380 @@
+
+<style>
+/* Profile Dropdown Styles */
+#profileDropdown {
+    position: absolute;
+    right: 20px;
+    top: 100%;
+    border: 1px solid rgba(0,0,0,0.1);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    z-index: 1000;
+    display: none;
+}
+
+#profileDropdown a {
+    transition: all 0.2s ease;
+    display: block;
+    padding: 8px 16px;
+    text-decoration: none;
+}
+
+#profileDropdown a:hover {
+    background-color: rgba(76, 175, 173, 0.1);
+    color: #4CAFAD;
+}
+
+#profileDropdown .border-t {
+    border-color: rgba(0,0,0,0.05);
+}
+
+/* Animation for dropdown */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#profileDropdown.show {
+    display: block;
+    animation: fadeIn 0.2s ease-out;
+}
+
+/* Profile button container */
+.profile-container {
+    position: relative;
+}
+
+/* Login button styles */
+.login-container {
+    display: flex;
+    align-items: center;
+}
+</style>
+
+<header class="header-area-three">
+    <div class="main-header">
+        <!-- Header Top -->
+        <div class="header-top">
+            <div class="container" style="max-width: 1406px;">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="top-menu-wrapper d-flex align-items-center justify-content-between">
+                            <!-- Top Left Side -->
+                            <!-- Logo-->
+                            <div class="logo d-flex align-items-center w-8 h-8">
+                                <a href="/"><img src="./images/logo (1).png" alt="logo" class="changeLogo"></a>
+
+                                <!-- search box -->
+                                <div class="search-box search-bar d-none d-lg-block px-3">
+                                    <h1>Traven<span style="color: #4CAFAD;">zo</span> </h1>
+                                </div>
+                            </div>
+                            <div class="header-right-three pl-15 d-none d-lg-flex">
+                                <div class="main-menu">
+                                    <ul class="listing">
+                                        <li class="single-list">
+                                            <a href="index.html" class="single main ">
+                                                <img src="./images/paper-plane.png" alt="christmas-cap"
+                                                    style="height:15px;position:absolute;top:17px;left:-10px;z-index:2;transform:scaleX(-1);">Home</a>
+                                        </li>
+                                        <li class="single-list">
+                                            <a href="about.html" class="single main ">About Us</a>
+                                        </li>
+                                        <li class="single-list">
+                                            <a href="blog.html" class="single main ">Blog</a>
+                                        </li>
+                                        <li class="single-list">
+                                            <a href="contact.html" class="single main ">Contact Us</a>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="divider gradient-divider"></div>
+                                <div class="top-header-right">
+                                    <div class="contact-section">
+                                        <div>
+                                            <img src="./images/phone-call.png" alt="" height="40px" width="40px">
+                                        </div>
+                                        <div class="info">
+                                            <p class="pera">Call Anytime</p>
+                                            <h4 class="title">
+                                                <a href="tel:+919582894295">+91 94391 80715</a>
+                                            </h4>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="divider gradient-divider"></div>
+                                <div class="top-header-right">
+                                    <div class="booking-section flex ">
+                                        <style>
+                                            .bookingui:hover {
+                                                color: #4CAFAD !important;
+                                                border: 2px solid #4CAFAD;
+                                                background-color: white !important;
+                                            }
+                                            .bookingui a:hover {
+                                                color: #4CAFAD !important;
+                                            }
+                                        </style>
+                                        <div class="info">
+                                            <h4 class="title text-sm py-2 px-4 bookingui"
+                                                style="font-size:20px; border-radius: 30px; background-color: #4CAFAD; color: white;">
+                                                <a href="booking.html" class="text-sm">Booking</a>
+                                            </h4>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="divider gradient-divider"></div>
+
+                               <!-- User Authentication Section -->
+    <!-- User Authentication Section -->
+    <div class="top-header-right" id="authSection">
+        <div class="contact-section">
+            <!-- This div will contain either login button or profile icon with dropdown -->
+            <div id="authContent">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+                                <!-- Wishlist Button -->
+                                <button
+                                    class="flex items-center justify-center w-16 h-16 bg-white text-gray-500 hover:text-red-500 transition-all duration-300 focus:outline-none border-0 rounded-full"
+                                    aria-label="Add to Wishlist">
+                                    <span class="relative inline-block">
+                                        <i class="fa-regular fa-heart !text-6xl relative"
+                                            style="font-size: 1.9rem;"></i>
+                                        <span id="wishlistCount"
+                                            style="height: 20px; width: 20px; background-color: black; border-radius: 50%; position: absolute; top: 20px; right: 1px; color: white; font-size: 12px; font-weight: bold; display: flex; justify-content: center; align-items: center;">0</span>
+                                    </span>
+                                </button>
+                            </div>
+
+                            <!-- Mobile Device Seach & Theme Mode -->
+                            <div class="search-header-position d-block d-lg-none">
+                                <div class="d-flex gap-15">
+                                    <div class="search-bar">
+                                        <a href="#" class="rounded-btn">
+                                            <i class="ri-search-line"></i>
+                                        </a>
+                                    </div>
+                                    <!-- Theme Mode -->
+                                    <button class="tour-type-button" data-bs-toggle="offcanvas" href="#tourType"
+                                        role="button" aria-controls="tourType">
+                                        <i class="ri-layout-grid-fill"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Header Bottom -->
+        <div class="header-bottom header-sticky">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="menu-wrapper">
+                            <!-- Main-menu for desktop -->
+                            <div class="main-menu d-none d-lg-block">
+                                <nav>
+                                    <div class="d-flex justify-content-center align-items-center">
+                                        <ul class="listing" id="navigation">
+                                            <style>
+                                                .submenu {
+                                                    padding-left: 14px !important;
+                                                }
+                                                .single-list a:hover {
+                                                    color: #4CAFAD !important;
+                                                }
+                                                .single-list a {
+                                                    color: black !important;
+                                                }
+                                                .single-list .main:hover {
+                                                    color: #4CAFAD !important;
+                                                }
+                                                .submenu li a:hover {
+                                                    color: #4CAFAD !important;
+                                                }
+                                            </style>
+                                            <li class="single-list">
+                                                <span class="single main ">International Packages
+                                                    <i class="fa-solid fa-angle-down"></i>
+                                                </span>
+                                                <ul class="submenu">
+                                                    <li class="single-list" id="internationaltrip"></li>
+                                                </ul>
+                                            </li>
+                                            <li class="single-list">
+                                                <span class="single main ">India Packages
+                                                    <i class="fa-solid fa-angle-down"></i>
+                                                </span>
+                                                <ul class="submenu">
+                                                    <li class="single-list" id="indiantrip"></li>
+                                                </ul>
+                                            </li>
+                                            <li class="single-list">
+                                                <a href="weekend.html" class="single main ">Weekend Trips</a>
+                                            </li>
+                                            <li class="single-list">
+                                                <a href="influencer.html" class="single main">Influencer</a>
+                                            </li>
+                                            <li class="single-list">
+                                                <a href="volunteer.html" class="single main">Volunteer</a>
+                                            </li>
+                                            <li class="single-list">
+                                                <a href="hotels.html" class="single main">Hotels & Cabs Directory</a>
+                                            </li>
+                                            <li class="single-list">
+                                                <a href="odisha.html" class="single main">Odisha Travel</a>
+                                            </li>
+                                            <li class="single-list">
+                                                <a href="festival.html" class="single main">Festivals</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </nav>
+                            </div>
+                        </div>
+                        <!-- Mobile Menu -->
+                        <div class="div">
+                            <div class="mobile_menu d-block d-lg-none"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Profile Dropdown Menu (hidden by default) -->
+<div id="profileDropdown" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg z-50" style="display: none;">
+    <div class="py-1">
+        <a href="account.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-600">My Profile</a>
+        <a href="bookings.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-600">My Bookings</a>
+        <a href="wishlist.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-600">Wishlist</a>
+        <div class="border-t border-gray-200"></div>
+        <a href="#" id="logoutButton" class="block px-4 py-2 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-600">Logout</a>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const sessionId = getCookie('sessionId');
+    const authContent = document.getElementById('authContent');
+    const profileDropdown = document.getElementById('profileDropdown');
+    
+    // Always show either login button or profile icon
+    if (sessionId) {
+        // Check session in Firebase
+        firebase.database().ref('activeSessions/' + sessionId).once('value')
+            .then((snapshot) => {
+                const sessionData = snapshot.val();
+                if (sessionData) {
+                    // User is logged in - show profile icon with dropdown
+                    authContent.innerHTML = `
+                        <div class="profile-container">
+                            <button id="profileButton" class="flex items-center justify-center w-16 h-16 bg-white text-gray-500 hover:text-blue-500 transition-all duration-300 focus:outline-none border-0 rounded-full" aria-label="Profile" aria-expanded="false">
+                                <span class="relative inline-block">
+                                    <i class="fa-regular fa-circle-user !text-6xl relative" style="font-size: 1.9rem;"></i>
+                                    <span style="height: 20px; width: 20px; background-color: red; border-radius: 50%; position: absolute; top: 20px; right: 1px; color: white; font-size: 12px; font-weight: bold; display: flex; justify-content: center; align-items: center;">3</span>
+                                </span>
+                            </button>
+                        </div>
+                    `;
+                    
+                    // Setup profile dropdown functionality
+                    setupProfileDropdown();
+                    
+                    // Update last active time
+                    firebase.database().ref('activeSessions/' + sessionId + '/lastActive')
+                        .set(firebase.database.ServerValue.TIMESTAMP);
+                } else {
+                    // Invalid session - show login button
+                    showLoginButton();
+                    deleteCookie('sessionId');
+                }
+            })
+            .catch(() => {
+                showLoginButton();
+                deleteCookie('sessionId');
+            });
+    } else {
+        // No session - show login button by default
+        showLoginButton();
+    }
+    
+    function showLoginButton() {
+        authContent.innerHTML = `
+            <div class="login-container">
+                <a href="login.html" class="flex items-center justify-center w-16 h-16 bg-white text-gray-500 hover:text-blue-500 transition-all duration-300 focus:outline-none border-0 rounded-full" aria-label="Login">
+                    <i class="fa-solid fa-right-to-bracket !text-6xl" style="font-size: 1.9rem;"></i>
+                </a>
+                <div class="info ml-2">
+                    <h4 class="title">
+                        <a href="login.html">Login</a>
+                    </h4>
+                </div>
+            </div>
+        `;
+    }
+    
+    // Rest of your setupProfileDropdown() and helper functions remain the same
+    function setupProfileDropdown() {
+        const profileButton = document.getElementById('profileButton');
+        const dropdown = document.getElementById('profileDropdown');
+        const logoutButton = document.getElementById('logoutButton');
+        
+        if (profileButton && dropdown) {
+            profileButton.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const isExpanded = this.getAttribute('aria-expanded') === 'true';
+                this.setAttribute('aria-expanded', !isExpanded);
+                if (isExpanded) {
+                    dropdown.style.display = 'none';
+                } else {
+                    dropdown.style.display = 'block';
+                    dropdown.style.animation = 'fadeIn 0.2s ease-out';
+                }
+            });
+            
+            document.addEventListener('click', function(e) {
+                if (!dropdown.contains(e.target) && e.target !== profileButton) {
+                    dropdown.style.display = 'none';
+                    if (profileButton) {
+                        profileButton.setAttribute('aria-expanded', 'false');
+                    }
+                }
+            });
+            
+            if (logoutButton) {
+                logoutButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    firebase.database().ref('activeSessions/' + sessionId).remove()
+                        .then(() => {
+                            deleteCookie('sessionId');
+                            window.location.href = 'index.html';
+                        });
+                });
+            }
+        }
+    }
+});
+
+// Helper functions remain the same
+function getCookie(name) {
+    const nameEQ = name + "=";
+    const ca = document.cookie.split(';');
+    for(let i=0; i < ca.length; i++) {
+        let c = ca[i];
+        while (c.charAt(0) === ' ') c = c.substring(1);
+        if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length);
+    }
+    return null;
+}
+
+function deleteCookie(name) {
+    document.cookie = name + '=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
+}
+</script>

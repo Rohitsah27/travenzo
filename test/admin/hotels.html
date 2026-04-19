@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+    <!-- Include auth check -->
+    <script src="auth-check.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans overflow-hidden">
+    <!-- Sidebar will be inserted here by JavaScript -->
+    
+    <!-- Main Content -->
+    <div class="flex-1 md:ml-64 flex flex-col h-screen overflow-hidden">
+        <!-- Scrollable Main Content Area -->
+        <main class="flex-1 overflow-y-auto p-6 custom-scrollbar">
+            <!-- Welcome Banner -->
+            <div class="bg-gradient-to-r from-primary-500 to-primary-700 rounded-xl p-6 text-white mb-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Welcome back, Sarah!</h2>
+                        <p class="opacity-90">Here's what's happening with your hotels today.</p>
+                    </div>
+                    <div class="mt-4 md:mt-0 flex space-x-3">
+                        <button id="addHotelBtn" class="px-4 py-2 bg-white text-primary-600 rounded-lg font-medium hover:bg-opacity-90 transition">
+                            <i class="fas fa-plus mr-2"></i> Add Hotel
+                        </button>
+                        <button class="px-4 py-2 bg-white bg-opacity-20 rounded-lg font-medium hover:bg-opacity-30 transition">
+                            <i class="fas fa-cog mr-2"></i> Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hotel Management Section -->
+            <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                    <h2 class="text-xl font-bold mb-4 md:mb-0">Hotel Management</h2>
+                    <div class="w-full md:w-auto flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-2">
+                        <div class="relative">
+                            <input type="text" id="searchHotels" placeholder="Search hotels..." class="pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent w-full">
+                            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                        </div>
+                        <select id="filterRating" class="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                            <option value="">All Ratings</option>
+                            <option value="1">1 Star</option>
+                            <option value="2">2 Stars</option>
+                            <option value="3">3 Stars</option>
+                            <option value="4">4 Stars</option>
+                            <option value="5">5 Stars</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Loader -->
+                <div id="loader" class="flex justify-center items-center py-8 hidden">
+                    <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary-500"></div>
+                </div>
+
+                <!-- Hotels Table -->
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Hotel</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Location</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Rating</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Check-in/out</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hotelsTableBody" class="bg-white divide-y divide-gray-200">
+                            <!-- Hotels will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex items-center justify-between mt-4">
+                    <div class="text-sm text-gray-500">
+                        Showing <span id="currentPageStart">1</span> to <span id="currentPageEnd">5</span> of <span id="totalHotels">0</span> hotels
+                    </div>
+                    <div class="flex space-x-2">
+                        <button id="prevPage" class="px-3 py-1 border rounded-md bg-gray-50 text-gray-700 disabled:opacity-50" disabled>
+                            Previous
+                        </button>
+                        <div id="pageNumbers" class="flex space-x-1">
+                            <!-- Page numbers will be added here -->
+                        </div>
+                        <button id="nextPage" class="px-3 py-1 border rounded-md bg-gray-50 text-gray-700 disabled:opacity-50" disabled>
+                            Next
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hotel Modal -->
+            <div id="hotelModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+                <div class="bg-white rounded-xl p-6 w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold" id="modalTitle">Add New Hotel</h3>
+                        <button id="closeModal" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <form id="hotelForm" class="space-y-4">
+                        <input type="hidden" id="hotelId">
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="hotelName" class="block text-sm font-medium text-gray-700">Hotel Name *</label>
+                                <input type="text" id="hotelName" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary-500 focus:border-primary-500">
+                            </div>
+                            
+                            
+                            <div>
+                                <label for="starRating" class="block text-sm font-medium text-gray-700">Star Rating *</label>
+                                <select id="starRating" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary-500 focus:border-primary-500">
+                                    <option value="">Select Rating</option>
+                                    <option value="1">1 Star</option>
+                                    <option value="2">2 Stars</option>
+                                    <option value="3">3 Stars</option>
+                                    <option value="4">4 Stars</option>
+                                    <option value="5">5 Stars</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="checkInTime" class="block text-sm font-medium text-gray-700">Check-in Time *</label>
+                                <input type="time" id="checkInTime" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary-500 focus:border-primary-500">
+                            </div>
+                            
+                            <div>
+                                <label for="checkOutTime" class="block text-sm font-medium text-gray-700">Check-out Time *</label>
+                                <input type="time" id="checkOutTime" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary-500 focus:border-primary-500">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Location *</label>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                                <div>
+                                    <label for="state" class="block text-sm font-medium text-gray-700">State / Union Territory *</label>
+                                    <select id="state" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary-500 focus:border-primary-500">
+                                        <option value="">Select State / UT</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="city" class="block text-sm font-medium text-gray-700">City *</label>
+                                    <select id="city" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary-500 focus:border-primary-500">
+                                        <option value="">Select City</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="hotelDescription" class="block text-sm font-medium text-gray-700">Hotel Description *</label>
+                            <textarea id="hotelDescription" rows="3" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary-500 focus:border-primary-500"></textarea>
+                        </div>
+
+                         <div>
+                            <label for="hotelprice" class="block text-sm font-medium text-gray-700">Hotel Price *</label>
+                            <input type="number" id="hotelprice" rows="3" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary-500 focus:border-primary-500">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Amenities</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 mt-2">
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="amenityWifi" class="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded">
+                                    <label for="amenityWifi" class="ml-2 block text-sm text-gray-700">Free WiFi</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="amenityParking" class="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded">
+                                    <label for="amenityParking" class="ml-2 block text-sm text-gray-700">Parking</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="amenityRestaurant" class="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded">
+                                    <label for="amenityRestaurant" class="ml-2 block text-sm text-gray-700">Restaurant/Bar</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="amenityPool" class="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded">
+                                    <label for="amenityPool" class="ml-2 block text-sm text-gray-700">Swimming Pool</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="amenityGym" class="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded">
+                                    <label for="amenityGym" class="ml-2 block text-sm text-gray-700">Gym/Fitness Center</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="amenitySpa" class="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded">
+                                    <label for="amenitySpa" class="ml-2 block text-sm text-gray-700">Spa & Wellness</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="amenityBusiness" class="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded">
+                                    <label for="amenityBusiness" class="ml-2 block text-sm text-gray-700">Business Center</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="amenityShuttle" class="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded">
+                                    <label for="amenityShuttle" class="ml-2 block text-sm text-gray-700">Airport Shuttle</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="amenityReception" class="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded">
+                                    <label for="amenityReception" class="ml-2 block text-sm text-gray-700">24x7 Reception</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="amenityLaundry" class="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded">
+                                    <label for="amenityLaundry" class="ml-2 block text-sm text-gray-700">Laundry Service</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="amenityPet" class="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded">
+                                    <label for="amenityPet" class="ml-2 block text-sm text-gray-700">Pet Friendly</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="amenityWheelchair" class="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded">
+                                    <label for="amenityWheelchair" class="ml-2 block text-sm text-gray-700">Wheelchair Access</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Room Types</label>
+                            <div id="roomTypesContainer" class="space-y-4 mt-2">
+                                <!-- Room types will be added here -->
+                            </div>
+                            <button type="button" id="addRoomType" class="mt-2 inline-flex items-center px-3 py-1 border border-transparent text-sm leading-4 font-medium rounded-md text-primary-700 bg-primary-100 hover:bg-primary-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500">
+                                <i class="fas fa-plus mr-1"></i> Add Room Type
+                            </button>
+                        </div>
+                        
+                        <div>
+                            <label for="hotelImage" class="block text-sm font-medium text-gray-700">Hotel Image</label>
+                            <div class="mt-1 flex items-center">
+                                <input type="file" id="hotelImage" accept="image/*" class="hidden">
+                                <label for="hotelImage" class="cursor-pointer inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500">
+                                    <i class="fas fa-upload mr-2"></i> Upload Image
+                                </label>
+                                <span id="imageFileName" class="ml-2 text-sm text-gray-500">No file chosen</span>
+                            </div>
+                            <div id="imagePreview" class="mt-2 hidden">
+                                <img id="previewImage" src="#" alt="Preview" class="h-32 rounded-md">
+                            </div>
+                            <div id="existingImage" class="mt-2 hidden">
+                                <p class="text-sm text-gray-500">Current Image:</p>
+                                <img id="currentImage" src="#" alt="Current Image" class="h-32 rounded-md">
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-end space-x-3 pt-4">
+                            <button type="button" id="cancelHotel" class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500">
+                                Cancel
+                            </button>
+                            <button type="submit" id="saveHotel" class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500">
+                                Save Hotel
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Confirmation Modal -->
+            <div id="confirmModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+                <div class="bg-white rounded-xl p-6 w-full max-w-md">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold">Confirm Deletion</h3>
+                        <button id="closeConfirmModal" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <p class="mb-6">Are you sure you want to delete this hotel? This action cannot be undone.</p>
+                    <div class="flex justify-end space-x-3">
+                        <button id="cancelDelete" class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500">
+                            Cancel
+                        </button>
+                        <button id="confirmDelete" class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
+                            Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Include the sidebar JavaScript -->
+    <script src="components/sidebar.js"></script>
+    <script src="components/header.js"></script>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+    <!-- Leaflet for maps -->
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+
+    <!-- Font Awesome for icons -->
+    <script src="https://kit.fontawesome.com/your-code.js" crossorigin="anonymous"></script>
+    
+    <!-- Dashboard JavaScript -->
+    <script>
+        // ===========================
+        // Firebase + Cloudinary Config
+        // ===========================
+        const firebaseConfig = {
+            apiKey: "AIzaSyA77UnI7njc3Lyg2P2XUjMjYpCJEGQ0BgQ",
+            authDomain: "travenzo.firebaseapp.com",
+            projectId: "travenzo",
+            storageBucket: "travenzo.appspot.com",
+            messagingSenderId: "284571894827",
+            appId: "1:284571894827:web:25457cc673c3659a97566e",
+            measurementId: "G-JERJBMZ40P",
+            databaseURL: "https://travenzo-default-rtdb.firebaseio.com"
+        };
+
+        // Cloudinary configuration
+        const cloudName = 'dy3igpput';
+        const uploadPreset = 'travenzo_preset';
+
+        // Initialize Firebase (v9 compat)
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+        const hotelsRef = database.ref('hotels');
+
+        // ===========================
+        // Static State → City Data
+        // ===========================
+        const stateCityData = {
+            "Andhra Pradesh": ["Hyderabad", "Visakhapatnam", "Vijayawada", "Guntur", "Tirupati", "Kadapa", "Anantapur", "Eluru", "Srikakulam"],
+            "Arunachal Pradesh": ["Itanagar", "Pasighat", "Tawang"],
+            "Assam": ["Guwahati", "Dibrugarh", "Tezpur", "Silchar", "Sivasagar"],
+            "Bihar": ["Patna", "Gaya", "Darbhanga", "Bhagalpur", "Bihar Sharif", "Bodh Gaya", "Muzaffarpur"],
+            "Chhattisgarh": ["Raipur", "Bilaspur", "Durg", "Bhilai", "Ambikapur", "Rajnandgaon"],
+            "Goa": ["Panaji", "Madgaon", "Vasco-da-Gama", "Mapusa", "Margao"],
+            "Gujarat": ["Ahmedabad", "Surat", "Rajkot", "Vadodara", "Bhuj", "Bhavnagar", "Junagadh", "Gandhinagar"],
+            "Haryana": ["Chandigarh", "Faridabad", "Gurgaon", "Hisar", "Panipat", "Sonipat"],
+            "Himachal Pradesh": ["Shimla", "Dharamshala", "Mandi", "Kullu", "Chamba", "Una", "Bilaspur"],
+            "Jharkhand": ["Ranchi", "Jamshedpur", "Bokaro", "Dhanbad", "Hazaribagh", "Deoghar"],
+            "Karnataka": ["Bengaluru", "Mysore", "Mangalore", "Hubli-Dharwad", "Belgaum", "Davangere"],
+            "Kerala": ["Thiruvananthapuram", "Kochi", "Kozhikode", "Thrissur", "Malappuram", "Kollam", "Kannur"],
+            "Madhya Pradesh": ["Bhopal", "Indore", "Gwalior", "Jabalpur", "Ujjain", "Sagar"],
+            "Maharashtra": ["Mumbai", "Pune", "Nagpur", "Nashik", "Aurangabad", "Solapur"],
+            "Manipur": ["Imphal", "Bishnupur", "Ukhrul", "Tamenglong", "Chandel"],
+            "Meghalaya": ["Shillong", "Cherrapunji", "Tura", "Jowai", "Baghmara"],
+            "Mizoram": ["Aizawl", "Lunglei", "Serchhip", "Champhai", "Mamit"],
+            "Nagaland": ["Kohima", "Mokokchung", "Zunheboto", "Tuensang", "Phek"],
+            "Odisha": ["Bhubaneswar", "Cuttack", "Rourkela", "Brahmapur", "Puri", "Sambalpur"],
+            "Punjab": ["Chandigarh", "Amritsar", "Jalandhar", "Ludhiana", "Patiala"],
+            "Rajasthan": ["Jaipur", "Jodhpur", "Udaipur", "Bikaner", "Ajmer"],
+            "Sikkim": ["Gangtok", "Namchi", "Mangan", "Gyalshing"],
+            "Tamil Nadu": ["Chennai", "Coimbatore", "Madurai", "Tiruchirappalli", "Erode", "Vellore"],
+            "Telangana": ["Hyderabad", "Warangal", "Nizamabad", "Karimnagar", "Khammam"],
+            "Tripura": ["Agartala", "Amarpur", "Kumarghat", "Udaipur", "Gakulnagar"],
+            "Uttar Pradesh": ["Lucknow", "Kanpur", "Varanasi", "Agra", "Allahabad", "Noida"],
+            "Uttarakhand": ["Dehradun", "Haridwar", "Rishikesh", "Roorkee", "Haldwani"],
+            "West Bengal": ["Kolkata", "Asansol", "Siliguri", "Howrah", "Durgapur", "Darjeeling"],
+            "Andaman and Nicobar Islands": ["Port Blair"],
+            "Chandigarh": ["Chandigarh"],
+            "Dadra and Nagar Haveli and Daman and Diu": ["Daman", "Diu", "Silvassa"],
+            "NCT of Delhi": ["New Delhi", "Delhi"],
+            "Jammu and Kashmir": ["Srinagar", "Jammu", "Anantnag", "Baramula", "Rajouri"],
+            "Ladakh": ["Leh", "Kargil"],
+            "Lakshadweep": ["Kavaratti"],
+            "Puducherry": ["Puducherry", "Auroville"]
+        };
+
+        // Map amenity label → checkbox id in DOM
+        const AMENITY_ID_BY_LABEL = {
+            "Free WiFi": "amenityWifi",
+            "Parking": "amenityParking",
+            "Restaurant/Bar": "amenityRestaurant",
+            "Swimming Pool": "amenityPool",
+            "Gym/Fitness Center": "amenityGym",
+            "Spa & Wellness": "amenitySpa",
+            "Business Center": "amenityBusiness",
+            "Airport Shuttle": "amenityShuttle",
+            "24x7 Reception": "amenityReception",
+            "Laundry Service": "amenityLaundry",
+            "Pet Friendly": "amenityPet",
+            "Wheelchair Access": "amenityWheelchair",
+        };
+
+        // ===========================
+        // DOM Elements
+        // ===========================
+        const hotelsTableBody = document.getElementById('hotelsTableBody');
+        const addHotelBtn = document.getElementById('addHotelBtn');
+        const hotelModal = document.getElementById('hotelModal');
+        const hotelForm = document.getElementById('hotelForm');
+        const closeModal = document.getElementById('closeModal');
+        const cancelHotel = document.getElementById('cancelHotel');
+        const saveHotelBtn = document.getElementById('saveHotel');
+        const confirmModal = document.getElementById('confirmModal');
+        const closeConfirmModal = document.getElementById('closeConfirmModal');
+        const cancelDelete = document.getElementById('cancelDelete');
+        const confirmDelete = document.getElementById('confirmDelete');
+        const loader = document.getElementById('loader');
+        const searchHotels = document.getElementById('searchHotels');
+        const filterRating = document.getElementById('filterRating');
+        const prevPage = document.getElementById('prevPage');
+        const nextPage = document.getElementById('nextPage');
+        const pageNumbers = document.getElementById('pageNumbers');
+        const currentPageStart = document.getElementById('currentPageStart');
+        const currentPageEnd = document.getElementById('currentPageEnd');
+        const totalHotels = document.getElementById('totalHotels');
+        const addRoomType = document.getElementById('addRoomType');
+
+        // ===========================
+        // State
+        // ===========================
+        let currentPage = 1;
+        const hotelsPerPage = 5;
+        let allHotels = [];
+        let filteredHotels = [];
+        let hotelToDelete = null;
+
+        // ===========================
+        // Helpers: UI
+        // ===========================
+        function showLoader() { loader.classList.remove('hidden'); }
+        function hideLoader() { loader.classList.add('hidden'); }
+
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `fixed top-4 right-4 px-6 py-3 rounded-md shadow-md text-white z-[9999] ${type === 'success' ? 'bg-green-500' : 'bg-red-500'}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+
+        // ===========================
+        // Location Dropdowns
+        // ===========================
+        function initLocationDropdowns(stateValue = '', cityValue = '') {
+            const stateSelect = document.getElementById("state");
+            const citySelect = document.getElementById("city");
+
+            // Reset options
+            stateSelect.innerHTML = '<option value="">Select State / UT</option>';
+            citySelect.innerHTML = '<option value="">Select City</option>';
+
+            // Populate states
+            Object.keys(stateCityData).forEach(state => {
+                const opt = document.createElement("option");
+                opt.value = state;
+                opt.textContent = state;
+                stateSelect.appendChild(opt);
+            });
+
+            // On change: populate cities
+            stateSelect.onchange = function () {
+                citySelect.innerHTML = '<option value="">Select City</option>';
+                (stateCityData[this.value] || []).forEach(city => {
+                    const opt = document.createElement("option");
+                    opt.value = city;
+                    opt.textContent = city;
+                    citySelect.appendChild(opt);
+                });
+            };
+
+            // If editing: set state + trigger change to set cities, then set city
+            if (stateValue) {
+                stateSelect.value = stateValue;
+                stateSelect.dispatchEvent(new Event('change'));
+                if (cityValue) {
+                    citySelect.value = cityValue;
+                }
+            }
+        }
+
+        // ===========================
+        // Pagination
+        // ===========================
+        function updatePagination() {
+            const total = filteredHotels.length;
+            totalHotels.textContent = String(total);
+
+            const totalPages = Math.max(1, Math.ceil(total / hotelsPerPage));
+            if (currentPage > totalPages) currentPage = totalPages;
+
+            // Update page numbers
+            pageNumbers.innerHTML = '';
+            for (let i = 1; i <= totalPages; i++) {
+                const btn = document.createElement('button');
+                btn.className = `px-3 py-1 border rounded-md ${i === currentPage ? 'bg-primary-600 text-white' : 'bg-gray-50 text-gray-700'} hover:bg-gray-100`;
+                btn.textContent = i;
+                btn.addEventListener('click', () => goToPage(i));
+                pageNumbers.appendChild(btn);
+            }
+
+            // Prev/next enable
+            prevPage.disabled = currentPage <= 1;
+            nextPage.disabled = currentPage >= totalPages;
+
+            // Range text
+            const startIndex = total === 0 ? 0 : (currentPage - 1) * hotelsPerPage + 1;
+            const endIndex = Math.min(currentPage * hotelsPerPage, total);
+            currentPageStart.textContent = String(startIndex || 0);
+            currentPageEnd.textContent = String(endIndex || 0);
+        }
+
+        function goToPage(page) {
+            const totalPages = Math.max(1, Math.ceil(filteredHotels.length / hotelsPerPage));
+            currentPage = Math.min(Math.max(1, page), totalPages);
+            updatePagination();
+            renderHotels();
+        }
+
+        // ===========================
+        // Data Load / Filters
+        // ===========================
+        function loadHotels() {
+            showLoader();
+            hotelsRef.on('value', (snapshot) => {
+                const next = [];
+                snapshot.forEach((child) => {
+                    const hotel = child.val() || {};
+                    hotel.id = child.key;
+                    next.push(hotel);
+                });
+                allHotels = next.sort((a,b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+                applyFilters();
+                hideLoader();
+            }, (error) => {
+                console.error('Error loading hotels:', error);
+                hideLoader();
+                showToast('Failed to load hotels', 'error');
+            });
+        }
+
+        function applyFilters() {
+            const searchTerm = (searchHotels.value || '').toLowerCase().trim();
+            const ratingFilter = filterRating.value ? Number(filterRating.value) : null;
+
+            filteredHotels = allHotels.filter(hotel => {
+                const name = (hotel.hotelName || '').toLowerCase();
+                const city = (hotel.location?.city || '').toLowerCase();
+                const state = (hotel.location?.state || '').toLowerCase();
+                const matchesSearch = !searchTerm || name.includes(searchTerm) || city.includes(searchTerm) || state.includes(searchTerm);
+
+                const star = Number(hotel.starRating || 0);
+                const matchesRating = ratingFilter ? star === ratingFilter : true;
+
+                return matchesSearch && matchesRating;
+            });
+
+            currentPage = 1;
+            updatePagination();
+            renderHotels();
+        }
+
+        // ===========================
+        // Render Table
+        // ===========================
+        function renderHotels() {
+            const startIndex = (currentPage - 1) * hotelsPerPage;
+            const endIndex = startIndex + hotelsPerPage;
+            const hotelsToDisplay = filteredHotels.slice(startIndex, endIndex);
+
+            hotelsTableBody.innerHTML = '';
+
+            if (hotelsToDisplay.length === 0) {
+                hotelsTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="px-6 py-4 text-center text-gray-500">No hotels found</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            hotelsToDisplay.forEach(hotel => {
+                const desc = (hotel.description || '').substring(0, 50);
+                const city = hotel.location?.city || '';
+                const state = hotel.location?.state || '';
+                const rating = Number(hotel.starRating || 0);
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="flex items-center">
+                            ${hotel.imageUrl ? `
+                                <div class="flex-shrink-0 h-10 w-10">
+                                    <img class="h-10 w-10 rounded-full object-cover" src="${hotel.imageUrl}" alt="${hotel.hotelName || ''}">
+                                </div>` : ''
+                            }
+                            <div class="ml-4">
+                                <div class="text-sm font-medium text-gray-900">${hotel.hotelName || ''}</div>
+                                <div class="text-sm text-gray-500">${desc}${(hotel.description || '').length > 50 ? '...' : ''}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">${city}${city && state ? ', ' : ''}${state}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="flex items-center">
+                            ${Array.from({ length: 5 }, (_, i) => `
+                                <i class="fas fa-star ${i < rating ? 'text-yellow-400' : 'text-gray-300'}"></i>
+                            `).join('')}
+                            <span class="ml-1 text-sm text-gray-500">(${rating || 0})</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">${hotel.checkInTime || '--:--'} - ${hotel.checkOutTime || '--:--'}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                        <button class="text-blue-600 hover:text-blue-900 view-btn mr-3" data-id="${hotel.id}">View</button>
+                        <button class="text-primary-600 hover:text-primary-900 edit-btn mr-3" data-id="${hotel.id}">Edit</button>
+                        <button class="text-red-600 hover:text-red-900 delete-btn" data-id="${hotel.id}">Delete</button>
+                    </td>
+                `;
+                hotelsTableBody.appendChild(row);
+            });
+
+            // Wire buttons
+            hotelsTableBody.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => editHotel(e.currentTarget.dataset.id));
+            });
+            hotelsTableBody.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => confirmDeleteHotel(e.currentTarget.dataset.id));
+            });
+            hotelsTableBody.querySelectorAll('.view-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => viewHotel(e.currentTarget.dataset.id));
+            });
+        }
+
+        // ===========================
+        // Modal: Add / Edit
+        // ===========================
+        function showHotelModal(hotel = null) {
+            const modalTitle = document.getElementById('modalTitle');
+            const hotelId = document.getElementById('hotelId');
+            const hotelName = document.getElementById('hotelName');
+            const starRating = document.getElementById('starRating');
+            const checkInTime = document.getElementById('checkInTime');
+            const checkOutTime = document.getElementById('checkOutTime');
+            const hotelDescription = document.getElementById('hotelDescription');
+            const hotelprice = document.getElementById('hotelprice');
+            const roomTypesContainer = document.getElementById('roomTypesContainer');
+            const existingImage = document.getElementById('existingImage');
+            const currentImage = document.getElementById('currentImage');
+            const imagePreview = document.getElementById('imagePreview');
+            const previewImage = document.getElementById('previewImage');
+            const imageFileName = document.getElementById('imageFileName');
+
+            // Reset form
+            hotelForm.reset();
+            roomTypesContainer.innerHTML = '';
+            existingImage.classList.add('hidden');
+            imagePreview.classList.add('hidden');
+            imageFileName.textContent = 'No file chosen';
+
+            // Reset checkboxes
+            document.querySelectorAll('#hotelForm input[type="checkbox"]').forEach(cb => { cb.checked = false; });
+
+            // Init location dropdowns (empty by default)
+            initLocationDropdowns();
+
+            if (hotel) {
+                // Edit mode
+                modalTitle.textContent = 'Edit Hotel';
+                hotelId.value = hotel.id || '';
+                hotelName.value = hotel.hotelName || '';
+                starRating.value = String(hotel.starRating || '');
+                checkInTime.value = hotel.checkInTime || '';
+                checkOutTime.value = hotel.checkOutTime || '';
+                hotelDescription.value = hotel.description || '';
+                hotelprice.value = hotel.price || '';
+
+                // Location (state/city)
+                const stateVal = hotel.location?.state || '';
+                const cityVal = hotel.location?.city || '';
+                initLocationDropdowns(stateVal, cityVal);
+
+                // Amenities
+                if (Array.isArray(hotel.amenities)) {
+                    hotel.amenities.forEach(label => {
+                        const id = AMENITY_ID_BY_LABEL[label] || null;
+                        if (!id) return;
+                        const checkbox = document.getElementById(id);
+                        if (checkbox) checkbox.checked = true;
+                    });
+                }
+
+                // Room types
+                if (Array.isArray(hotel.roomTypes) && hotel.roomTypes.length > 0) {
+                    hotel.roomTypes.forEach((rt, index) => {
+                        addRoomTypeField(rt.type || '', rt.price ?? '', rt.description || '', index);
+                    });
+                } else {
+                    addRoomTypeField();
+                }
+
+                // Existing image
+                if (hotel.imageUrl) {
+                    existingImage.classList.remove('hidden');
+                    currentImage.src = hotel.imageUrl;
+                }
+            } else {
+                // Add mode
+                modalTitle.textContent = 'Add New Hotel';
+                addRoomTypeField();
+            }
+
+            hotelModal.classList.remove('hidden');
+        }
+
+        function editHotel(hotelId) {
+            const hotel = allHotels.find(h => h.id === hotelId);
+            if (hotel) showHotelModal(hotel);
+        }
+
+        function setupCloseModal() {
+            const close = () => hotelModal.classList.add('hidden');
+            closeModal.addEventListener('click', close);
+            cancelHotel.addEventListener('click', close);
+        }
+
+        // ===========================
+        // Room Types
+        // ===========================
+        function addRoomTypeField(type = '', price = '', description = '', index = null) {
+            const roomTypesContainer = document.getElementById('roomTypesContainer');
+            const roomTypeId = index !== null ? index : Date.now();
+
+            const div = document.createElement('div');
+            div.className = 'border rounded-md p-4 bg-gray-50';
+            div.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label for="roomType-${roomTypeId}" class="block text-sm font-medium text-gray-700">Room Type *</label>
+                        <input type="text" id="roomType-${roomTypeId}" value="${type}" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary-500 focus:border-primary-500">
+                    </div>
+                    <div>
+                        <label for="roomPrice-${roomTypeId}" class="block text-sm font-medium text-gray-700">Price per Night *</label>
+                        <input type="number" id="roomPrice-${roomTypeId}" value="${price}" min="0" step="0.01" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary-500 focus:border-primary-500">
+                    </div>
+                    <div class="flex items-end">
+                        <button type="button" class="remove-room-type px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-red-700 bg-red-100 hover:bg-red-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500" data-id="${roomTypeId}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <label for="roomDescription-${roomTypeId}" class="block text-sm font-medium text-gray-700">Description</label>
+                    <textarea id="roomDescription-${roomTypeId}" rows="2" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-primary-500 focus:border-primary-500">${description}</textarea>
+                </div>
+            `;
+            roomTypesContainer.appendChild(div);
+
+            div.querySelector('.remove-room-type').addEventListener('click', () => {
+                const total = roomTypesContainer.querySelectorAll('.remove-room-type').length;
+                if (total > 1) div.remove();
+                else alert('At least one room type is required.');
+            });
+        }
+
+        // ===========================
+        // Delete Flow
+        // ===========================
+        function confirmDeleteHotel(hotelId) {
+            hotelToDelete = hotelId;
+            confirmModal.classList.remove('hidden');
+        }
+
+        function setupConfirmModal() {
+            const close = () => { confirmModal.classList.add('hidden'); hotelToDelete = null; };
+            closeConfirmModal.addEventListener('click', close);
+            cancelDelete.addEventListener('click', close);
+            confirmDelete.addEventListener('click', () => deleteHotel());
+        }
+
+        function deleteHotel() {
+            if (!hotelToDelete) return;
+            showLoader();
+            hotelsRef.child(hotelToDelete).remove()
+                .then(() => {
+                    hideLoader();
+                    confirmModal.classList.add('hidden');
+                    hotelToDelete = null;
+                    showToast('Hotel deleted successfully', 'success');
+                })
+                .catch((error) => {
+                    hideLoader();
+                    console.error('Error deleting hotel:', error);
+                    showToast('Error deleting hotel', 'error');
+                });
+        }
+
+        // ===========================
+        // Image Upload (Cloudinary)
+        // ===========================
+        async function uploadImageToCloudinary(file) {
+            const url = `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`;
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('upload_preset', uploadPreset);
+
+            const res = await fetch(url, { method: 'POST', body: formData });
+            const data = await res.json();
+            if (!data.secure_url) throw new Error('Failed to upload image');
+            return data.secure_url;
+        }
+
+        // ===========================
+        // Save Hotel (Add / Update)
+        // ===========================
+        async function saveHotelData(e) {
+            e.preventDefault();
+
+            const hotelId = document.getElementById('hotelId').value;
+            const hotelName = document.getElementById('hotelName').value.trim();
+            const starRating = Number(document.getElementById('starRating').value);
+            const checkInTime = document.getElementById('checkInTime').value;
+            const checkOutTime = document.getElementById('checkOutTime').value;
+            const hotelDescription = document.getElementById('hotelDescription').value.trim();
+            const hotelprice = document.getElementById('hotelprice').value;
+            const state = document.getElementById('state').value;
+            const city = document.getElementById('city').value;
+            const imageFileInput = document.getElementById('hotelImage');
+            const imageFile = imageFileInput.files?.[0] || null;
+
+            // Amenities: get labels from checked inputs
+            const amenities = [];
+            document.querySelectorAll('#hotelForm input[type="checkbox"]:checked').forEach(checkbox => {
+                const label = document.querySelector(`label[for="${checkbox.id}"]`);
+                if (label) amenities.push(label.textContent.trim());
+            });
+
+            // Room types
+            const roomTypes = [];
+            document.querySelectorAll('[id^="roomType-"]').forEach((roomTypeInput) => {
+                const roomTypeId = roomTypeInput.id.split('-')[1];
+                const type = roomTypeInput.value.trim();
+                const priceVal = document.getElementById(`roomPrice-${roomTypeId}`).value;
+                const price = priceVal === '' ? NaN : Number(priceVal);
+                const description = (document.getElementById(`roomDescription-${roomTypeId}`).value || '').trim();
+
+                if (type && !Number.isNaN(price)) {
+                    roomTypes.push({ type, price, description });
+                }
+            });
+
+            // Validate
+            if (!hotelName || !starRating || !checkInTime || !checkOutTime || !hotelDescription || !hotelprice || !state || !city || roomTypes.length === 0) {
+                showToast('Please fill all required fields', 'error');
+                return;
+            }
+
+            // Prepare data
+            const now = firebase.database.ServerValue.TIMESTAMP;
+            const hotelData = {
+                hotelName,
+                starRating,
+                checkInTime,
+                checkOutTime,
+                location: { state, city },
+                description: hotelDescription,
+                price: Number(hotelprice),
+                amenities,
+                roomTypes,
+                updatedAt: now
+            };
+            if (!hotelId) hotelData.createdAt = now;
+
+            try {
+                showLoader();
+
+                // If new image selected, upload and set imageUrl
+                if (imageFile) {
+                    const imageUrl = await uploadImageToCloudinary(imageFile);
+                    hotelData.imageUrl = imageUrl;
+                }
+
+                if (hotelId) {
+                    await hotelsRef.child(hotelId).update(hotelData);
+                    showToast('Hotel updated successfully', 'success');
+                } else {
+                    await hotelsRef.push(hotelData);
+                    showToast('Hotel added successfully', 'success');
+                }
+
+                hideLoader();
+                hotelModal.classList.add('hidden');
+            } catch (err) {
+                console.error('Error saving hotel:', err);
+                hideLoader();
+                showToast('Error saving hotel', 'error');
+            }
+        }
+
+        // ===========================
+        // Image Preview
+        // ===========================
+        function setupImagePreview() {
+            const input = document.getElementById('hotelImage');
+            const imageFileName = document.getElementById('imageFileName');
+            const imagePreview = document.getElementById('imagePreview');
+            const existingImage = document.getElementById('existingImage');
+            const previewImage = document.getElementById('previewImage');
+
+            input.addEventListener('change', (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                imageFileName.textContent = file.name;
+
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    previewImage.src = event.target.result;
+                    imagePreview.classList.remove('hidden');
+                    existingImage.classList.add('hidden');
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // ===========================
+        // View Hotel
+        // ===========================
+        function viewHotel(hotelId) {
+            const hotel = allHotels.find(h => h.id === hotelId);
+            if (!hotel) return;
+
+            // Create modal HTML
+            const modalHTML = `
+                <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                    <div class="bg-white rounded-xl p-6 w-full max-w-3xl max-h-[90vh] overflow-y-auto">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold">${hotel.hotelName || 'Hotel Details'}</h3>
+                            <button class="close-view-modal text-gray-500 hover:text-gray-700">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                ${hotel.imageUrl ? `
+                                    <div class="mb-4">
+                                        <img src="${hotel.imageUrl}" alt="${hotel.hotelName}" class="w-full h-48 object-cover rounded-lg">
+                                    </div>
+                                ` : ''}
+                                
+                                <div class="mb-4">
+                                    <h4 class="font-semibold text-lg mb-2">Description</h4>
+                                    <p class="text-gray-700">${hotel.description || 'No description available'}</p>
+                                </div>
+
+                                 <div class="mb-4">
+                                    <h4 class="font-semibold text-lg mb-2">Price</h4>
+                                    <p class="text-gray-700">${hotel.price || 'No price available'}</p>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="mb-4">
+                                    <h4 class="font-semibold text-lg mb-2">Details</h4>
+                                    <div class="space-y-2">
+                                        <p><span class="font-medium">Location:</span> ${hotel.location?.city || ''}, ${hotel.location?.state || ''}</p>
+                                        <p><span class="font-medium">Rating:</span> ${Array.from({length: 5}, (_, i) => 
+                                            `<i class="fas fa-star ${i < (hotel.starRating || 0) ? 'text-yellow-400' : 'text-gray-300'}"></i>`
+                                        ).join('')} (${hotel.starRating || 0})</p>
+                                        <p><span class="font-medium">Check-in/out:</span> ${hotel.checkInTime || '--:--'} / ${hotel.checkOutTime || '--:--'}</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <h4 class="font-semibold text-lg mb-2">Amenities</h4>
+                                    <div class="flex flex-wrap gap-2">
+                                        ${(hotel.amenities || []).map(amenity => `
+                                            <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">${amenity}</span>
+                                        `).join('') || '<p class="text-gray-500">No amenities listed</p>'}
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-2">Room Types</h4>
+                                    <div class="space-y-3">
+                                        ${(hotel.roomTypes || []).map(room => `
+                                            <div class="border rounded-lg p-3">
+                                                <div class="flex justify-between">
+                                                    <span class="font-medium">${room.type || 'Room'}</span>
+                                                    <span>₹${room.price?.toLocaleString() || '0'} per night</span>
+                                                </div>
+                                                ${room.description ? `<p class="text-sm text-gray-600 mt-1">${room.description}</p>` : ''}
+                                            </div>
+                                        `).join('') || '<p class="text-gray-500">No room types listed</p>'}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 flex justify-end">
+                            <button class="close-view-modal px-4 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700">
+                                Close
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Insert modal into DOM
+            const modal = document.createElement('div');
+            modal.innerHTML = modalHTML;
+            document.body.appendChild(modal);
+
+            // Add close functionality
+            modal.querySelectorAll('.close-view-modal').forEach(btn => {
+                btn.addEventListener('click', () => modal.remove());
+            });
+        }
+
+        // ===========================
+        // Event Listeners
+        // ===========================
+        function setupEventListeners() {
+            addHotelBtn.addEventListener('click', () => showHotelModal());
+            hotelForm.addEventListener('submit', saveHotelData);
+            setupCloseModal();
+            setupConfirmModal();
+            setupImagePreview();
+            addRoomType.addEventListener('click', () => addRoomTypeField());
+
+            // Filters
+            searchHotels.addEventListener('input', applyFilters);
+            filterRating.addEventListener('change', applyFilters);
+
+            // Pagination
+            prevPage.addEventListener('click', () => goToPage(currentPage - 1));
+            nextPage.addEventListener('click', () => goToPage(currentPage + 1));
+        }
+
+        // ===========================
+        // Init
+        // ===========================
+        document.addEventListener('DOMContentLoaded', () => {
+            loadHotels();
+            setupEventListeners();
+        });
+    </script>
+</body>
+</html>

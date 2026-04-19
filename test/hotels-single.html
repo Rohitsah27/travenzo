@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="zxx" dir="lrt">
+
+<head>
+    <script>
+        const setTheme = (theme) => {
+            theme ??= localStorage.theme || "light";
+            document.documentElement.dataset.theme = theme;
+            localStorage.theme = theme;
+        };
+        setTheme();
+    </script>
+    <meta logo="./images/logo (1).png">
+    <meta white-logo="./images/logo (1).png">
+
+    <meta charset="UTF-8">
+
+    <!-- Title -->
+    <title>travenzogo</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" sizes="20x20" href="./images/logo (1).png">
+
+    <!-- Bootstrap CSS (Use local if available) -->
+    <!-- Replace if hosted locally, e.g., /assets/css/bootstrap.min.css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/remixicon.css">
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/plugin.css">
+
+    <!-- Main Style -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/main-style.css">
+    <link rel="stylesheet" type="text/css" href="./assets/css/custom.css">
+
+    <!-- Font Awesome (Replace if hosted locally) -->
+    <!-- Example of replacing: <link rel="stylesheet" href="/assets/css/fontawesome.min.css"> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+</head>
+
+<body>
+
+    <div id="header"></div>
+
+    <main>
+        <!-- Hero area S t a r t-->
+        <section class="hero-padding-for-three video-overlay1 position-relative">
+            <!-- Video -->
+            <div class="hero-bg-video">
+                <video class="hero-slider-video video-cover"
+                    poster="https://www.way4travels.com/storage/708/01J9KBFQTWQFYZ8J9VC93N1ZZM.png" loop autoplay muted>
+                    <source src="https://videos.pexels.com/video-files/857267/857267-hd_1920_1080_24fps.mp4"
+                        type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <div class="container">
+                <div class="row align-items-center justify-content-center g-4">
+                    <div class="hero-caption-three position-relative text-center z-3">
+                        <h4 class="title wow fadeInUp" data-wow-delay="0.0s">
+                            Plan Your Stay & Ride with Travenzo.
+                        </h4>
+                        <p class="pera wow fadeInUp" data-wow-delay="0.1s">
+                            Where your bed is booked, and your ride waits on time.
+                            Skip the hassle — sleep well, ride smooth, repeat.
+                            With Travenzo, every journey begins effortlessly.
+                        </p>
+                    </div>
+                    <!-- <div class="hero-footer justify-content-center position-relative z-3 wow fadeInUp"
+                        data-wow-delay="0.3s">
+                        <div class="all-user">
+                            <div class="happy-user">
+                                <img src="/assets/images/hero/user-1.jpeg" alt="dartdigitalagency">
+                            </div>
+                            <div class="happy-user">
+                                <img src="/assets/images/hero/user-2.png" alt="dartdigitalagency">
+                            </div>
+                            <div class="happy-user">
+                                <img src="/assets/images/hero/user-3.png" alt="dartdigitalagency">
+                            </div>
+                            <div class="happy-user">
+                                <img src="/assets/images/hero/user-4.jpeg" alt="dartdigitalagency">
+                            </div>
+                            <div class="happy-user-count">
+                                <p class="user-count">5k+</p>
+                            </div>
+                            <p class="pera">Happy Customer</p>
+                            <span class="wave-emoji">
+                                <img src="https://www.way4travels.com/assets/images/icon/hand.png" alt="dartdigitalagency">
+                            </span>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+        </section>
+        <!--/ End-of Hero-->
+
+
+
+        <!-- Hotels Section Start -->
+
+        <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+
+   
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .gallery-main {
+            grid-column: span 3;
+            grid-row: span 2;
+        }
+
+        .image-gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-thumb {
+            transition: all 0.2s ease;
+        }
+
+        .gallery-thumb:hover {
+            transform: scale(1.02);
+            opacity: 0.9;
+        }
+
+        .amenity-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #e0f2fe;
+            border-radius: 6px;
+            color: #0369a1;
+        }
+
+        .room-card {
+            transition: all 0.2s ease;
+            border-radius: 12px;
+        }
+
+        .room-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .deal-tag {
+            background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+        }
+
+        @media (max-width: 768px) {
+            .image-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-main {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+        }
+    </style>
+
+
+<div class="max-w-6xl mx-auto px-4 py-8">
+        <!-- Property Header with Gallery -->
+        <div class="mb-8" id="hotel-header">
+            <!-- Content will be loaded from Firebase -->
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-8" style="align-items: normal;">
+            <!-- Main Content -->
+            <div class="w-full lg:w-2/3">
+                <!-- Property Highlights -->
+                <div class="bg-white rounded-xl shadow-sm p-6 mb-6" id="property-highlights">
+                    <!-- Content will be loaded from Firebase -->
+                </div>
+
+                <!-- Amenities -->
+                <div class="bg-white rounded-xl shadow-sm p-6 mb-6" id="amenities-section">
+                    <!-- Content will be loaded from Firebase -->
+                </div>
+
+                <!-- Login Prompt -->
+                <div class="bg-blue-50 rounded-xl p-6 mb-6 border border-blue-100">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+                        <div class="mb-4 md:mb-0">
+                            <h3 class="font-bold text-gray-800 mb-1">Login to unlock deals & manage your bookings!</h3>
+                            <p class="text-gray-600 text-sm">Get exclusive member rates and manage your reservations</p>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="relative">
+                                <div class="absolute left-3 top-3 text-gray-400"></div>
+                                <input type="tel" placeholder="Mobile Number"
+                                    class="border border-gray-300 rounded-lg px-4 py-2 pl-12 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 w-full md:w-48">
+                            </div>
+                            <button
+                                class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium ml-2">
+                                Login
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Room Options -->
+                <div class="space-y-6">
+                    <h2 class="text-2xl font-bold text-gray-800">Available Room Types</h2>
+                    <div id="rooms-container">
+                        <!-- Rooms will be loaded from Firebase -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Summary -->
+            <div class="w-full lg:w-1/3">
+                <div class="sticky top-4">
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200" id="booking-summary">
+                        <!-- Content will be loaded from Firebase -->
+                    </div>
+
+                    <div class="bg-blue-50 rounded-xl p-4 mt-4 border border-blue-100">
+                        <div class="flex items-center">
+                            <i class="fas fa-shield-alt text-blue-600 mr-3"></i>
+                            <div>
+                                <h4 class="font-medium text-gray-800">Safe & Secure Booking</h4>
+                                <p class="text-gray-600 text-sm">Your personal information is protected</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyA77UnI7njc3Lyg2P2XUjMjYpCJEGQ0BgQ",
+            authDomain: "travenzo.firebaseapp.com",
+            projectId: "travenzo",
+            storageBucket: "travenzo.appspot.com",
+            messagingSenderId: "284571894827",
+            appId: "1:284571894827:web:25457cc673c3659a97566e",
+            measurementId: "G-JERJBMZ40P"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // Get hotel ID from URL
+        function getHotelIdFromUrl() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('id');
+        }
+
+        // Fetch hotel data from Firebase
+        function fetchHotelData(hotelId) {
+            const hotelRef = database.ref(`hotels/${hotelId}`);
+            hotelRef.once('value').then(snapshot => {
+                const hotelData = snapshot.val();
+                if (hotelData) {
+                    renderHotelPage(hotelData);
+                } else {
+                    document.getElementById('hotel-header').innerHTML = '<p class="text-red-500">Hotel not found</p>';
+                }
+            }).catch(error => {
+                console.error("Error fetching hotel data:", error);
+                document.getElementById('hotel-header').innerHTML = '<p class="text-red-500">Error loading hotel data</p>';
+            });
+        }
+
+        // Render hotel page
+        function renderHotelPage(hotelData) {
+            const basicInfo = hotelData.basicInfo || {};
+            const gallery = hotelData.gallery || {};
+            const rooms = hotelData.rooms || [];
+            const amenities = hotelData.amenities || [];
+
+            // Render header with gallery
+            const header = document.getElementById('hotel-header');
+            header.innerHTML = `
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">${basicInfo.name || 'Hotel'}</h1>
+
+                <!-- Image Gallery -->
+                <div class="image-gallery mb-4">
+                    ${gallery.images && gallery.images.length > 0 ? 
+                        gallery.images.map((image, index) => 
+                            `<div class="${index === 0 ? 'gallery-main' : 'gallery-thumb'}">
+                                <img src="${image.url}" alt="Hotel image ${index + 1}">
+                            </div>`
+                        ).join('') : 
+                        '<div class="gallery-main bg-gray-200"></div>'}
+                </div>
+
+                <p class="text-gray-600 mb-4">${basicInfo.description || 'Comfortable stay'}</p>
+
+                <div class="flex items-center">
+                    <div class="flex items-center bg-blue-100 text-blue-800 px-3 py-1 rounded-full mr-3">
+                        <span class="text-sm font-medium">${(basicInfo.rating || 3) + 1.1}</span>
+                        <i class="fas fa-star ml-1 text-xs"></i>
+                    </div>
+                    <span class="text-gray-600 text-sm">Very Good (${basicInfo.reviewCount || 0} ratings)</span>
+                    <i class="fas fa-map-marker-alt text-gray-400 ml-4 mr-1"></i>
+                    <span class="text-gray-600 text-sm">${basicInfo.location || 'Noida'}</span>
+                    <a href="#" class="text-blue-600 hover:underline text-sm ml-4">See on Map</a>
+                </div>
+            `;
+
+            // Render property highlights
+            document.getElementById('property-highlights').innerHTML = `
+                <h2 class="text-xl font-bold text-gray-800 mb-4">Property Highlights</h2>
+                <ul class="space-y-2">
+                    ${amenities.slice(0, 3).map(amenity => `
+                        <li class="flex items-center">
+                            <div class="amenity-icon mr-3">
+                                <i class="fas ${amenity.icon || 'fa-check'} text-sm"></i>
+                            </div>
+                            <span class="text-gray-700">${amenity.name}</span>
+                        </li>
+                    `).join('')}
+                </ul>
+            `;
+
+            // Render amenities
+            document.getElementById('amenities-section').innerHTML = `
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold text-gray-800">Amenities</h2>
+                    <div class="flex items-center">
+                        <div class="flex mr-1">
+                            ${Array.from({length: 4}).map(() => 
+                                '<i class="fas fa-star text-yellow-400 text-sm"></i>').join('')}
+                            <i class="fas fa-star text-gray-300 text-sm"></i>
+                        </div>
+                        <span class="text-gray-600 text-sm">Rated 4.0 by guests</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                    ${amenities.map(amenity => `
+                        <div class="flex items-center">
+                            <div class="amenity-icon mr-3">
+                                <i class="fas ${amenity.icon || 'fa-check'}"></i>
+                            </div>
+                            <span class="text-gray-700">${amenity.name}</span>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="mt-6 pt-6 border-t border-gray-200">
+                    <button class="text-blue-600 hover:text-blue-800 font-medium flex items-center">
+                        <span>More Amenities</span>
+                        <i class="fas fa-chevron-down ml-2 text-sm"></i>
+                    </button>
+                </div>
+            `;
+
+            // Render rooms
+            const roomsContainer = document.getElementById('rooms-container');
+            roomsContainer.innerHTML = rooms.map(room => `
+                <div class="room-card bg-white rounded-xl shadow-sm p-6 border border-gray-200 mb-6">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+                        <div class="mb-4 md:mb-0 md:pr-6">
+                            <h3 class="text-lg font-bold text-gray-800 mb-1">${room.name || 'Standard Room'}</h3>
+                            <p class="text-gray-600 text-sm mb-2">${room.description || 'Comfortable stay'}</p>
+                            <p class="text-gray-700 text-sm mb-2">Fits ${room.capacity || '2 Adults'} • No meals included</p>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                <span class="text-gray-700 text-sm">Free Cancellation till 24 hrs before check in</span>
+                            </div>
+                        </div>
+                        <div class="flex-shrink-0">
+                            <div class="text-right mb-2">
+                                <p class="text-2xl font-bold text-gray-800">₹ ${room.price ? room.price.toLocaleString() : '3,199'}</p>
+                                <p class="text-gray-500 text-sm">+ ₹ ${room.taxes ? room.taxes.toLocaleString() : '384'} taxes & fees per night</p>
+                            </div>
+                            <button class="w-full bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium">
+                                BOOK THIS NOW
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Render booking summary
+            const firstRoom = rooms.length > 0 ? rooms[0] : { price: 3199, taxes: 384, name: "Standard Room" };
+            document.getElementById('booking-summary').innerHTML = `
+                <h2 class="text-xl font-bold text-gray-800 mb-4">Your Booking Summary</h2>
+
+                <div class="flex items-start mb-6">
+                    <div class="w-16 h-16 bg-gray-200 rounded-lg mr-4">
+                        ${gallery.images && gallery.images.length > 0 ? 
+                            `<img src="${gallery.images[0].url}" alt="${basicInfo.name}" class="w-full h-full object-cover rounded-lg">` : 
+                            ''}
+                    </div>
+                    <div>
+                        <h3 class="font-medium text-gray-800">${basicInfo.name || 'Hotel'}</h3>
+                        <p class="text-gray-500 text-sm">${basicInfo.location || 'Noida'}</p>
+                        <div class="flex items-center mt-1">
+                            <div class="flex mr-1">
+                                ${Array.from({length: basicInfo.rating || 3}).map(() => 
+                                    '<i class="fas fa-star text-yellow-400 text-xs"></i>').join('')}
+                            </div>
+                            <span class="text-gray-500 text-xs">${basicInfo.rating || 3} Star</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4 mb-6">
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Check-in</span>
+                        <span class="font-medium">Today, 2:00 PM</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Check-out</span>
+                        <span class="font-medium">Tomorrow, 12:00 PM</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Guests</span>
+                        <span class="font-medium">2 Adults</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Room Type</span>
+                        <span class="font-medium">${firstRoom.name || 'Standard Room'}</span>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-200 pt-4 mb-6">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-gray-600">Room Charges</span>
+                        <span class="font-medium">₹ ${firstRoom.price ? firstRoom.price.toLocaleString() : '3,199'}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Taxes & Fees</span>
+                        <span class="font-medium">₹ ${firstRoom.taxes ? firstRoom.taxes.toLocaleString() : '384'}</span>
+                    </div>
+                </div>
+
+                <div class="border-t border-b border-gray-200 py-4 mb-6">
+                    <div class="flex justify-between">
+                        <span class="text-gray-800 font-bold">Total</span>
+                        <span class="text-gray-800 font-bold">₹ ${firstRoom.price && firstRoom.taxes ? 
+                            (firstRoom.price + firstRoom.taxes).toLocaleString() : '3,583'}</span>
+                    </div>
+                </div>
+
+                <button class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-bold text-lg">
+                    Proceed to Book
+                </button>
+            `;
+
+            // Add event listeners to book buttons
+            document.querySelectorAll('.room-card button').forEach((button, index) => {
+                button.addEventListener('click', () => {
+                    const room = rooms[index];
+                    document.getElementById('booking-summary').innerHTML = `
+                        <h2 class="text-xl font-bold text-gray-800 mb-4">Your Booking Summary</h2>
+
+                        <div class="flex items-start mb-6">
+                            <div class="w-16 h-16 bg-gray-200 rounded-lg mr-4">
+                                ${gallery.images && gallery.images.length > 0 ? 
+                                    `<img src="${gallery.images[0].url}" alt="${basicInfo.name}" class="w-full h-full object-cover rounded-lg">` : 
+                                    ''}
+                            </div>
+                            <div>
+                                <h3 class="font-medium text-gray-800">${basicInfo.name || 'Hotel'}</h3>
+                                <p class="text-gray-500 text-sm">${basicInfo.location || 'Noida'}</p>
+                                <div class="flex items-center mt-1">
+                                    <div class="flex mr-1">
+                                        ${Array.from({length: basicInfo.rating || 3}).map(() => 
+                                            '<i class="fas fa-star text-yellow-400 text-xs"></i>').join('')}
+                                    </div>
+                                    <span class="text-gray-500 text-xs">${basicInfo.rating || 3} Star</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 mb-6">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Check-in</span>
+                                <span class="font-medium">Today, 2:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Check-out</span>
+                                <span class="font-medium">Tomorrow, 12:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Guests</span>
+                                <span class="font-medium">${room.capacity || '2 Adults'}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Room Type</span>
+                                <span class="font-medium">${room.name || 'Standard Room'}</span>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-gray-200 pt-4 mb-6">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-600">Room Charges</span>
+                                <span class="font-medium">₹ ${room.price ? room.price.toLocaleString() : '3,199'}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Taxes & Fees</span>
+                                <span class="font-medium">₹ ${room.taxes ? room.taxes.toLocaleString() : '384'}</span>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-b border-gray-200 py-4 mb-6">
+                            <div class="flex justify-between">
+                                <span class="text-gray-800 font-bold">Total</span>
+                                <span class="text-gray-800 font-bold">₹ ${room.price && room.taxes ? 
+                                    (room.price + room.taxes).toLocaleString() : '3,583'}</span>
+                            </div>
+                        </div>
+
+                        <button class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-bold text-lg">
+                            Proceed to Book
+                        </button>
+                    `;
+                });
+            });
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            const hotelId = getHotelIdFromUrl();
+            if (hotelId) {
+                fetchHotelData(hotelId);
+            } else {
+                document.getElementById('hotel-header').innerHTML = '<p class="text-red-500">Hotel ID not provided</p>';
+            }
+        });
+    </script>
+
+
+
+    </main>
+
+
+
+
+
+
+
+
+
+    <div id="footer"></div>
+    <a href="https://wa.link/ef6qnj" target="_blank" rel="nofollow" class="whatsapp_link">
+        <!-- <i class="ri-whatsapp-line"></i> -->
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="tourType" aria-labelledby="tourTypeLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tourTypeLabel">Tour Type</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div>
+                <div class="row pt-5">
+                    <div class="col-md-4 mb-70">
+                        <a href="https://www.way4travels.com/type/adventure-tour" class="tour-type-link">
+                            <div class="card tour-type-card">
+                                <div class="card-header">
+                                    <div class="header-img">
+                                        <img src="https://www.way4travels.com/storage/142/01J7D97ACCD0WNCTFPSEAX9486.png"
+                                            alt="" width="40">
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    Adventure Tour
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-70">
+                        <a href="https://www.way4travels.com/type/honeymoon" class="tour-type-link">
+                            <div class="card tour-type-card">
+                                <div class="card-header">
+                                    <div class="header-img">
+                                        <img src="https://www.way4travels.com/storage/309/01J90WMZSZSZRJYFWDGFQ8K2S7.png"
+                                            alt="" width="40">
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    Honeymoon
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-70">
+                        <a href="https://www.way4travels.com/type/bali-honeymoon" class="tour-type-link">
+                            <div class="card tour-type-card">
+                                <div class="card-header">
+                                    <div class="header-img">
+                                        <img src="https://www.way4travels.com/storage/315/01J916Q7CFDXFKQTH4KN14WVZ3.png"
+                                            alt="" width="40">
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    Bali Honeymoon
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade request-quote-mod" id="requestQuoteModal" aria-hidden="true"
+        aria-labelledby="requestQuoteLabel" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content">
+                <div class="close-btn">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="row m-0">
+                        <div class="col-md-7 d-none d-md-block bg-modal">
+                            <img src="/assets/images/form-svg.svg" class="w-100" alt="Travel">
+                            <div class="pt-4 d-flex align-items-center flex-column">
+                                <h3>
+                                    Where do you want to go next?
+                                </h3>
+                                <h5>Make your move, full out your details now!</h5>
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="quote-card">
+                                <form class="contact-form" action="https://www.way4travels.com/enquiry" method="POST">
+                                    <input type="hidden" name="_token" value="ncnjK3GpUKsbLuFZ1Ap149vWu193fVipcO7CXxA9"
+                                        autocomplete="off">
+                                    <div class="row g-3">
+                                        <div class="col-sm-12">
+                                            <label for="" class="form-label">Your Name *</label>
+                                            <input class="custom-form" type="text" placeholder="Enter your name"
+                                                name="name">
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <label for="" class="form-label">Email Id *</label>
+                                            <input class="custom-form" type="text" placeholder="Enter your email id"
+                                                name="email">
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <label for="" class="form-label">Phone *</label>
+                                            <input class="custom-form" type="number"
+                                                placeholder="Enter your 10 digit number" name="phone">
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <label for="" class="form-label">Message</label>
+                                            <textarea class="custom-form-textarea" id="exampleFormControlTextarea1"
+                                                rows="2" placeholder="Write your message" name="message"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="mt-20">
+                                        <button type="submit" class="send-btn w-100">Submit</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Scroll Up  -->
+    <div class="progressParent" id="back-top">
+        <svg class="backCircle svg-inner" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"
+                style="transition: stroke-dashoffset 10ms linear; stroke-dasharray: 307.919, 307.919; stroke-dashoffset: 228.787;">
+            </path>
+        </svg>
+    </div>
+    <!-- Add an search-overlay element -->
+    <div class="search-overlay"></div>
+    <!-- jquery-->
+
+    <!-- Login Modal -->
+    <!-- <div class="modal fade" id="loginBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="loginBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form class="modal-content" action="https://www.way4travels.com/login" method="post">
+                <input type="hidden" name="_token" value="ncnjK3GpUKsbLuFZ1Ap149vWu193fVipcO7CXxA9" autocomplete="off">                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="loginBackdropLabel">Login</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body bg-white">
+                    <div class="position-relative contact-form mb-24">
+                        <label class="contact-label">Email </label>
+                        <input class="form-control contact-input" type="email" name="email" value="" placeholder="Enter Your Email">
+                    </div>
+
+                    <div class="contact-form mb-24">
+                        <div class="position-relative ">
+                            <div class="d-flex justify-content-between aligin-items-center">
+                                <label class="contact-label">Password</label>
+                                <a href="https://www.way4travels.com/forgot-password"><span class="text-primary text-15"> Forgot
+                                        password? </span></a>
+                            </div>
+                            <input type="password" class="form-control contact-input password-input"
+                                id="txtPasswordLogin" name="password" placeholder="Enter Password">
+                            <i class="toggle-password ri-eye-line"></i>
+                        </div>
+                    </div>
+                    <div class="login-footer">
+                        <div class="create-account">
+                            <p>
+                                Don’t have an account?
+                                <a href="https://www.way4travels.com/register">
+                                    <span class="text-primary">Register</span>
+                                </a>
+                            </p>
+                        </div>
+                        <a href="https://www.way4travels.com/auth/google"
+                            class="login-btn d-flex align-items-center justify-content-center gap-10">
+                            <img src="/assets/images/icon/google-icon.png" alt="img" class="m-0">
+                            <span> Login with Google</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </div>
+            </form>
+        </div>
+    </div> -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.js"
+        integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    <script src="https://www.way4travels.com/assets/js/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.co/gsap@3/dist/gsap.min.js"></script>
+    <!-- Plugin -->
+    <script src="https://www.way4travels.com/assets/js/plugin.js"></script>
+    <!-- Main js-->
+    <script src="https://www.way4travels.com/assets/js/main.js"></script>
+    <script src="https://www.way4travels.com/assets/js/gsap.js"></script>
+    <script src="https://www.way4travels.com/assets/js/custom.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+    <script>
+
+        // Dynamically load header.html into the #header div
+
+        fetch('header.html')
+
+            .then(response => response.text())
+
+            .then(data => {
+
+                document.getElementById('header').innerHTML = data;
+
+            })
+
+            .catch(error => console.error('Error loading header:', error));
+
+
+        fetch('footer.html')
+
+            .then(response => response.text())
+
+            .then(data => {
+
+                document.getElementById('footer').innerHTML = data;
+
+            })
+
+            .catch(error => console.error('Error loading header:', error));
+
+    </script>
+
+
+
+
+    <script>
+        $(document).ready(function () {
+            // Remove any existing submit event listeners to avoid duplicates
+            $('.contact-form').off('submit').on('submit', function (e) {
+                e.preventDefault();
+
+                // Disable further submissions immediately
+                if ($(this).data('submitted') === true) {
+                    return;  // Prevent duplicate submissions
+                }
+
+                let form = $(this);
+                let submitButton = form.find('button[type="submit"]');
+
+                // Disable the submit button and mark form as submitted
+                submitButton.prop('disabled', true).text('Submitting...');
+                form.data('submitted', true);
+
+                let formData = form.serialize();
+                $.ajax({
+                    url: form.attr('action'),
+                    type: 'POST',
+                    data: formData,
+                    success: function (response) {
+                        // Redirect to thank you page on success
+                        window.location.href = "https://way4travels.com/thankyou";
+                    },
+                    error: function (xhr) {
+                        let errors = xhr.responseJSON.errors;
+
+                        if (errors) {
+                            if (errors.name) {
+                                form.find('input[name="name"]').after(
+                                    '<span class="error-message text-danger">' + errors.name + '</span>');
+                            }
+                            if (errors.email) {
+                                form.find('input[name="email"]').after(
+                                    '<span class="error-message text-danger">' + errors.email + '</span>');
+                            }
+                            if (errors.phone) {
+                                form.find('input[name="phone"]').after(
+                                    '<span class="error-message text-danger">' + errors.phone + '</span>');
+                            }
+                            if (errors.message) {
+                                form.find('textarea[name="message"]').after(
+                                    '<span class="error-message text-danger">' + errors.message + '</span>');
+                            }
+                        }
+
+                        submitButton.prop('disabled', false).text('Submit');
+                        form.data('submitted', false);  // Reset submission state in case of error
+                    }
+                });
+            });
+
+        });
+    </script>
+</body>
+
+</html>

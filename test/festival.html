@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zxx" dir="lrt">
+
+<head>
+    <style>
+        /* Optional: Add some styling for captions */
+    .gallery-caption {
+        position: absolute;
+        bottom: 10px;
+        left: 10px;
+        right: 10px;
+        background: rgba(0,0,0,0.5);
+        color: white;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 14px;
+        text-align: center;
+    }
+    
+    /* Spinner styling */
+    .spinner-border {
+        display: inline-block;
+        width: 2rem;
+        height: 2rem;
+        vertical-align: text-bottom;
+        border: 0.25em solid currentColor;
+        border-right-color: transparent;
+        border-radius: 50%;
+        animation: spinner-border .75s linear infinite;
+    }
+    
+    @keyframes spinner-border {
+        to { transform: rotate(360deg); }
+    }
+    </style>
+    <script>
+        const setTheme = (theme) => {
+            theme ??= localStorage.theme || "light";
+            document.documentElement.dataset.theme = theme;
+            localStorage.theme = theme;
+        };
+        setTheme();
+    </script>
+    <meta logo="./images/logo (1).png">
+    <meta white-logo="./images/logo (1).png">
+
+    <meta charset="UTF-8">
+
+    <!-- Title -->
+    <title>travenzogo</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" sizes="20x20" href="./images/logo (1).png">
+
+    <!-- Bootstrap CSS (Use local if available) -->
+    <!-- Replace if hosted locally, e.g., /assets/css/bootstrap.min.css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/remixicon.css">
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/plugin.css">
+
+    <!-- Main Style -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/main-style.css">
+    <link rel="stylesheet" type="text/css" href="./assets/css/custom.css">
+
+    <!-- Font Awesome (Replace if hosted locally) -->
+    <!-- Example of replacing: <link rel="stylesheet" href="/assets/css/fontawesome.min.css"> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+
+<body>
+   
+
+   <div id="header"></div>
+    <main>
+        <!-- Hero area S t a r t-->
+        <section class="hero-padding-for-three video-overlay2 position-relative">
+            <!-- Video -->
+            <div class="hero-bg-video">
+                <video class="hero-slider-video video-cover" loop autoplay muted>
+                    <source src="https://cdn.pixabay.com/video/2018/01/11/13777-251867997_large.mp4"
+                        type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <div class="container">
+                <div class="row align-items-center justify-content-center g-4">
+                    <div class="hero-caption-three position-relative text-center z-3">
+                        <h4 class="title wow fadeInUp" data-wow-delay="0.0s">
+                            This is not just a festival, it's our identity!
+                        </h4>
+                        <p class="pera wow fadeInUp" data-wow-delay="0.1s">
+                            It’s where traditions breathe, and emotions come alive.
+                            Each celebration reflects our roots, unity, and pride.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--/ End-of Hero-->
+
+
+         <section class="package-area section-padding2">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-7 col-lg-7">
+                <div class="section-title">
+                    <h4 class="title">
+                        Featured Festival Packages
+                    </h4>
+                </div>
+            </div>
+        </div>
+        <div class="row g-4" id="festivaltrip">
+        <!-- content will dynamically loaded here -->
+        </div>
+    </div>
+</section>
+
+        <!--Gallery Section start-->
+        <!-- <section class="section-padding2 gallery-see">
+            <div class="container">
+                <div class="section-title text-center">
+                    <h4 class="title text-center">
+                        Gallery
+                    </h4>
+                    <span class="highlights fancy-font font-400 pt-3">Captured Celebrations, Eternal Memories</span>
+                </div>
+                <div class="dhGIJn">
+                    <div class="dIWuDV">
+                        <img src="https://images.pexels.com/photos/26624784/pexels-photo-26624784.jpeg" alt=""
+                            style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;object-fit:cover;color:transparent">
+                    </div>
+                    <div class="ixfhTD">
+                        <img src="https://images.pexels.com/photos/3373054/pexels-photo-3373054.jpeg" alt=""
+                            style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;object-fit:cover;color:transparent">
+                    </div>
+                    <div class="ixfhTD">
+                        <img src="https://images.pexels.com/photos/2477357/pexels-photo-2477357.jpeg" alt=""
+                            style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;object-fit:cover;color:transparent">
+                    </div>
+                    <div class="ixfhTD">
+                        <img src="https://images.pexels.com/photos/33157241/pexels-photo-33157241.jpeg" alt=""
+                            style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;object-fit:cover;color:transparent">
+                    </div>
+                    <div class="ixfhTD">
+                        <img src="https://images.pexels.com/photos/31661098/pexels-photo-31661098.jpeg" alt=""
+                            style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;object-fit:cover;color:transparent">
+                    </div>
+                </div>
+            </div>
+        </section> -->
+       
+       
+       <!-- Gallery Section start -->
+<section class="section-padding2 gallery-see">
+    <div class="container">
+        <div class="section-title text-center">
+            <h4 class="title text-center">
+                Gallery
+            </h4>
+            <span class="highlights fancy-font font-400 pt-3">Captured Celebrations, Eternal Memories</span>
+        </div>
+        <div class="dhGIJn" id="dynamicGalleryContainer">
+            <!-- Loading placeholder -->
+            <div class="text-center py-5">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-2">Loading gallery images...</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Gallery Section End -->
+ <!--Gallery Section End-->
+        <!--About Festival Section-->
+        <section class="about-section section-padding2 pb-2">
+            <div class="container">
+                <div class="about-wrapp">
+                    <div class="iudsf hywus">
+                        <h2 class="title">The Story Behind the Celebration</h2>
+                        <div>
+                            <At>Every great celebration begins with a story — and ours is no different.
+                                Born from faith, nurtured by tradition, and carried forward by generations, this
+                                festival is not just a date on the calendar — it is the heartbeat of our culture.
+
+                                From the divine legends whispered through scriptures to the rituals lovingly practiced
+                                in every household, the festival stands as a tribute to resilience, victory, and the
+                                sacred bond between people and their beliefs.
+                                It is in the lighting of lamps, the echo of mantras, and the joy of gathering — where
+                                the ancient meets the now, and stories are not just told but lived.
+
+                                This is more than a celebration.
+                                It’s a journey into our roots, a reflection of our identity, and a moment where myth and
+                                meaning come alive in the hearts of millions.</p>
+
+                        </div>
+                    </div>
+                    <button class="btn-primary-icon-sm border-radius-20 about-btn-sehj mt-3">
+                        <span>Read more</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+        <!--About Festival Section-->
+
+
+
+
+    </main>
+
+
+    <section>
+        <div class="section-hsosje">
+            <!-- <div class="gaxKaO">
+                <img alt="" src=""
+                    style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent; ">
+            </div> -->
+            <!-- <div class="dbnAnN">
+                <img alt="" src="cta-banner-phn.jpg"
+                    style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent;">
+            </div> -->
+            <div class="sc-62cb8aa3-1 fkRjzg rounded-2xl" style="border-radius: 100px;">
+                <div style="width: 100%;">
+                    <div class="gbcnKf">Didn’t find what you were looking for?</div>
+                    <div class="gDCPMA">Connect with our experts! Get the best itineraries and offers!</div>
+                </div>
+                <a href="contact.html" class="fezNqc" 
+                    style="background-color: white; color: #4CAFAD;">Connect Now</a>
+            </div>
+        </div>
+    </section>
+<div id="footer"></div>
+    <a href="https://wa.link/ef6qnj" target="_blank" rel="nofollow" class="whatsapp_link">
+        <!-- <i class="ri-whatsapp-line"></i> -->
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="tourType" aria-labelledby="tourTypeLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tourTypeLabel">Tour Type</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div>
+                <div class="row pt-5">
+                    <div class="col-md-4 mb-70">
+                        <a href="https://www.way4travels.com/type/adventure-tour" class="tour-type-link">
+                            <div class="card tour-type-card">
+                                <div class="card-header">
+                                    <div class="header-img">
+                                        <img src="https://www.way4travels.com/storage/142/01J7D97ACCD0WNCTFPSEAX9486.png"
+                                            alt="" width="40">
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    Adventure Tour
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-70">
+                        <a href="https://www.way4travels.com/type/honeymoon" class="tour-type-link">
+                            <div class="card tour-type-card">
+                                <div class="card-header">
+                                    <div class="header-img">
+                                        <img src="https://www.way4travels.com/storage/309/01J90WMZSZSZRJYFWDGFQ8K2S7.png"
+                                            alt="" width="40">
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    Honeymoon
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-70">
+                        <a href="https://www.way4travels.com/type/bali-honeymoon" class="tour-type-link">
+                            <div class="card tour-type-card">
+                                <div class="card-header">
+                                    <div class="header-img">
+                                        <img src="https://www.way4travels.com/storage/315/01J916Q7CFDXFKQTH4KN14WVZ3.png"
+                                            alt="" width="40">
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    Bali Honeymoon
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+ 
+
+
+    <!-- Scroll Up  -->
+    <div class="progressParent" id="back-top">
+        <svg class="backCircle svg-inner" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"
+                style="transition: stroke-dashoffset 10ms linear; stroke-dasharray: 307.919, 307.919; stroke-dashoffset: 228.787;">
+            </path>
+        </svg>
+    </div>
+    <!-- Add an search-overlay element -->
+    <div class="search-overlay"></div>
+    <!-- jquery-->
+
+    <!-- Login Modal -->
+    <!-- <div class="modal fade" id="loginBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="loginBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form class="modal-content" action="https://www.way4travels.com/login" method="post">
+                <input type="hidden" name="_token" value="ncnjK3GpUKsbLuFZ1Ap149vWu193fVipcO7CXxA9" autocomplete="off">                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="loginBackdropLabel">Login</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body bg-white">
+                    <div class="position-relative contact-form mb-24">
+                        <label class="contact-label">Email </label>
+                        <input class="form-control contact-input" type="email" name="email" value="" placeholder="Enter Your Email">
+                    </div>
+
+                    <div class="contact-form mb-24">
+                        <div class="position-relative ">
+                            <div class="d-flex justify-content-between aligin-items-center">
+                                <label class="contact-label">Password</label>
+                                <a href="https://www.way4travels.com/forgot-password"><span class="text-primary text-15"> Forgot
+                                        password? </span></a>
+                            </div>
+                            <input type="password" class="form-control contact-input password-input"
+                                id="txtPasswordLogin" name="password" placeholder="Enter Password">
+                            <i class="toggle-password ri-eye-line"></i>
+                        </div>
+                    </div>
+                    <div class="login-footer">
+                        <div class="create-account">
+                            <p>
+                                Don’t have an account?
+                                <a href="https://www.way4travels.com/register">
+                                    <span class="text-primary">Register</span>
+                                </a>
+                            </p>
+                        </div>
+                        <a href="https://www.way4travels.com/auth/google"
+                            class="login-btn d-flex align-items-center justify-content-center gap-10">
+                            <img src="/assets/images/icon/google-icon.png" alt="img" class="m-0">
+                            <span> Login with Google</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </div>
+            </form>
+        </div>
+    </div> -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.js"
+        integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    <script src="https://www.way4travels.com/assets/js/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.co/gsap@3/dist/gsap.min.js"></script>
+    <!-- Plugin -->
+    <script src="https://www.way4travels.com/assets/js/plugin.js"></script>
+    <!-- Main js-->
+    <script src="https://www.way4travels.com/assets/js/main.js"></script>
+    <script src="https://www.way4travels.com/assets/js/gsap.js"></script>
+    <script src="https://www.way4travels.com/assets/js/custom.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+   <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+
+    <script>
+
+
+ // Firebase config
+            const firebaseConfig = {
+                apiKey: "AIzaSyA77UnI7njc3Lyg2P2XUjMjYpCJEGQ0BgQ",
+                authDomain: "travenzo.firebaseapp.com",
+                databaseURL: "https://travenzo-default-rtdb.firebaseio.com",
+                projectId: "travenzo",
+                storageBucket: "travenzo.appspot.com",
+                messagingSenderId: "284571894827",
+                appId: "1:284571894827:web:25457cc673c3659a97566e"
+            };
+
+            // Initialize Firebase
+            firebase.initializeApp(firebaseConfig);
+            const db = firebase.database();
+        function loadComponent(url, containerId, callback) {
+            fetch(url)
+                .then(response => response.text())
+                .then(html => {
+                    const container = document.getElementById(containerId);
+                    container.innerHTML = html;
+
+                    // Execute any inline scripts inside the loaded HTML
+                    const scripts = container.querySelectorAll('script');
+                    scripts.forEach(oldScript => {
+                        const newScript = document.createElement('script');
+                        if (oldScript.src) {
+                            newScript.src = oldScript.src;
+                        } else {
+                            newScript.textContent = oldScript.textContent;
+                        }
+                        document.body.appendChild(newScript);
+                    });
+
+                    // Run callback after component is injected
+                    if (callback) callback();
+                })
+                .catch(error => console.error(`Error loading ${url}:`, error));
+        }
+
+        // Load header and THEN initialize Firebase logic
+        loadComponent('header.html', 'header', () => {
+            // ✅ Firebase logic ONLY runs after header is loaded and #internationaltrip exists
+
+           
+            const todosRef = db.ref('packages');
+
+            const internationaltrip = document.getElementById('internationaltrip');
+            const indiantrip = document.getElementById('indiantrip');
+            const festivaltrip = document.getElementById('festivaltrip');
+            if (!internationaltrip || !indiantrip) {
+                console.error("#trip not found after header load.");
+                return;
+            }
+
+            // Load Todos from Firebase
+            todosRef.on('value', snapshot => {
+                internationaltrip.innerHTML = "";
+                indiantrip.innerHTML = "";
+                const data = snapshot.val();
+
+                if (data) {
+                    let hasInternationalTrip = false;
+                    let hasIndianTrip = false;
+
+                    Object.entries(data).forEach(([id, todo]) => {
+                        if (todo.tripTypeName === "international trip" && todo.status === "active") {
+                            hasInternationalTrip = true;
+
+                            const li = document.createElement('li');
+                            li.className = "flex justify-between items-center bg-gray-50 p-1 rounded";
+                            li.innerHTML = `<a href="tour.html?id=${encodeURIComponent(id)}">${todo.name}</a>`;
+                            internationaltrip.appendChild(li);
+
+                        } else if (todo.tripTypeName === "indian trip" && todo.status === "active") {
+                            hasIndianTrip = true;
+
+                            const li = document.createElement('li');
+                            li.className = "flex justify-between items-center bg-gray-50 p-1 rounded";
+                            li.innerHTML = `<a href="tour.html?id=${encodeURIComponent(id)}">${todo.name}</a>`;
+                            indiantrip.appendChild(li);
+                        } else if(todo.tripTypeName === "festival" && todo.status === "active"){
+                            const box = document.createElement('div');
+                            box.className = "col-xl-3 col-lg-4 col-sm-6";
+                            box.innerHTML = `<a class="package-card" href="tour.html?id=${encodeURIComponent(id)}">
+                        <img src="${todo.thumbnailUrl}" class="outer-img" alt="Odisha Pilgrimage">
+                        <div class="image-badge">
+                            <div class="d-flex gap-10">
+                                <p class="light-pera">Popular</p>
+                            </div>
+                        </div>
+                        <div class="package-content">
+                            <h4 class="area-name pb-3">
+                            ${todo.title}
+                            </h4>
+                            <div class="packages-person">
+                                <div class="count">
+                                    <i class="ri-time-line"></i>
+                                    <p class="pera">${todo.duration}</p>
+                                </div>
+                                <div class="count">
+                                    <i class="ri-user-line"></i>
+                                    <p class="pera">₹${todo.cost} PP</p>
+                                </div>
+                            </div>
+                            <div class="price-review justify-content-between">
+                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                    <i class="ri-map-pin-line"></i>
+                                    <div class="name">${todo.place}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>`;   
+                     festivaltrip.appendChild(box);
+                        }
+                    });
+
+                    if (!hasInternationalTrip) {
+                        internationaltrip.innerHTML = "<li class='text-center text-gray-400'>No international trips found!</li>";
+                    }
+
+                    if (!hasIndianTrip) {
+                        indiantrip.innerHTML = "<li class='text-center text-gray-400'>No indian trips found!</li>";
+                    }
+
+                } else {
+                    internationaltrip.innerHTML = "<li class='text-center text-gray-400'>No tasks yet!</li>";
+                    indiantrip.innerHTML = "<li class='text-center text-gray-400'>No tasks yet!</li>";
+                }
+            });
+
+        });
+
+        // Load footer (no Firebase logic needed here)
+        loadComponent('footer.html', 'footer');
+    </script>
+
+
+<script>
+    const galleryRef = db.ref('gallery');
+    
+    // Function to fetch and display gallery images
+    function loadGalleryForFrontend() {
+        const galleryContainer = document.getElementById('dynamicGalleryContainer');
+        
+        galleryRef.on('value', (snapshot) => {
+            const galleryData = [];
+            const data = snapshot.val();
+            
+            if (data) {
+                // Convert Firebase object to array
+                Object.keys(data).forEach(key => {
+                    galleryData.push({
+                        id: key,
+                        ...data[key]
+                    });
+                });
+
+                // Sort by timestamp (newest first)
+                galleryData.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+                // Clear loading placeholder
+                galleryContainer.innerHTML = '';
+
+                // Add images to container
+                galleryData.forEach((item, index) => {
+                    const imgDiv = document.createElement('div');
+                    // First image gets dIWuDV class, others get ixfhTD
+                    imgDiv.className = index === 0 ? 'dIWuDV' : 'ixfhTD';
+                    
+                    // Create image element
+                    const img = document.createElement('img');
+                    img.src = item.imageUrl;
+                    img.alt = "Gallery image";
+                    img.style = "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;object-fit:cover;color:transparent";
+                    
+                    imgDiv.appendChild(img);
+                    
+                    // Add caption if categoryName exists
+                    if (item.categoryName) {
+                        const caption = document.createElement('div');
+                        caption.className = 'gallery-caption';
+                        caption.textContent = item.categoryName;
+                        // imgDiv.appendChild(caption);
+                    }
+                    
+                    galleryContainer.appendChild(imgDiv);
+                });
+            } else {
+                // Fallback if no images found
+                galleryContainer.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <p>No gallery images found. Please check back later.</p>
+                    </div>
+                `;
+            }
+        }, (error) => {
+            console.error("Error loading gallery:", error);
+            galleryContainer.innerHTML = `
+                <div class="col-12 text-center py-5">
+                    <p>Error loading gallery. Please try again later.</p>
+                </div>
+            `;
+        });
+    }
+
+    // Load gallery when DOM is ready
+    document.addEventListener('DOMContentLoaded', loadGalleryForFrontend);
+</script>
+</body>
+
+</html>

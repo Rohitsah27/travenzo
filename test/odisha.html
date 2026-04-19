@@ -1,0 +1,1428 @@
+
+<!DOCTYPE html>
+<html lang="zxx" dir="lrt">
+
+<head>
+
+    <style>
+    /* Optional: Add some styling for captions */
+    .gallery-caption {
+        position: absolute;
+        bottom: 10px;
+        left: 10px;
+        right: 10px;
+        background: rgba(0,0,0,0.5);
+        color: white;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 14px;
+        text-align: center;
+    }
+    
+    /* Spinner styling */
+    .spinner-border {
+        display: inline-block;
+        width: 2rem;
+        height: 2rem;
+        vertical-align: text-bottom;
+        border: 0.25em solid currentColor;
+        border-right-color: transparent;
+        border-radius: 50%;
+        animation: spinner-border .75s linear infinite;
+    }
+    
+    @keyframes spinner-border {
+        to { transform: rotate(360deg); }
+    }
+</style>
+    <script>
+        const setTheme = (theme) => {
+            theme ??= localStorage.theme || "light";
+            document.documentElement.dataset.theme = theme;
+            localStorage.theme = theme;
+        };
+        setTheme();
+    </script>
+    <meta logo="./images/logo (1).png">
+    <meta white-logo="./images/logo (1).png">
+
+    <meta charset="UTF-8">
+
+    <!-- Title -->
+    <title>travenzogo</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" sizes="20x20" href="./images/logo (1).png">
+
+    <!-- Bootstrap CSS (Use local if available) -->
+    <!-- Replace if hosted locally, e.g., /assets/css/bootstrap.min.css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/remixicon.css">
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/plugin.css">
+
+    <!-- Main Style -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/main-style.css">
+    <link rel="stylesheet" type="text/css" href="./assets/css/custom.css">
+
+    <!-- Font Awesome (Replace if hosted locally) -->
+    <!-- Example of replacing: <link rel="stylesheet" href="/assets/css/fontawesome.min.css"> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+        <style>
+        .cat-img {
+            background-image: linear-gradient(rgba(80, 80, 80, 0.1) 47.4%, rgb(0, 0, 0) 90.97%), url(https://www.way4travels.com/storage/79/01J61RR7V8H5X68R0CXP6F2R0T.webp) !important;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center center;
+        }
+
+        .cat-img:before {
+            content: " ";
+            top: 0;
+            background-color: #00000049;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            position: absolute;
+        }
+
+    
+       
+    </style>
+
+ 
+</head>
+
+<body>
+    
+
+    <div id="header"></div>
+
+    <main>
+             <!-- Hero area S t a r t-->
+        <section class="hero-padding-for-three video-overlay position-relative">
+            <!-- Video -->
+            <div class="hero-bg-video">
+                <video class="hero-slider-video video-cover" loop autoplay muted>
+                    <source src="https://videos.pexels.com/video-files/857061/857061-hd_1920_1080_24fps.mp4"
+                        type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <div class="container">
+                <div class="row align-items-center justify-content-center g-4">
+                    <div class="hero-caption-three position-relative text-center z-3">
+                        <h4 class="title wow fadeInUp" data-wow-delay="0.0s">
+                     Soul meets story in every corner of Odisha.
+                        </h4>
+                        <p class="pera wow fadeInUp" data-wow-delay="0.1s">
+                        Every step in Odisha deepens your story — from sacred rituals to sun-kissed shores and soulful rhythms.
+                        </p>
+                    </div>
+                    <!-- <div class="hero-footer justify-content-center position-relative z-3 wow fadeInUp"
+                        data-wow-delay="0.3s">
+                        <div class="all-user">
+                            <div class="happy-user">
+                                <img src="/assets/images/hero/user-1.jpeg" alt="dartdigitalagency">
+                            </div>
+                            <div class="happy-user">
+                                <img src="/assets/images/hero/user-2.png" alt="dartdigitalagency">
+                            </div>
+                            <div class="happy-user">
+                                <img src="/assets/images/hero/user-3.png" alt="dartdigitalagency">
+                            </div>
+                            <div class="happy-user">
+                                <img src="/assets/images/hero/user-4.jpeg" alt="dartdigitalagency">
+                            </div>
+                            <div class="happy-user-count">
+                                <p class="user-count">5k+</p>
+                            </div>
+                            <p class="pera">Happy Customer</p>
+                            <span class="wave-emoji">
+                                <img src="https://www.way4travels.com/assets/images/icon/hand.png" alt="dartdigitalagency">
+                            </span>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+        </section>
+        <!--/ End-of Hero-->
+    <!-- <section class="counter-section">
+        <div class="container">
+            <div class="review-section-wrap">
+                <div class="row justify-content-center">
+                    <div class="col-md-4">
+                        <div class="flex justify-content-center">
+                            <div class="logo">
+                                <img src="https://ik.imagekit.io/workcations/gallery/landing-pages/social/google.png"
+                                    width="300" alt="">
+                            </div>
+                            <div class="counter ps-2">
+                                <div class="count">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#FEC105"
+                                        class="bi bi-star-fill" viewBox="0 0 16 16">
+                                        <path
+                                            d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                                    </svg> 4.9
+                                </div>
+                                <div class="total">(10770 reviews)</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="flex justify-content-center">
+                            <div class="logo">
+                                <img src="https://ik.imagekit.io/workcations/gallery/landing-pages/social/tripadvisor.png"
+                                    width="300" alt="">
+                            </div>
+                            <div class="counter ps-2">
+                                <div class="count">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#FEC105"
+                                        class="bi bi-star-fill" viewBox="0 0 16 16">
+                                        <path
+                                            d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                                    </svg> 5.0
+                                </div>
+                                <div class="total">(3275 reviews)</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="flex justify-content-center">
+                            <div class="logo">
+                                <img src="https://ik.imagekit.io/workcations/gallery/landing-pages/social/facebook.png"
+                                    width="300" alt="">
+                            </div>
+                            <div class="counter ps-2">
+                                <div class="count">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#FEC105"
+                                        class="bi bi-star-fill" viewBox="0 0 16 16">
+                                        <path
+                                            d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                                    </svg> 4.9
+                                </div>
+                                <div class="total">(1031 reviews)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+            <section class="about-section mt-5">
+            <div class="container">
+                <div class="about-wrapp">
+                    <div class="iudsf hywus">
+                                                    <h2 class="title">About Odisha Tour Packages:</h2>
+                            <div><p>Namaskar! Welcome to Odisha — a land where ancient traditions meet natural splendor, and every experience leaves a lasting imprint on your soul. From majestic temples and sacred festivals to pristine beaches and tribal heartlands, Odisha offers a journey like no other. Our thoughtfully designed Odisha tour packages promise seamless travel, rich cultural immersion, and expert guidance — ensuring your time in this mystical state is truly unforgettable.</p></div>
+                                            </div>
+                    <button class="btn-secondary-sm radius-30 about-btn-sehj mt-3">
+                        <span>Read more</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+     <section class="package-area section-padding2">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-7 col-lg-7">
+                <div class="section-title">
+                    <h4 class="title">
+                        Featured Spiritual Packages
+                    </h4>
+                </div>
+            </div>
+        </div>
+        <div class="row g-4" id="odishatrip">
+        <!-- content will dynamically loaded here -->
+        </div>
+    </div>
+</section>
+
+            <!-- <section class="news-area section-padding2">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="section-title position-relative mb-60">
+                            <h4 class="title pb-3">
+                                Discover Vietnam&#039;s Exciting Adventures and Experience the Ultimate Thrill!
+                            </h4>
+                            <p>Vietnam, with its varied landscapes and vibrant culture, is a paradise for thrill-seekers. Whether you’re trekking through the mountains or kayaking in the ocean, there’s an adventure waiting for every traveler.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-4 activities">
+                                            <div class="col-xl-4 col-lg-4 col-sm-6">
+                            <article class="news-card-two">
+                                <figure class="news-banner-two imgEffect">
+                                    <img src="https://way4travels.com/storage//trekking-in-sapa_2UKDPDG9C.webp" alt="dartdigitalagency">
+                                </figure>
+                                <div class="news-content">
+                                    <div class="heading apx-time mb-3">
+                                        <span class="heading-pera">1 day approx</span>
+                                    </div>
+                                    <h4 class="title mb-1">
+                                        Trekking
+                                    </h4>
+                                    <p>Sapa&#039;s breathtaking rice terraces and mountains create an unforgettable trekking experience, rich with opportunities to immerse in local culture.</p>
+                                    <div class="news-info justify-content-end pt-3">
+                                        <a href="https://www.google.com/maps/place/Sa+Pa,+Lao+Cai,+Vietnam/@22.3476853,103.7757382,13z/data=!3m1!4b1!4m6!3m5!1s0x36cd416833ee9ad5:0xe1f42da2bbc76727!8m2!3d22.3363608!4d103.8437852!16zL20vMDdoOHk3?coh=164777&amp;entry=tt&amp;shorturl=1" class="time flex align-items-center link-color">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="currentColor" class="bi bi-geo-alt-fill me-1" viewBox="0 0 16 16">
+                                                <path
+                                                    d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6" />
+                                            </svg>
+                                            Sapa</a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                                            <div class="col-xl-4 col-lg-4 col-sm-6">
+                            <article class="news-card-two">
+                                <figure class="news-banner-two imgEffect">
+                                    <img src="https://way4travels.com/storage//scuba-diving-in-nha-trang_Sjon8U5cK.webp" alt="dartdigitalagency">
+                                </figure>
+                                <div class="news-content">
+                                    <div class="heading apx-time mb-3">
+                                        <span class="heading-pera">1 hour approx</span>
+                                    </div>
+                                    <h4 class="title mb-1">
+                                        Scuba Diving
+                                    </h4>
+                                    <p>In Nha Trang, the clear waters invite scuba diving enthusiasts to explore vibrant marine life and breathtaking coral reefs below the surface.</p>
+                                    <div class="news-info justify-content-end pt-3">
+                                        <a href="https://www.google.com/maps/place/Nha+Trang,+Kh%C3%A1nh+H%C3%B2a,+Vietnam/@12.2597565,109.0816825,11z/data=!3m1!4b1!4m6!3m5!1s0x3170677811cc886f:0x5c4bbc0aa81edcb9!8m2!3d12.2529152!4d109.1899018!16zL20vMDQ0Y2p2?coh=164777&amp;entry=tt&amp;shorturl=1" class="time flex align-items-center link-color">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="currentColor" class="bi bi-geo-alt-fill me-1" viewBox="0 0 16 16">
+                                                <path
+                                                    d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6" />
+                                            </svg>
+                                            Nha Trang</a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                                            <div class="col-xl-4 col-lg-4 col-sm-6">
+                            <article class="news-card-two">
+                                <figure class="news-banner-two imgEffect">
+                                    <img src="https://way4travels.com/storage//kayaking-in-ha-long-bay_a28-DlHdv.webp" alt="dartdigitalagency">
+                                </figure>
+                                <div class="news-content">
+                                    <div class="heading apx-time mb-3">
+                                        <span class="heading-pera">4 hours approx</span>
+                                    </div>
+                                    <h4 class="title mb-1">
+                                        Kayaking
+                                    </h4>
+                                    <p>Kayaking in the emerald waters of Ha Long Bay provides a unique view of limestone islands and secret caves waiting to be discovered.</p>
+                                    <div class="news-info justify-content-end pt-3">
+                                        <a href="https://www.google.com/maps/place/H%E1%BA%A1+Long+Bay/@20.8437074,106.9848096,11z/data=!3m1!4b1!4m6!3m5!1s0x314a5796518cee87:0x55c6b0bcc85478db!8m2!3d20.9100512!4d107.1839024!16zL20vMDFmeG16?coh=164777&amp;entry=tt&amp;shorturl=1" class="time flex align-items-center link-color">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="currentColor" class="bi bi-geo-alt-fill me-1" viewBox="0 0 16 16">
+                                                <path
+                                                    d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6" />
+                                            </svg>
+                                            Ha Long Bay</a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                                            <div class="col-xl-4 col-lg-4 col-sm-6">
+                            <article class="news-card-two">
+                                <figure class="news-banner-two imgEffect">
+                                    <img src="https://way4travels.com/storage//white-water-rafting.webp" alt="dartdigitalagency">
+                                </figure>
+                                <div class="news-content">
+                                    <div class="heading apx-time mb-3">
+                                        <span class="heading-pera">2 hours approx</span>
+                                    </div>
+                                    <h4 class="title mb-1">
+                                        White Water Rafting
+                                    </h4>
+                                    <p>Experience an adrenaline rush with white water rafting in Da Lat, featuring thrilling rapids and stunning landscapes in the Central Highlands.</p>
+                                    <div class="news-info justify-content-end pt-3">
+                                        <a href="https://www.google.com/maps/place/Dalat,+Lam+Dong,+Vietnam/@11.9039109,108.4507227,12z/data=!3m1!4b1!4m6!3m5!1s0x317112fef20988b1:0xad5f228b672bf930!8m2!3d11.9404192!4d108.4583132!16zL20vMDZjbDly?entry=ttu&amp;g_ep=EgoyMDI0MDkyMy4wIKXMDSoASAFQAw%3D%3D" class="time flex align-items-center link-color">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="currentColor" class="bi bi-geo-alt-fill me-1" viewBox="0 0 16 16">
+                                                <path
+                                                    d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6" />
+                                            </svg>
+                                            Da Lat</a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                                            <div class="col-xl-4 col-lg-4 col-sm-6">
+                            <article class="news-card-two">
+                                <figure class="news-banner-two imgEffect">
+                                    <img src="https://way4travels.com/storage//sandboarding-vietnam.webp" alt="dartdigitalagency">
+                                </figure>
+                                <div class="news-content">
+                                    <div class="heading apx-time mb-3">
+                                        <span class="heading-pera">3 hours approx</span>
+                                    </div>
+                                    <h4 class="title mb-1">
+                                        Sandboarding
+                                    </h4>
+                                    <p>At Mui Ne&#039;s dramatic sand dunes, enjoy an exhilarating sandboarding adventure while taking in breathtaking sunset views and kite-surfing options.</p>
+                                    <div class="news-info justify-content-end pt-3">
+                                        <a href="https://www.google.com/maps/place/M%C5%A9i+N%C3%A9,+Phan+Thiet,+B%C3%ACnh+Thu%E1%BA%ADn,+Vietnam/@10.9604389,108.3107692,13z/data=!3m1!4b1!4m6!3m5!1s0x31768e4c7f7c96b5:0x1a406b72c1020724!8m2!3d10.9332105!4d108.2871837!16s%2Fm%2F027hfnp?entry=ttu&amp;g_ep=EgoyMDI0MDkyMy4wIKXMDSoASAFQAw%3D%3D" class="time flex align-items-center link-color">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="currentColor" class="bi bi-geo-alt-fill me-1" viewBox="0 0 16 16">
+                                                <path
+                                                    d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6" />
+                                            </svg>
+                                            Mui Ne</a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                                            <div class="col-xl-4 col-lg-4 col-sm-6">
+                            <article class="news-card-two">
+                                <figure class="news-banner-two imgEffect">
+                                    <img src="https://way4travels.com/storage//rock-climbing-vietnam.webp" alt="dartdigitalagency">
+                                </figure>
+                                <div class="news-content">
+                                    <div class="heading apx-time mb-3">
+                                        <span class="heading-pera">4 hours approx</span>
+                                    </div>
+                                    <h4 class="title mb-1">
+                                        Rock Climbing
+                                    </h4>
+                                    <p>Cat Ba Island&#039;s towering limestone cliffs present a challenging rock climbing opportunity, offering spectacular vistas of Lan Ha Bay below.</p>
+                                    <div class="news-info justify-content-end pt-3">
+                                        <a href="https://www.google.com/maps/place/C%C3%A1t+B%C3%A0+Island/@20.7999997,106.999722,15z/data=!3m1!4b1!4m6!3m5!1s0x314a43536e7a4ca1:0xee3e717611bf8a1d!8m2!3d20.8!4d106.999722!16zL20vMDhkeDFs?entry=ttu&amp;g_ep=EgoyMDI0MDkyMy4wIKXMDSoASAFQAw%3D%3D" class="time flex align-items-center link-color">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="currentColor" class="bi bi-geo-alt-fill me-1" viewBox="0 0 16 16">
+                                                <path
+                                                    d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6" />
+                                            </svg>
+                                            Cat Ba Island</a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                                    </div>
+            </div>
+        </section> -->
+    
+            <!-- <section class="news-area section-padding2">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="section-title position-relative mb-60">
+                            <h4 class="title pb-3">
+                                Discover Vietnam&#039;s Top Destinations: From Hanoi to Ho Chi Minh!
+                            </h4>
+                            <p>Vietnam is a country brimming with vibrant culture, breathtaking landscapes, and a deep historical tapestry. Whether you’re wandering through the lively streets of Hanoi and Ho Chi Minh City or relaxing on the serene beaches of Nha Trang and Da Nang, there’s an endless array of experiences waiting to be uncovered.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-4 activities">
+                                            <div class="col-xl-4 col-lg-4 col-sm-6">
+                            <article class="news-card-two">
+                                <figure class="news-banner-two imgEffect">
+                                    <img src="https://way4travels.com/storage//ha-long-bay_2EHoWnYnK.webp" alt="dartdigitalagency">
+                                </figure>
+                                <div class="news-content">
+                                    <h4 class="title mb-1">
+                                        Ha Long Bay
+                                    </h4>
+                                    <p>A UNESCO World Heritage Site, Ha Long Bay boasts thousands of limestone islands, making it a must-see destination in Vietnam.</p>
+                                    <div class="news-info justify-content-end pt-3">
+                                        <a href="https://www.google.com/maps/place/H%E1%BA%A1+Long+Bay/@20.8437074,106.9848096,11z/data=!3m1!4b1!4m6!3m5!1s0x314a5796518cee87:0x55c6b0bcc85478db!8m2!3d20.9100512!4d107.1839024!16zL20vMDFmeG16?coh=164777&amp;entry=tt&amp;shorturl=1" class="time flex align-items-center link-color">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="currentColor" class="bi bi-geo-alt-fill me-1" viewBox="0 0 16 16">
+                                                <path
+                                                    d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6" />
+                                            </svg>
+                                            Ha Long Bay</a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                                            <div class="col-xl-4 col-lg-4 col-sm-6">
+                            <article class="news-card-two">
+                                <figure class="news-banner-two imgEffect">
+                                    <img src="https://way4travels.com/storage//hoi-an_V1P7n-Rvp.webp" alt="dartdigitalagency">
+                                </figure>
+                                <div class="news-content">
+                                    <h4 class="title mb-1">
+                                        Hoi An
+                                    </h4>
+                                    <p>Hoi An enchants with its preserved ancient town, colorful lanterns, and delectable cuisine, drawing visitors from across the globe.</p>
+                                    <div class="news-info justify-content-end pt-3">
+                                        <a href="https://www.google.com/maps/place/H%E1%BB%99i+An,+Qu%E1%BA%A3ng+Nam,+Vietnam/@15.9185598,108.2522539,11z/data=!3m1!4b1!4m6!3m5!1s0x31420dd4e1353a7b:0xae336435edfcca3!8m2!3d15.8800584!4d108.3380469!16zL20vMDZmYnBk?coh=164777&amp;entry=tt&amp;shorturl=1" class="time flex align-items-center link-color">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="currentColor" class="bi bi-geo-alt-fill me-1" viewBox="0 0 16 16">
+                                                <path
+                                                    d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6" />
+                                            </svg>
+                                            Hoi An</a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                                            <div class="col-xl-4 col-lg-4 col-sm-6">
+                            <article class="news-card-two">
+                                <figure class="news-banner-two imgEffect">
+                                    <img src="https://way4travels.com/storage//ho-chi-minh-city.webp" alt="dartdigitalagency">
+                                </figure>
+                                <div class="news-content">
+                                    <h4 class="title mb-1">
+                                        Ho Chi Minh City
+                                    </h4>
+                                    <p>Formerly Saigon, Ho Chi Minh City is a vibrant metropolis brimming with rich history, culture, and mouthwatering street food.</p>
+                                    <div class="news-info justify-content-end pt-3">
+                                        <a href="https://www.google.com/maps/place/Ho+Chi+Minh+City,+Vietnam/@10.755446,106.0356434,9z/data=!3m1!4b1!4m6!3m5!1s0x317529292e8d3dd1:0xf15f5aad773c112b!8m2!3d10.8230989!4d106.6296638!16zL20vMGhuNGg?coh=164777&amp;entry=tt&amp;shorturl=1" class="time flex align-items-center link-color">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="currentColor" class="bi bi-geo-alt-fill me-1" viewBox="0 0 16 16">
+                                                <path
+                                                    d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6" />
+                                            </svg>
+                                            Ho Chi Minh City</a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                                            <div class="col-xl-4 col-lg-4 col-sm-6">
+                            <article class="news-card-two">
+                                <figure class="news-banner-two imgEffect">
+                                    <img src="https://way4travels.com/storage//nha-trang.webp" alt="dartdigitalagency">
+                                </figure>
+                                <div class="news-content">
+                                    <h4 class="title mb-1">
+                                        Nha Trang
+                                    </h4>
+                                    <p>Nha Trang is a thriving coastal city known for its clear waters, stunning beaches, and a variety of exciting water sports.</p>
+                                    <div class="news-info justify-content-end pt-3">
+                                        <a href="https://www.google.com/maps/place/Nha+Trang,+Kh%C3%A1nh+H%C3%B2a,+Vietnam/@12.2597565,109.0816825,11z/data=!3m1!4b1!4m6!3m5!1s0x3170677811cc886f:0x5c4bbc0aa81edcb9!8m2!3d12.2529152!4d109.1899018!16zL20vMDQ0Y2p2?coh=164777&amp;entry=tt&amp;shorturl=1" class="time flex align-items-center link-color">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="currentColor" class="bi bi-geo-alt-fill me-1" viewBox="0 0 16 16">
+                                                <path
+                                                    d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6" />
+                                            </svg>
+                                            Nha Trang</a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                                            <div class="col-xl-4 col-lg-4 col-sm-6">
+                            <article class="news-card-two">
+                                <figure class="news-banner-two imgEffect">
+                                    <img src="https://way4travels.com/storage//sapa.webp" alt="dartdigitalagency">
+                                </figure>
+                                <div class="news-content">
+                                    <h4 class="title mb-1">
+                                        Sapa
+                                    </h4>
+                                    <p>Nestled in northern Vietnam, Sapa is famed for its breathtaking rice terraces and the unique cultures of its hill tribe communities.</p>
+                                    <div class="news-info justify-content-end pt-3">
+                                        <a href="https://www.google.com/maps/place/Sa+Pa,+Lao+Cai,+Vietnam/@22.3476111,103.8169384,13z/data=!3m1!4b1!4m6!3m5!1s0x36cd416833ee9ad5:0xe1f42da2bbc76727!8m2!3d22.3363608!4d103.8437852!16zL20vMDdoOHk3?entry=ttu&amp;g_ep=EgoyMDI0MDkyMy4wIKXMDSoASAFQAw%3D%3D" class="time flex align-items-center link-color">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="currentColor" class="bi bi-geo-alt-fill me-1" viewBox="0 0 16 16">
+                                                <path
+                                                    d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6" />
+                                            </svg>
+                                            Sapa</a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                                            <div class="col-xl-4 col-lg-4 col-sm-6">
+                            <article class="news-card-two">
+                                <figure class="news-banner-two imgEffect">
+                                    <img src="https://way4travels.com/storage//da-nang.webp" alt="dartdigitalagency">
+                                </figure>
+                                <div class="news-content">
+                                    <h4 class="title mb-1">
+                                        Da Nang
+                                    </h4>
+                                    <p>Da Nang is a coastal gem featuring beautiful beaches, majestic mountains, and numerous cultural and historical sites to explore.</p>
+                                    <div class="news-info justify-content-end pt-3">
+                                        <a href="https://www.google.com/maps/place/Da+Nang,+Vietnam/@16.0722167,107.7484392,10z/data=!3m1!4b1!4m6!3m5!1s0x314219c792252a13:0x1df0cb4b86727e06!8m2!3d16.0544563!4d108.0717219!16zL20vMDI2eXFm?coh=164777&amp;entry=tt&amp;shorturl=1" class="time flex align-items-center link-color">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="currentColor" class="bi bi-geo-alt-fill me-1" viewBox="0 0 16 16">
+                                                <path
+                                                    d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6" />
+                                            </svg>
+                                            Da Nang</a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                                    </div>
+            </div>
+        </section> -->
+    
+            <section class="section-padding2 culinary-section">
+            <div class="position-relative">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="section-title position-relative mb-60">
+                                <h4 class="title pb-3">
+                                    Odisha's Handcrafted Treasures: A Shopper's Paradise!
+                                </h4>
+                                <p>Odisha’s traditional crafts and artisanal heritage come alive in its vibrant markets. From intricate silver filigree to colorful appliqué work, every item tells a story of skill, culture, and timeless beauty — perfect for collectors, travelers, and art lovers alike.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-4" id="dyrecipe">
+                           <!-- dynamic recipe will load here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+    
+            <!-- <section class="news-area section-padding2">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="section-title position-relative mb-60">
+                            <h4 class="title pb-3">
+                                Top Shopping Destinations in Vietnam: Must-Visit Markets
+                            </h4>
+                            <p>Vietnam is a shopper’s dream, featuring lively markets, upscale boutiques, and street vendors selling everything from unique souvenirs to luxury fashion. Discover the best shopping destinations in Vietnam for an unforgettable retail adventure.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-4 activities">
+                                            <div class="col-xl-4 col-lg-4 col-sm-6">
+                            <article class="news-card-two">
+                                <figure class="news-banner-two imgEffect">
+                                    <img src="https://way4travels.com/storage//ben-thanh-market-vietnam.webp" alt="dartdigitalagency">
+                                </figure>
+                                <div class="news-content">
+                                    <div class="heading apx-time mb-3">
+                                        <span class="heading-pera">06:00 AM - 06:00 PM</span>
+                                    </div>
+                                    <h4 class="title mb-1">
+                                        Ben Thanh Market
+                                    </h4>
+                                    <p>Shop For: <strong>Souvenirs</strong></p>
+                                    <div class="news-info justify-content-end pt-3">
+                                        <a href="https://www.google.com/maps/place/Ho+Chi+Minh+City,+Vietnam/@10.755446,106.0356434,9z/data=!3m1!4b1!4m6!3m5!1s0x317529292e8d3dd1:0xf15f5aad773c112b!8m2!3d10.8230989!4d106.6296638!16zL20vMGhuNGg?coh=164777&amp;entry=tt&amp;shorturl=1" class="time flex align-items-center link-color">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="currentColor" class="bi bi-geo-alt-fill me-1" viewBox="0 0 16 16">
+                                                <path
+                                                    d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6">
+                                                </path>
+                                            </svg>
+                                            Ho Chi Minh City</a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                                            <div class="col-xl-4 col-lg-4 col-sm-6">
+                            <article class="news-card-two">
+                                <figure class="news-banner-two imgEffect">
+                                    <img src="https://way4travels.com/storage//hoi-an-night-market-handicrafts.webp" alt="dartdigitalagency">
+                                </figure>
+                                <div class="news-content">
+                                    <div class="heading apx-time mb-3">
+                                        <span class="heading-pera">05:00 PM - 11:00 PM</span>
+                                    </div>
+                                    <h4 class="title mb-1">
+                                        Hoi An Night Market
+                                    </h4>
+                                    <p>Shop For: <strong>Handicrafts</strong></p>
+                                    <div class="news-info justify-content-end pt-3">
+                                        <a href="https://www.google.com/maps/place/H%E1%BB%99i+An,+Qu%E1%BA%A3ng+Nam,+Vietnam/@15.9185598,108.2522539,11z/data=!3m1!4b1!4m6!3m5!1s0x31420dd4e1353a7b:0xae336435edfcca3!8m2!3d15.8800584!4d108.3380469!16zL20vMDZmYnBk?coh=164777&amp;entry=tt&amp;shorturl=1" class="time flex align-items-center link-color">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="currentColor" class="bi bi-geo-alt-fill me-1" viewBox="0 0 16 16">
+                                                <path
+                                                    d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6">
+                                                </path>
+                                            </svg>
+                                            Hoi An</a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                                            <div class="col-xl-4 col-lg-4 col-sm-6">
+                            <article class="news-card-two">
+                                <figure class="news-banner-two imgEffect">
+                                    <img src="https://way4travels.com/storage//dong-xuan-market_K--YwdSF4.webp" alt="dartdigitalagency">
+                                </figure>
+                                <div class="news-content">
+                                    <div class="heading apx-time mb-3">
+                                        <span class="heading-pera">06:00 AM - 07:00 PM</span>
+                                    </div>
+                                    <h4 class="title mb-1">
+                                        Dong Xuan Market
+                                    </h4>
+                                    <p>Shop For: <strong>Traditional Vietnamese items</strong></p>
+                                    <div class="news-info justify-content-end pt-3">
+                                        <a href="https://www.google.com/maps/place/Hanoi,+Vietnam/@20.9736893,104.9931123,9z/data=!3m1!4b1!4m6!3m5!1s0x3135008e13800a29:0x2987e416210b90d!8m2!3d21.0031177!4d105.8201408!16s%2Fg%2F11clt0ky_h?coh=164777&amp;entry=tt&amp;shorturl=1" class="time flex align-items-center link-color">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="currentColor" class="bi bi-geo-alt-fill me-1" viewBox="0 0 16 16">
+                                                <path
+                                                    d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6">
+                                                </path>
+                                            </svg>
+                                            Hanoi</a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                                            <div class="col-xl-4 col-lg-4 col-sm-6">
+                            <article class="news-card-two">
+                                <figure class="news-banner-two imgEffect">
+                                    <img src="https://way4travels.com/storage//vincom-center.webp" alt="dartdigitalagency">
+                                </figure>
+                                <div class="news-content">
+                                    <div class="heading apx-time mb-3">
+                                        <span class="heading-pera">10:00 AM - 10:00 PM</span>
+                                    </div>
+                                    <h4 class="title mb-1">
+                                        Vincom Center
+                                    </h4>
+                                    <p>Shop For: <strong>Cosmetics</strong></p>
+                                    <div class="news-info justify-content-end pt-3">
+                                        <a href="https://www.google.com/maps/place/Ho+Chi+Minh+City,+Vietnam/@10.754792,106.6952276,10z/data=!3m1!4b1!4m6!3m5!1s0x317529292e8d3dd1:0xf15f5aad773c112b!8m2!3d10.8230989!4d106.6296638!16zL20vMGhuNGg?entry=ttu&amp;g_ep=EgoyMDI0MDkyMy4wIKXMDSoASAFQAw%3D%3D" class="time flex align-items-center link-color">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="currentColor" class="bi bi-geo-alt-fill me-1" viewBox="0 0 16 16">
+                                                <path
+                                                    d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6">
+                                                </path>
+                                            </svg>
+                                            Ho Chi Minh City</a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                                            <div class="col-xl-4 col-lg-4 col-sm-6">
+                            <article class="news-card-two">
+                                <figure class="news-banner-two imgEffect">
+                                    <img src="https://way4travels.com/storage//saigon-square-vietnam.webp" alt="dartdigitalagency">
+                                </figure>
+                                <div class="news-content">
+                                    <div class="heading apx-time mb-3">
+                                        <span class="heading-pera">09:00 AM - 10:00 PM</span>
+                                    </div>
+                                    <h4 class="title mb-1">
+                                        Saigon Square
+                                    </h4>
+                                    <p>Shop For: <strong>Jewelry</strong></p>
+                                    <div class="news-info justify-content-end pt-3">
+                                        <a href="https://www.google.com/maps/place/Ho+Chi+Minh+City,+Vietnam/@10.755446,106.0356434,9z/data=!3m1!4b1!4m6!3m5!1s0x317529292e8d3dd1:0xf15f5aad773c112b!8m2!3d10.8230989!4d106.6296638!16zL20vMGhuNGg?coh=164777&amp;entry=tt&amp;shorturl=1" class="time flex align-items-center link-color">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="currentColor" class="bi bi-geo-alt-fill me-1" viewBox="0 0 16 16">
+                                                <path
+                                                    d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6">
+                                                </path>
+                                            </svg>
+                                            Ho Chi Minh City</a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                                            <div class="col-xl-4 col-lg-4 col-sm-6">
+                            <article class="news-card-two">
+                                <figure class="news-banner-two imgEffect">
+                                    <img src="https://way4travels.com/storage//sapa-market-handicrafts.webp" alt="dartdigitalagency">
+                                </figure>
+                                <div class="news-content">
+                                    <div class="heading apx-time mb-3">
+                                        <span class="heading-pera">06:00 AM - 09:00 PM</span>
+                                    </div>
+                                    <h4 class="title mb-1">
+                                        Sapa Market
+                                    </h4>
+                                    <p>Shop For: <strong>Handicrafts</strong></p>
+                                    <div class="news-info justify-content-end pt-3">
+                                        <a href="https://www.google.com/maps/place/Sa+Pa,+Lao+Cai,+Vietnam/@22.3476111,103.8169384,13z/data=!3m1!4b1!4m6!3m5!1s0x36cd416833ee9ad5:0xe1f42da2bbc76727!8m2!3d22.3363608!4d103.8437852!16zL20vMDdoOHk3?entry=ttu&amp;g_ep=EgoyMDI0MDkyMy4wIKXMDSoASAFQAw%3D%3D" class="time flex align-items-center link-color">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="currentColor" class="bi bi-geo-alt-fill me-1" viewBox="0 0 16 16">
+                                                <path
+                                                    d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6">
+                                                </path>
+                                            </svg>
+                                            Sapa</a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                                    </div>
+            </div>
+        </section> -->
+        
+  
+        <!-- Gallery Section start -->
+<section class="section-padding2 gallery-see">
+    <div class="container">
+        <div class="section-title text-center">
+            <h4 class="title text-center">
+                Gallery
+            </h4>
+            <span class="highlights fancy-font font-400 pt-3">Captured Celebrations, Eternal Memories</span>
+        </div>
+        <div class="dhGIJn" id="dynamicGalleryContainer">
+            <!-- Loading placeholder -->
+            <div class="text-center py-5">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-2">Loading gallery images...</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Gallery Section End -->
+<script>
+    document.querySelector('.prev-arrow').addEventListener('click', function() {
+    const container = document.querySelector('.jbIGue');
+    container.scrollBy({
+        left: -container.clientWidth,
+        behavior: 'smooth'
+    });
+});
+
+document.querySelector('.next-arrow').addEventListener('click', function() {
+    const container = document.querySelector('.jbIGue');
+    container.scrollBy({
+        left: container.clientWidth,
+        behavior: 'smooth'
+    });
+});
+
+</script>    
+<!-- <section class="section-padding2 secret-sauce">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="section-title text-center">
+                                        <span class="highlights fancy-font font-400">Why Way4travels Adventure</span>
+                    <h4 class="title text-center">
+                        Way4travels Adventure Secret Sauce
+                    </h4>
+                </div>
+            </div>
+            <div class="-1 KxrUR">
+                <svg viewBox="0 0 32 32" aria-hidden="true" class="-2 prev-arrow gVgBLA"><path d="M14.19 16.005l7.869 7.868-2.129 2.129-9.996-9.997L19.937 6.002l2.127 2.129z"></path></svg>
+
+                    <div class="-6 dhjVRE">
+                        <div class="-7 jbIGue">
+                                                        <div class="-8 jeDmNW">
+                                <div class="-10 efrelH">No Third Party Mess</div>
+                                <div class="-11 cKGsPd">100 percent in-house operations for all trips! No third parties involved, hence no fishy claims!</div>
+                                <img alt="sauce-logo" src="https://way4travels.com/storage/sauceBg1.svg" decoding="async" data-nimg="fill" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                            </div>
+                                                        <div class="-8 jeDmNW">
+                                <div class="-10 efrelH">Transparency &amp; Security</div>
+                                <div class="-11 cKGsPd">Real-time monitoring of all trips by ground team! All routes and weather conditions are accurately updated!</div>
+                                <img alt="sauce-logo" src="https://way4travels.com/storage/sauceBg2.svg" decoding="async" data-nimg="fill" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                            </div>
+                                                        <div class="-8 jeDmNW">
+                                <div class="-10 efrelH">Co-Travelers Filtering</div>
+                                <div class="-11 cKGsPd">Multi-step filtering to bring only like-minded people together! That’s our key to have fuss-free trips!</div>
+                                <img alt="sauce-logo" src="https://way4travels.com/storage/sauceBg3.svg" decoding="async" data-nimg="fill" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                            </div>
+                                                        <div class="-8 jeDmNW">
+                                <div class="-10 efrelH">One Stop Hassle Free Experience</div>
+                                <div class="-11 cKGsPd">Comfortable stays, trained drivers, hospitable staff, and friendly trip leaders put together that one memorable trip for you!</div>
+                                <img alt="sauce-logo" src="https://way4travels.com/storage/sauceBg4.svg" decoding="async" data-nimg="fill" loading="lazy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                            </div>
+                                                    </div>
+                    </div>
+
+                <svg viewBox="0 0 32 32" aria-hidden="true" class="next-arrow ekPGNJ"><path d="M18.629 15.997l-7.083-7.081L13.462 7l8.997 8.997L13.457 25l-1.916-1.916z"></path></svg>
+            </div>            
+        </div>
+    </div>
+</section> -->
+<script>
+    document.querySelector('.prev-arrow').addEventListener('click', function() {
+    const container = document.querySelector('.jbIGue');
+    container.scrollBy({
+        left: -container.clientWidth,
+        behavior: 'smooth'
+    });
+});
+
+document.querySelector('.next-arrow').addEventListener('click', function() {
+    const container = document.querySelector('.jbIGue');
+    container.scrollBy({
+        left: container.clientWidth,
+        behavior: 'smooth'
+    });
+});
+
+</script> 
+     <!-- News S t a r t -->
+      <section class="news-area section-padding2">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-7 col-lg-7">
+                <div class="section-title text-center mx-605 mx-auto position-relative mb-60">
+                    <span class="highlights" style="color: #4CAFAD;">Odisha Travel Journal</span>
+                    <h4 class="title">
+                        Discover the Soul of Odisha
+                    </h4>
+                </div>
+            </div>
+        </div>
+        <div class="row g-4" id="showblogs">
+            <!-- Latest 3 published blogs will appear here -->
+        </div>
+        <div class="col-12 text-center pb-5">
+            <div class="section-button d-inline-block" style="color: #4CAFAD;">
+                <a href="blog.html" style="color: #4CAFAD;">
+                    <div class="btn-primary-icon-sm" style="color: #4CAFAD;">
+                        <p class="pera">View All Travel Guides</p>
+                        <i class="ri-arrow-right-up-line"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+        <!--/ End of News -->
+</main>
+
+
+   <section>
+        <div class="section-hsosje">
+            <!-- <div class="gaxKaO">
+                <img alt="" src=""
+                    style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent; ">
+            </div> -->
+            <!-- <div class="dbnAnN">
+                <img alt="" src="cta-banner-phn.jpg"
+                    style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent;">
+            </div> -->
+            <div class="sc-62cb8aa3-1 fkRjzg rounded-2xl" style="border-radius: 100px;">
+                <div style="width: 100%;">
+                    <div class="gbcnKf">Didn’t find what you were looking for?</div>
+                    <div class="gDCPMA">Connect with our experts! Get the best itineraries and offers!</div>
+                </div>
+                <a href="contact.html" class="fezNqc" 
+                    style="background-color: white; color: #4CAFAD;">Connect Now</a>
+            </div>
+        </div>
+    </section>
+
+<div id="footer"></div>
+<a href="https://wa.link/ef6qnj" target="_blank" rel="nofollow" class="whatsapp_link">
+   <i class="ri-whatsapp-line"></i>
+</a>
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="tourType" aria-labelledby="tourTypeLabel">
+      <div class="offcanvas-header">
+          <h5 class="offcanvas-title" id="tourTypeLabel">Tour Type</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body">
+          <div>
+              <div class="row pt-5">
+                                  <div class="col-md-4 mb-70">
+                      <a href="https://way4travels.com/type/adventure-tour" class="tour-type-link">
+                          <div class="card tour-type-card">
+                              <div class="card-header">
+                                  <div class="header-img">
+                                      <img src="https://www.way4travels.com/storage/142/01J7D97ACCD0WNCTFPSEAX9486.png" alt="" width="40">
+                                  </div>
+                              </div>
+                              <div class="card-body">
+                                  Adventure Tour
+                              </div>
+                          </div>
+                      </a>
+                  </div>
+                                    <div class="col-md-4 mb-70">
+                      <a href="https://way4travels.com/type/honeymoon" class="tour-type-link">
+                          <div class="card tour-type-card">
+                              <div class="card-header">
+                                  <div class="header-img">
+                                      <img src="https://www.way4travels.com/storage/309/01J90WMZSZSZRJYFWDGFQ8K2S7.png" alt="" width="40">
+                                  </div>
+                              </div>
+                              <div class="card-body">
+                                  Honeymoon
+                              </div>
+                          </div>
+                      </a>
+                  </div>
+                                    <div class="col-md-4 mb-70">
+                      <a href="https://way4travels.com/type/bali-honeymoon" class="tour-type-link">
+                          <div class="card tour-type-card">
+                              <div class="card-header">
+                                  <div class="header-img">
+                                      <img src="https://www.way4travels.com/storage/315/01J916Q7CFDXFKQTH4KN14WVZ3.png" alt="" width="40">
+                                  </div>
+                              </div>
+                              <div class="card-body">
+                                  Bali Honeymoon
+                              </div>
+                          </div>
+                      </a>
+                  </div>
+                                </div>
+          </div>
+      </div>
+  </div>
+
+  
+
+
+    <!-- Scroll Up  -->
+    <div class="progressParent" id="back-top">
+        <svg class="backCircle svg-inner" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+        </svg>
+    </div>
+    <!-- Add an search-overlay element -->
+    <div class="search-overlay"></div>
+    <!-- jquery-->
+
+        <!-- Login Modal -->
+    <div class="modal fade" id="loginBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="loginBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form class="modal-content" action="https://way4travels.com/login" method="post">
+                <input type="hidden" name="_token" value="McF7ob3idCumdtHkZW05SlqXkpzLwlBBUB1XRVlW" autocomplete="off">                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="loginBackdropLabel">Login</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body bg-white">
+                    <div class="position-relative contact-form mb-24">
+                        <label class="contact-label">Email </label>
+                        <input class="form-control contact-input" type="email" name="email" value="" placeholder="Enter Your Email">
+                    </div>
+
+                    <div class="contact-form mb-24">
+                        <div class="position-relative ">
+                            <div class="d-flex justify-content-between aligin-items-center">
+                                <label class="contact-label">Password</label>
+                                <a href="https://way4travels.com/forgot-password"><span class="text-primary text-15"> Forgot
+                                        password? </span></a>
+                            </div>
+                            <input type="password" class="form-control contact-input password-input"
+                                id="txtPasswordLogin" name="password" placeholder="Enter Password">
+                            <i class="toggle-password ri-eye-line"></i>
+                        </div>
+                    </div>
+                    <div class="login-footer">
+                        <div class="create-account">
+                            <p>
+                                Don’t have an account?
+                                <a href="https://way4travels.com/register">
+                                    <span class="text-primary">Register</span>
+                                </a>
+                            </p>
+                        </div>
+                        <a href="https://way4travels.com/auth/google"
+                            class="login-btn d-flex align-items-center justify-content-center gap-10">
+                            <img src="/assets/images/icon/google-icon.png" alt="img" class="m-0">
+                            <span> Login with Google</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="https://way4travels.com/assets/js/jquery-3.7.0.min.js"></script>
+    <script src="https://way4travels.com/assets/js/popper.min.js"></script>
+    <script src="https://way4travels.com/assets/js/bootstrap-5.3.0.min.js"></script>
+    <script src="https://unpkg.co/gsap@3/dist/gsap.min.js"></script>
+    <!-- Plugin -->
+    <script src="https://way4travels.com/assets/js/plugin.js"></script>
+    <!-- Main js-->
+    <script src="https://way4travels.com/assets/js/main.js"></script>
+    <script src="https://way4travels.com/assets/js/gsap.js"></script>
+    <script src="https://way4travels.com/assets/js/custom.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    
+     <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+    
+    <script>
+
+
+
+            // Firebase config
+            const firebaseConfig = {
+                apiKey: "AIzaSyA77UnI7njc3Lyg2P2XUjMjYpCJEGQ0BgQ",
+                authDomain: "travenzo.firebaseapp.com",
+                databaseURL: "https://travenzo-default-rtdb.firebaseio.com",
+                projectId: "travenzo",
+                storageBucket: "travenzo.appspot.com",
+                messagingSenderId: "284571894827",
+                appId: "1:284571894827:web:25457cc673c3659a97566e"
+            };
+
+            // Initialize Firebase
+            firebase.initializeApp(firebaseConfig);
+            const db = firebase.database();
+        function loadComponent(url, containerId, callback) {
+            fetch(url)
+                .then(response => response.text())
+                .then(html => {
+                    const container = document.getElementById(containerId);
+                    container.innerHTML = html;
+
+                    // Execute any inline scripts inside the loaded HTML
+                    const scripts = container.querySelectorAll('script');
+                    scripts.forEach(oldScript => {
+                        const newScript = document.createElement('script');
+                        if (oldScript.src) {
+                            newScript.src = oldScript.src;
+                        } else {
+                            newScript.textContent = oldScript.textContent;
+                        }
+                        document.body.appendChild(newScript);
+                    });
+
+                    // Run callback after component is injected
+                    if (callback) callback();
+                })
+                .catch(error => console.error(`Error loading ${url}:`, error));
+        }
+
+        // Load header and THEN initialize Firebase logic
+        loadComponent('header.html', 'header', () => {
+            // ✅ Firebase logic ONLY runs after header is loaded and #internationaltrip exists
+
+            const todosRef = db.ref('packages');
+            const recipesRef = db.ref('recipes');
+
+            const internationaltrip = document.getElementById('internationaltrip');
+            const indiantrip = document.getElementById('indiantrip');
+            const odishatrip = document.getElementById('odishatrip');
+            const showblogs = document.getElementById('showblogs');
+            const dyrecipe = document.getElementById('dyrecipe');
+            if (!internationaltrip || !indiantrip) {
+                console.error("#trip not found after header load.");
+                return;
+            }
+
+            // Load Todos from Firebase
+            todosRef.on('value', snapshot => {
+                internationaltrip.innerHTML = "";
+                indiantrip.innerHTML = "";
+                const data = snapshot.val();
+
+                if (data) {
+                    let hasInternationalTrip = false;
+                    let hasIndianTrip = false;
+                    let hasOdishaTrip = false;
+
+                    Object.entries(data).forEach(([id, todo]) => {
+                        if (todo.tripTypeName === "international trip" && todo.status === "active") {
+                            hasInternationalTrip = true;
+
+                            const li = document.createElement('li');
+                            li.className = "flex justify-between items-center bg-gray-50 p-1 rounded";
+                            li.innerHTML = `<a href="tour.html?id=${encodeURIComponent(id)}">${todo.name}</a>`;
+                            internationaltrip.appendChild(li);
+                        } else if (todo.tripTypeName === "indian trip" && todo.status === "active") {
+                            hasIndianTrip = true;
+
+                            const li = document.createElement('li');
+                            li.className = "flex justify-between items-center bg-gray-50 p-1 rounded";
+                            li.innerHTML = `<a href="tour.html?id=${encodeURIComponent(id)}">${todo.name}</a>`;
+                            indiantrip.appendChild(li);
+                        }else if(todo.tripTypeName === "odisha trip" && todo.status === "active"){
+                            hasOdishaTrip = true;
+                            const box = document.createElement('div');
+                            box.className = "col-xl-3 col-lg-4 col-sm-6";
+                            box.innerHTML = `<a class="package-card" href="tour.html?id=${encodeURIComponent(id)}">
+                        <img src="${todo.thumbnailUrl}" class="outer-img" alt="Odisha Pilgrimage">
+                        <div class="image-badge">
+                            <div class="d-flex gap-10">
+                                <p class="light-pera">Popular</p>
+                            </div>
+                        </div>
+                        <div class="package-content">
+                            <h4 class="area-name pb-3">
+                            ${todo.title}
+                            </h4>
+                            <div class="packages-person">
+                                <div class="count">
+                                    <i class="ri-time-line"></i>
+                                    <p class="pera">${todo.duration}</p>
+                                </div>
+                                <div class="count">
+                                    <i class="ri-user-line"></i>
+                                    <p class="pera">₹${todo.cost} PP</p>
+                                </div>
+                            </div>
+                            <div class="price-review justify-content-between">
+                                <div class="d-flex gap-8 align-items-center text-white fz-13">
+                                    <i class="ri-map-pin-line"></i>
+                                    <div class="name">${todo.place}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>`;   
+                     odishatrip.appendChild(box);                        
+                        }
+                    });
+
+                    if (!hasInternationalTrip) {
+                        internationaltrip.innerHTML = "<li class='text-center text-gray-400'>No international trips found!</li>";
+                    }
+
+                    if (!hasIndianTrip) {
+                        indiantrip.innerHTML = "<li class='text-center text-gray-400'>No indian trips found!</li>";
+                    }
+
+                } else {
+                    internationaltrip.innerHTML = "<li class='text-center text-gray-400'>No tasks yet!</li>";
+                    indiantrip.innerHTML = "<li class='text-center text-gray-400'>No tasks yet!</li>";
+                }
+            });
+
+
+            recipesRef.on('value', snapshot => {
+                const data = snapshot.val();
+                dyrecipe.innerHTML = "";
+                console.log(data);
+
+
+                if (data) {
+                    let hasrecipe = false;
+                  
+
+                    Object.entries(data).forEach(([id, recipe]) => {
+                        if (recipe.status === "active") {
+                            hasrecipe = true;
+
+                            const box = document.createElement('div');
+                            box.className = "col-xl-3 col-lg-4 col-sm-6 -ssfcolumn";
+                            box.innerHTML = `
+                            <a href="cooking.html?id=${encodeURIComponent(id)}">
+                            <div class="culinary-container h-calc wow fadeInUp" data-wow-delay="0.s">
+                                    <img src="${recipe.featuredImageUrl}" alt="dartdigitalagency">
+                                    <div class="destination-content-two">
+                                        <div class="ratting-badge">
+                                            <p>Cost for 2: <strong>₹₹850/- approx/- approx</strong></p>
+                                        </div>
+                                        <div class="culinary-wrapper">
+                                            <div class="culinary">
+                                                <h3 class="pb-2">${recipe.dishName}</h3>
+                                                <p class="pb-2"><!-- Chef Hat Icon -->
+<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 512 512" fill="#030104">
+  <path d="M256 64c-53 0-96 43-96 96 0 18 5 35 14 49H144v96h32v64h160v-64h32v-96h-30c9-14 14-31 14-49 0-53-43-96-96-96zm-80 272v48h160v-48H176zm-32 64v48h224v-48H144z"/>
+</svg>
+chef: ${recipe.chefName}</p>
+                                                <a href="https://www.google.com/maps/place/Hanoi,+Vietnam/@20.9736893,104.9931123,9z/data=!3m1!4b1!4m6!3m5!1s0x3135008e13800a29:0x2987e416210b90d!8m2!3d21.0031177!4d105.8201408!16s%2Fg%2F11clt0ky_h?coh=164777&amp;entry=tt&amp;shorturl=1" class="time flex align-items-center link-color">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13"
+                                                        fill="currentColor" class="bi bi-geo-alt-fill me-1"
+                                                        viewBox="0 0 16 16">
+                                                        <path
+                                                            d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6" />
+                                                    </svg> Odisha</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                    </a>
+                           `;
+                            dyrecipe.appendChild(box);
+                        } 
+                    });
+
+                    if (!hasrecipe) {
+                        dyrecipe.innerHTML = "<li class='text-center text-gray-400'>No recipe found!</li>";
+                    }
+
+                  
+
+                } else {
+                    dyrecipe.innerHTML = "<li class='text-center text-gray-400'>No tasks yet!</li>";
+                   
+                }
+            });
+
+
+                 // Firebase query to get published blogs, sorted by date, limited to 3
+firebase.database().ref('blogs')
+    .orderByChild('publishDate')
+    .once('value')
+    .then(snapshot => {
+        const showblogs = document.getElementById('showblogs');
+        showblogs.innerHTML = ""; // Clear any existing content
+        
+        const blogs = [];
+        
+        // Collect all published blogs
+        snapshot.forEach(blogSnapshot => {
+            const blogData = blogSnapshot.val();
+            if (blogData.status === "Published") {
+                blogs.push({
+                    id: blogSnapshot.key,
+                    ...blogData
+                });
+            }
+        });
+        
+        // Sort by date (newest first)
+        blogs.sort((a, b) => new Date(b.publishDate) - new Date(a.publishDate));
+        
+        // Take only the 3 most recent
+        const recentBlogs = blogs.slice(0, 3);
+        
+        if (recentBlogs.length > 0) {
+            recentBlogs.forEach(blog => {
+                const dateStr = blog.publishDate;
+                const date = new Date(dateStr);
+                const formattedDate = date.toLocaleDateString('en-GB', {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric'
+                });
+                
+                const box = document.createElement('div');
+                box.className = 'col-xl-4 col-lg-4 col-sm-6';
+                box.innerHTML = `
+                    <article class="news-card-two">
+                        <figure class="news-banner-two imgEffect">
+                            <a href="post.html?id=${encodeURIComponent(blog.id)}">
+                                <img src="${blog.featuredImageUrl}"
+                                    alt="${blog.title}">
+                            </a>
+                        </figure>
+                        <div class="news-content">
+                            <h4 class="title">
+                                <a href="post.html?id=${encodeURIComponent(blog.id)}">${blog.title}</a>
+                            </h4>
+                            <div class="news-info">
+                                <p class="date">${formattedDate}</p>
+                            </div>
+                        </div>
+                    </article>
+                `;
+                showblogs.appendChild(box);
+            });
+        } else {
+            showblogs.innerHTML = `
+                <div class="col-12 text-center">
+                    <p class="text-muted">No published blogs found. Check back later!</p>
+                </div>
+            `;
+        }
+    })
+    .catch(error => {
+        console.error("Error loading blogs:", error);
+        document.getElementById('showblogs').innerHTML = `
+            <div class="col-12 text-center">
+                <p class="text-danger">Error loading blogs. Please try again later.</p>
+            </div>
+        `;
+    });
+
+        });
+
+        // Load footer (no Firebase logic needed here)
+        loadComponent('footer.html', 'footer');
+    </script>
+
+
+<script>
+    const galleryRef = db.ref('gallery');
+    
+    // Function to fetch and display only Odisha trip images
+    function loadGalleryForFrontend() {
+        const galleryContainer = document.getElementById('dynamicGalleryContainer');
+        
+        galleryRef.on('value', (snapshot) => {
+            const galleryData = [];
+            const data = snapshot.val();
+            
+            if (data) {
+                // Convert Firebase object to array
+                Object.keys(data).forEach(key => {
+                    // Only include items with category "odisha trip" (case-insensitive)
+                    if (data[key].categoryName && data[key].categoryName.toLowerCase().includes('odisha')) {
+                        galleryData.push({
+                            id: key,
+                            ...data[key]
+                        });
+                    }
+                });
+
+                // Sort by timestamp (newest first)
+                galleryData.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+                // Clear loading placeholder
+                galleryContainer.innerHTML = '';
+
+                if (galleryData.length === 0) {
+                    // Show message if no Odisha trip images found
+                    galleryContainer.innerHTML = `
+                        <div class="col-12 text-center py-5" style="grid-column: 1 / -1;">
+                            <p>No Odisha trip images found. Please check back later.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // Add images to container
+                galleryData.forEach((item, index) => {
+                    const imgDiv = document.createElement('div');
+                    // First image gets dIWuDV class, others get ixfhTD
+                    imgDiv.className = index === 0 ? 'dIWuDV' : 'ixfhTD';
+                    
+                    // Create image element
+                    const img = document.createElement('img');
+                    img.src = item.imageUrl;
+                    img.alt = "Odisha trip image";
+                    img.style = "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;object-fit:cover;color:transparent";
+                    
+                    imgDiv.appendChild(img);
+                    
+                    // Add caption if categoryName exists
+                    if (item.categoryName) {
+                        const caption = document.createElement('div');
+                        caption.className = 'gallery-caption';
+                        caption.textContent = item.categoryName;
+                        // imgDiv.appendChild(caption);
+                    }
+                    
+                    galleryContainer.appendChild(imgDiv);
+                });
+            } else {
+                // Fallback if no data found
+                galleryContainer.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <p>No gallery images found. Please check back later.</p>
+                    </div>
+                `;
+            }
+        }, (error) => {
+            console.error("Error loading gallery:", error);
+            galleryContainer.innerHTML = `
+                <div class="col-12 text-center py-5">
+                    <p>Error loading gallery. Please try again later.</p>
+                </div>
+            `;
+        });
+    }
+
+    // Load gallery when DOM is ready
+    document.addEventListener('DOMContentLoaded', loadGalleryForFrontend);
+</script>
+</body>
+
+</html>
